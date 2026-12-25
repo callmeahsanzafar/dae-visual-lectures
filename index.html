@@ -1,0 +1,1640 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="DAE Visual Lectures — AD-133 I.C. Engines, Topic 1: History and Development of Automobile. Interactive bilingual lesson for DAE Auto & Farm Machinery students and teachers." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e2a3a'/%3E%3Cpath fill='%23f59e0b' d='M50 8l5 12 12-6 3 13 13-1-3 13 12 6-8 10 8 10-12 6 3 13-13-1-3 13-12-6-5 12-5-12-12 6-3-13-13 1 3-13-12-6 8-10-8-10 12-6-3-13 13 1 3-13 12 6z'/%3E%3Ccircle cx='50' cy='50' r='17' fill='%230e2a3a'/%3E%3Ccircle cx='50' cy='50' r='8' fill='%23eaf4f8'/%3E%3C/svg%3E" />
+<title>DAE Visual Lectures — AD-133 I.C. Engines · Topic 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9eff3; --bg2:#dde7ec; --panel:#f7fafb; --panel2:#ffffff;
+  --ink:#10222e; --muted:#4c6472; --line:#10222e;
+  --navy:#0e2a3a; --navy2:#123a4f;
+  --amber:#f59e0b; --orange:#ea580c; --teal:#0d9488;
+  --chip:#e2ecf1; --good:#15803d; --good-bg:#dcf2e3; --bad:#b91c1c; --bad-bg:#fde3e3;
+  --shadow:6px 6px 0 rgba(16,34,46,.9); --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a151d; --bg2:#0d1d28; --panel:#10222e; --panel2:#132b3a;
+    --ink:#e8f1f5; --muted:#a7bfcb; --line:#3d5a6b;
+    --navy:#0a1f2c; --navy2:#0f2c3e; --chip:#173444;
+    --good:#4ade80; --good-bg:#123524; --bad:#f87171; --bad-bg:#3d1717;
+    --shadow:6px 6px 0 rgba(0,0,0,.55);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+body{
+  margin:0; color:var(--ink);
+  font-family:"Noto Nastaliq Urdu","IBM Plex Sans",system-ui,sans-serif;
+  background:linear-gradient(var(--bg2) 1px,transparent 1px),linear-gradient(90deg,var(--bg2) 1px,transparent 1px),var(--bg);
+  background-size:34px 34px,34px 34px,auto; line-height:2.05;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+html[dir="ltr"] body{font-family:"IBM Plex Sans",system-ui,sans-serif; line-height:1.65}
+html[dir="ltr"] h1{line-height:1.12}
+html[dir="ltr"] h2,html[dir="ltr"] h3,html[dir="ltr"] h4{line-height:1.3}
+html[dir="ltr"] .course-name,html[dir="ltr"] .mode-toggle button,html[dir="ltr"] .lang-toggle button{line-height:1.4}
+html[dir="ltr"] .btn,html[dir="ltr"] .opt,html[dir="ltr"] .flash{line-height:1.5}
+html[dir="ltr"] .tl-stop .nm,html[dir="ltr"] .topic h4,html[dir="ltr"] .quiz-q h4{line-height:1.45}
+.en{font-family:"IBM Plex Sans",system-ui,sans-serif; direction:ltr; unicode-bidi:isolate; line-height:1.5}
+.ur-txt{font-family:"Noto Nastaliq Urdu",serif; direction:rtl; unicode-bidi:isolate; line-height:2}
+.mono{font-family:"IBM Plex Mono",monospace; direction:ltr; unicode-bidi:isolate}
+button{font:inherit; cursor:pointer; min-height:44px}
+a{color:inherit}
+.wrap{max-width:1180px; margin:0 auto; padding:0 16px}
+@media(min-width:760px){ .wrap{padding:0 28px} }
+[hidden]{display:none!important}
+
+/* toolbar */
+.toolbar{position:sticky; top:0; z-index:60; background:var(--navy); color:#eaf4f8; border-bottom:3px solid var(--amber)}
+.toolbar-in{display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; justify-content:space-between; padding-top:10px; padding-bottom:10px}
+.course-tag{display:flex; align-items:center; gap:10px; min-height:44px}
+.course-code{font-family:"IBM Plex Mono",monospace; direction:ltr; font-weight:700; background:var(--amber); color:#1c1206; padding:2px 12px; border-radius:8px; line-height:1.6; white-space:nowrap; flex:none}
+.course-name{font-size:.95rem; line-height:1.9}
+.toggles{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.mode-toggle,.lang-toggle{display:flex; background:rgba(255,255,255,.1); border:2px solid rgba(255,255,255,.35); border-radius:999px; padding:3px; gap:3px}
+.lang-toggle{border-color:var(--amber); background:rgba(245,158,11,.16)}
+.mode-toggle button,.lang-toggle button{border:0; background:transparent; color:#cfe3ec; border-radius:999px; padding:4px 18px; font-size:.95rem; line-height:1.9; min-height:40px}
+.lang-toggle button{font-weight:700; padding:4px 20px}
+.lang-toggle button[data-lang="en"]{font-family:"IBM Plex Sans",sans-serif}
+.mode-toggle button[aria-pressed="true"],.lang-toggle button[aria-pressed="true"]{background:var(--amber); color:#1c1206; font-weight:700}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+
+/* hero */
+.hero{padding:34px 0 8px}
+.hero-grid{display:grid; gap:26px; align-items:center}
+@media(min-width:960px){ .hero-grid{grid-template-columns:1.05fr .95fr} }
+.sample-badge{display:inline-flex; align-items:center; gap:8px; background:var(--panel2); border:2px solid var(--line); border-radius:999px; padding:2px 16px; font-size:.9rem; box-shadow:3px 3px 0 rgba(16,34,46,.85)}
+.sample-badge .dot{width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none}
+h1{font-size:clamp(2rem,6vw,3.4rem); line-height:1.85; margin:14px 0 4px; font-weight:700}
+h1 .hl{color:var(--orange)}
+.hero-alt{font-size:clamp(1rem,2.6vw,1.25rem); color:var(--muted); font-weight:600; margin:0}
+.hero-sub{font-size:1.08rem; margin:12px 0 0; max-width:36em}
+.stat-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+.stat{background:var(--panel2); border:2px solid var(--line); border-radius:14px; padding:6px 16px 10px; min-width:104px; box-shadow:4px 4px 0 rgba(16,34,46,.85)}
+.stat b{display:block; font-family:"IBM Plex Mono",monospace; direction:ltr; font-size:1.35rem; line-height:1.4; text-align:start}
+.stat span{font-size:.88rem; color:var(--muted); line-height:1.8; display:block}
+.guidance{margin-top:20px; background:var(--navy); color:#eaf4f8; border-radius:var(--radius); border:2px solid var(--line); padding:14px 20px 18px; box-shadow:var(--shadow)}
+.guidance h2{margin:0; font-size:1.05rem; color:var(--amber); line-height:2}
+.guidance p{margin:2px 0 0}
+
+/* audio panel */
+.audio-panel{margin-top:16px; background:var(--panel2); border:2px solid var(--line); border-radius:var(--radius); padding:14px 20px 18px; box-shadow:4px 4px 0 rgba(16,34,46,.85)}
+.audio-panel h2{margin:0; font-size:1.05rem; line-height:2}
+.audio-panel p{margin:2px 0 10px; color:var(--muted); font-size:.96rem}
+.audio-btns{display:flex; flex-wrap:wrap; gap:10px}
+.audio-status{margin:10px 0 0!important; font-weight:600; color:var(--ink)!important; font-size:.94rem!important}
+.audio-status.warn{color:var(--bad)!important}
+.btn{border:2px solid var(--line); border-radius:999px; background:var(--panel2); color:var(--ink); padding:4px 22px; font-weight:700; font-size:.98rem; line-height:1.9; box-shadow:3px 3px 0 rgba(16,34,46,.85); transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(16,34,46,.85)}
+.btn-amber{background:var(--amber); color:#1c1206}
+.btn-ghost{background:transparent; color:#eaf4f8; border-color:rgba(255,255,255,.5); box-shadow:none}
+.btn[disabled]{opacity:.45; cursor:default}
+.listen-btn{border:2px solid var(--line); background:var(--amber); color:#1c1206; border-radius:999px; padding:2px 18px; font-weight:700; font-size:.92rem; line-height:1.9; box-shadow:3px 3px 0 rgba(16,34,46,.85); margin-inline-start:auto}
+.listen-btn.playing{background:var(--teal); color:#fff}
+
+/* engine */
+.engine-card{background:var(--navy); border:2px solid var(--line); border-radius:22px; box-shadow:var(--shadow); color:#eaf4f8; overflow:hidden}
+.engine-head{display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; padding:12px 18px 4px}
+.engine-head .t{font-weight:700}
+.preview-tag{font-family:"IBM Plex Sans",sans-serif; direction:ltr; font-size:.78rem; font-weight:700; background:var(--amber); color:#1c1206; border-radius:999px; padding:2px 12px; line-height:1.7}
+#engineCanvas{display:block; width:100%; height:auto}
+.stroke-pills{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:6px 14px 4px}
+.stroke-pill{text-align:center; border:2px solid rgba(255,255,255,.28); border-radius:12px; padding:4px 2px 6px; opacity:.55; transition:opacity .25s,background .25s,border-color .25s}
+.stroke-pill .en{display:block; font-weight:700; font-size:.82rem}
+.stroke-pill .ur{display:block; font-size:.85rem; line-height:1.8}
+.stroke-pill.active{opacity:1; background:rgba(255,255,255,.12)}
+.stroke-pill[data-s="0"].active{border-color:#38bdf8}
+.stroke-pill[data-s="1"].active{border-color:#a78bfa}
+.stroke-pill[data-s="2"].active{border-color:#fb923c}
+.stroke-pill[data-s="3"].active{border-color:#94a3b8}
+.engine-controls{display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:10px 14px 16px}
+.engine-note{font-size:.9rem; color:#b9d2de; margin:0; flex:1 1 200px}
+
+/* sections */
+section{padding:38px 0 6px}
+.sec-head{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:6px}
+.sec-num{font-family:"IBM Plex Mono",monospace; direction:ltr; font-weight:700; background:var(--ink); color:var(--bg); border-radius:10px; padding:0 12px; line-height:1.9; flex:none}
+.sec-head h2{margin:0; font-size:clamp(1.5rem,4vw,2.1rem); line-height:1.9}
+.sec-head .alt{color:var(--muted); font-weight:600; font-size:.98rem}
+.sec-intro{margin:4px 0 18px; color:var(--muted); max-width:44em}
+.goals{display:grid; gap:14px}
+@media(min-width:760px){ .goals{grid-template-columns:repeat(2,1fr)} }
+@media(min-width:1080px){ .goals{grid-template-columns:repeat(4,1fr)} }
+.goal{background:var(--panel2); border:2px solid var(--line); border-radius:var(--radius); padding:14px 18px 18px; box-shadow:4px 4px 0 rgba(16,34,46,.85)}
+.goal .g-ic{font-size:1.5rem; line-height:1.4; display:block}
+.goal p{margin:4px 0 0; font-size:.99rem}
+.goal b{color:var(--orange)}
+.sub-grid{display:grid; gap:16px}
+@media(min-width:860px){ .sub-grid{grid-template-columns:1fr 1fr} }
+.sub-card{border:2px solid var(--line); border-radius:22px; padding:18px 22px 22px; background:var(--panel2); box-shadow:var(--shadow); position:relative; overflow:hidden}
+.sub-card::before{content:""; position:absolute; inset-inline-start:0; top:0; bottom:0; width:10px}
+.sub-card.a::before{background:var(--teal)} .sub-card.b::before{background:var(--orange)}
+.sub-code{font-family:"IBM Plex Mono",monospace; direction:ltr; font-weight:700; color:var(--muted)}
+.sub-card h3{margin:2px 0 0; font-size:1.3rem; line-height:1.9}
+.sub-card .alt{font-weight:600; color:var(--muted)}
+.sub-card p{margin:8px 0 0}
+.sub-card ul{margin:8px 0 0; padding-inline-start:1.2em}
+.sub-card li{margin:2px 0}
+
+/* timeline */
+.tl-rail{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px}
+.tl-stop{border:2px solid var(--line); background:var(--panel2); color:var(--ink); border-radius:14px; padding:4px 14px 6px; text-align:center; line-height:1.7; box-shadow:3px 3px 0 rgba(16,34,46,.85); transition:transform .12s}
+.tl-stop .yr{display:block; font-family:"IBM Plex Mono",monospace; direction:ltr; font-weight:700; font-size:1.05rem}
+.tl-stop .nm{display:block; font-size:.82rem; color:var(--muted); line-height:1.7}
+.tl-stop[aria-pressed="true"]{background:var(--navy); color:#fff; transform:translateY(-3px)}
+.tl-stop[aria-pressed="true"] .nm{color:#b9d2de}
+.tl-card{background:var(--navy); color:#eaf4f8; border:2px solid var(--line); border-radius:22px; box-shadow:var(--shadow); padding:22px 24px 24px; display:grid; gap:8px 28px}
+@media(min-width:860px){ .tl-card{grid-template-columns:auto 1fr} }
+.tl-year{font-family:"IBM Plex Mono",monospace; direction:ltr; font-weight:700; font-size:clamp(3rem,9vw,5.2rem); line-height:1.1; color:var(--amber)}
+.tl-card h3{margin:0; font-size:1.45rem; line-height:1.9}
+.tl-card .alt{color:#9fc3d4; font-weight:600}
+.tl-card p{margin:6px 0 0; font-size:1.04rem}
+.tl-why{margin-top:12px; background:rgba(245,158,11,.14); border:2px dashed var(--amber); border-radius:14px; padding:8px 16px 12px}
+.tl-why b{color:var(--amber)}
+.tl-nav{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:16px}
+.tl-progress{flex:1; min-width:140px; height:14px; border:2px solid var(--line); border-radius:999px; background:var(--panel2); overflow:hidden}
+.tl-progress i{display:block; height:100%; width:11%; background:repeating-linear-gradient(-45deg,var(--amber) 0 12px,var(--orange) 12px 24px); transition:width .35s}
+.tl-count{font-family:"IBM Plex Mono",monospace; direction:ltr; font-weight:700}
+
+/* terms / panels */
+.terms{display:grid; gap:12px}
+@media(min-width:640px){ .terms{grid-template-columns:repeat(2,1fr)} }
+@media(min-width:1020px){ .terms{grid-template-columns:repeat(4,1fr)} }
+.term{background:var(--panel); border:2px solid var(--line); border-radius:16px; padding:12px 16px 16px}
+.term .en{font-weight:700; font-size:1.02rem; display:block}
+.term .pron{color:var(--orange); font-weight:700; font-size:.92rem}
+.term p{margin:2px 0 0; font-size:.94rem; color:var(--muted)}
+.panel{border:2px solid var(--line); border-radius:22px; background:var(--panel2); box-shadow:var(--shadow); padding:20px 24px 24px}
+.panel h3{margin:0; font-size:1.3rem; line-height:1.9}
+.panel-head{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between}
+.board{background:var(--navy); color:#eaf4f8; border-radius:16px; padding:16px 22px 20px; margin-top:14px; border:2px solid var(--line)}
+.board h4{margin:0 0 4px; color:var(--amber); font-size:1.05rem}
+.board ol{margin:0; padding-inline-start:1.4em}
+.board li{margin:3px 0}
+.two-col{display:grid; gap:16px; margin-top:16px}
+@media(min-width:860px){ .two-col{grid-template-columns:1fr 1fr} }
+.mini{background:var(--panel); border:2px solid var(--line); border-radius:16px; padding:14px 18px 18px}
+.mini h4{margin:0; font-size:1.05rem}
+.mini ul{margin:6px 0 0; padding-inline-start:1.2em}
+.mini li{margin:3px 0; font-size:.97rem}
+
+/* flashcards / quiz */
+.cards{display:grid; gap:14px}
+@media(min-width:760px){ .cards{grid-template-columns:repeat(2,1fr)} }
+.flash{text-align:start; width:100%; border:2px solid var(--line); border-radius:18px; background:var(--panel2); color:var(--ink); padding:16px 20px 20px; box-shadow:4px 4px 0 rgba(16,34,46,.85); line-height:2}
+.flash .q{font-weight:700; font-size:1.02rem; display:block}
+.flash .hint{color:var(--orange); font-size:.88rem; font-weight:700}
+.flash .a{display:none; margin-top:8px; padding-top:8px; border-top:2px dashed var(--line); color:var(--muted)}
+.flash.open .a{display:block} .flash.open .hint{display:none}
+.revision-summary{background:var(--navy); color:#eaf4f8; border:2px solid var(--line); border-radius:18px; padding:16px 22px 20px; margin-bottom:16px; box-shadow:var(--shadow)}
+.revision-summary h4{margin:0; color:var(--amber); font-size:1.1rem}
+.revision-summary p{margin:4px 0 0}
+.revision-summary .mono{color:var(--amber); font-weight:700}
+.quiz-q{background:var(--panel2); border:2px solid var(--line); border-radius:18px; padding:16px 20px 20px; margin-bottom:14px; box-shadow:4px 4px 0 rgba(16,34,46,.85)}
+.quiz-q h4{margin:0 0 10px; font-size:1.05rem; line-height:2}
+.quiz-q h4 .mono{color:var(--orange)}
+.opts{display:grid; gap:9px}
+@media(min-width:760px){ .opts{grid-template-columns:1fr 1fr} }
+.opt{text-align:start; border:2px solid var(--line); background:var(--panel); color:var(--ink); border-radius:14px; padding:6px 16px 10px; font-size:.98rem; line-height:1.95; min-height:48px}
+.opt:hover{border-color:var(--orange)}
+.opt.correct{background:var(--good-bg); border-color:var(--good); font-weight:700}
+.opt.wrong{background:var(--bad-bg); border-color:var(--bad)}
+.opt:disabled{cursor:default; opacity:.92}
+.feedback{margin:10px 0 0; font-size:.96rem; display:none}
+.feedback.show{display:block}
+.feedback.ok{color:var(--good); font-weight:700}
+.feedback.no{color:var(--bad); font-weight:700}
+.score-bar{display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; background:var(--navy); color:#eaf4f8; border:2px solid var(--line); border-radius:18px; padding:14px 22px 18px; box-shadow:var(--shadow)}
+.score-bar .big{font-family:"IBM Plex Mono",monospace; direction:ltr; font-size:1.8rem; font-weight:700; color:var(--amber); line-height:1.4}
+.score-bar p{margin:0}
+
+/* roadmap */
+.road{display:grid; gap:12px}
+@media(min-width:640px){ .road{grid-template-columns:repeat(2,1fr)} }
+@media(min-width:1020px){ .road{grid-template-columns:repeat(3,1fr)} }
+.topic{border:2px solid var(--line); border-radius:16px; padding:14px 18px 18px; background:var(--panel)}
+.topic .no{font-family:"IBM Plex Mono",monospace; direction:ltr; font-weight:700; color:var(--muted); font-size:.9rem}
+.topic h4{margin:0; font-size:1.02rem; line-height:1.95}
+.topic .alt{font-size:.88rem; color:var(--muted); font-weight:600; display:block}
+.topic .tag{display:inline-block; margin-top:8px; font-size:.82rem; font-weight:700; border-radius:999px; padding:0 14px; line-height:1.9; border:2px solid var(--line)}
+.topic.open{background:var(--navy); color:#eaf4f8; box-shadow:var(--shadow)}
+.topic.open .no,.topic.open .alt{color:#9fc3d4}
+.topic.open .tag{background:var(--amber); color:#1c1206; border-color:var(--amber)}
+.topic.soon{opacity:.78}
+.topic.soon .tag{background:var(--chip); color:var(--muted)}
+.topic a.tag{text-decoration:none; min-height:36px; display:inline-flex; align-items:center}
+.next-card{display:grid; gap:6px; background:linear-gradient(120deg,var(--navy),var(--navy2)); color:#eaf4f8; border:2px solid var(--line); border-radius:22px; padding:22px 26px 26px; box-shadow:var(--shadow)}
+.next-card .en{color:var(--amber); font-weight:700}
+.next-card h3{margin:0; font-size:1.5rem; line-height:1.9}
+.next-card p{margin:0; max-width:42em}
+footer{margin-top:48px; background:var(--navy); color:#b9d2de; border-top:3px solid var(--amber)}
+footer .wrap{padding-top:22px; padding-bottom:30px}
+footer p{margin:4px 0; font-size:.94rem; max-width:52em}
+footer .en{color:#eaf4f8; font-weight:600}
+
+/* floating audio bar */
+.audio-bar{position:fixed; inset-inline:12px; bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))); z-index:70;
+  max-width:760px; margin:0 auto; background:var(--navy); color:#eaf4f8; border:2px solid var(--amber); border-radius:999px;
+  display:flex; align-items:center; gap:10px; padding:8px 10px 8px 18px; box-shadow:var(--shadow)}
+html[dir="ltr"] .audio-bar{padding:8px 18px 8px 10px}
+.audio-bar .ab-title{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:700; font-size:.94rem}
+.audio-bar button{flex:none; border-radius:999px; border:2px solid rgba(255,255,255,.5); background:transparent; color:#eaf4f8; padding:2px 16px; font-weight:700; line-height:1.8; min-height:40px}
+.audio-bar button.ab-main{background:var(--amber); color:#1c1206; border-color:var(--amber)}
+/* DAE engineering identity + selected 3D touches */
+.dae-badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+.dae-badge{font-family:"IBM Plex Mono",monospace; direction:ltr; font-size:.78rem; font-weight:700; letter-spacing:.02em;
+  background:var(--navy); color:#fcd34d; border:2px solid var(--line); border-radius:8px; padding:3px 12px; line-height:1.7;
+  box-shadow:3px 3px 0 rgba(16,34,46,.85)}
+.hero{position:relative}
+.hero::before{content:""; position:absolute; top:6px; inset-inline:0; height:14px; opacity:.55; pointer-events:none;
+  background:repeating-linear-gradient(90deg,var(--muted) 0 2px,transparent 2px 34px),
+             repeating-linear-gradient(90deg,var(--muted) 0 2px,transparent 2px 170px);
+  background-size:100% 7px,100% 14px; background-repeat:no-repeat}
+.engine-card{transition:transform .18s ease-out; transform-style:preserve-3d; will-change:transform; touch-action:pan-y}
+.engine-head .gear{width:34px; height:34px; flex:none; animation:gearspin 9s linear infinite}
+body.lite .gear{animation:none}
+@keyframes gearspin{to{transform:rotate(360deg)}}
+/* large RPM meter — driven by measured crankshaft rotation */
+.rpm-panel{display:grid; grid-template-columns:auto 1fr; gap:6px 18px; align-items:center;
+  margin:4px 14px 10px; padding:12px 18px 14px; direction:ltr;
+  background:linear-gradient(160deg,#123a4f,#0a2233); border:2px solid rgba(245,158,11,.65);
+  border-radius:18px; box-shadow:inset 0 2px 0 rgba(255,255,255,.14),0 8px 18px rgba(0,0,0,.35)}
+.rpm-dial{width:min(248px,52vw); height:auto; display:block}
+.rpm-needle{transform-origin:120px 118px; will-change:transform}
+.rpm-readout{min-width:0}
+.rpm-title{font-weight:700; font-size:1rem; line-height:1.5; color:#eaf4f8}
+html[dir="rtl"] .rpm-title,html[dir="rtl"] .rpm-note{direction:rtl; text-align:right}
+.rpm-digital{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; direction:ltr}
+.rpm-value{font-family:"IBM Plex Mono",monospace; font-weight:700; font-size:clamp(2.6rem,9vw,4rem);
+  line-height:1.05; color:var(--amber); font-variant-numeric:tabular-nums;
+  text-shadow:0 0 18px rgba(245,158,11,.35)}
+.rpm-unit{font-family:"IBM Plex Mono",monospace; font-weight:700; font-size:1.05rem; letter-spacing:.14em; color:#9fc3d4}
+.rpm-crank{font-family:"IBM Plex Mono",monospace; font-size:.86rem; color:#b9d2de; direction:ltr; font-variant-numeric:tabular-nums}
+.rpm-note{margin:4px 0 0; font-size:.86rem; line-height:1.75; color:#9fc3d4}
+html[dir="ltr"] .rpm-note{line-height:1.5}
+@media(max-width:520px){
+  .rpm-panel{grid-template-columns:1fr; justify-items:center; text-align:center; padding:10px 12px 14px}
+  .rpm-dial{width:min(270px,78vw)}
+  .rpm-digital{justify-content:center}
+  .rpm-crank{text-align:center}
+  html[dir="rtl"] .rpm-title,html[dir="rtl"] .rpm-note{text-align:center}
+}
+.drag-hint{font-size:.82rem; color:#9fc3d4; margin:0; padding:0 18px}
+.tilt{transition:transform .18s ease,box-shadow .18s ease}
+@media(hover:hover){
+  body:not(.lite) .tilt:hover{transform:perspective(800px) rotateX(2.5deg) translateY(-4px);
+    box-shadow:7px 10px 0 rgba(16,34,46,.8)}
+}
+.tl-stop{box-shadow:3px 4px 0 rgba(16,34,46,.85),inset 0 2px 0 rgba(255,255,255,.65)}
+.tl-stop[aria-pressed="true"]{box-shadow:0 8px 14px rgba(16,34,46,.35),inset 0 2px 0 rgba(255,255,255,.25)}
+.sec-num{box-shadow:3px 3px 0 rgba(234,88,12,.85)}
+@media(max-width:560px){ .audio-bar .ab-title{font-size:.85rem} .mode-toggle button,.lang-toggle button{padding:4px 13px} }
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="wrap toolbar-in">
+    <div class="course-tag">
+      <span class="course-code">AD-133</span>
+      <span class="course-name" id="courseName"></span>
+    </div>
+    <div class="toggles">
+      <div class="lang-toggle" role="group" aria-label="Language / زبان">
+        <button type="button" data-lang="ur" aria-pressed="true">اردو</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+      <div class="mode-toggle" role="group" id="modeGroup">
+        <button type="button" id="modeTeacher" aria-pressed="true"></button>
+        <button type="button" id="modeStudent" aria-pressed="false"></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="sample-badge"><span class="dot"></span><span id="badge"></span></span>
+        <div class="dae-badges" id="daeBadges"></div>
+        <h1 id="h1"></h1>
+        <p class="hero-alt" id="heroAlt"></p>
+        <p class="hero-sub" id="heroSub"></p>
+        <div class="stat-row" id="statRow"></div>
+        <div class="guidance" aria-live="polite">
+          <h2 id="guideTitle"></h2>
+          <p id="guideText"></p>
+        </div>
+        <div class="audio-panel">
+          <h2 id="audioTitle"></h2>
+          <p id="audioDesc"></p>
+          <div class="audio-btns">
+            <button type="button" class="btn btn-amber" id="listenFull"></button>
+            <button type="button" class="btn" id="pauseBtn" disabled></button>
+            <button type="button" class="btn" id="stopBtn" disabled></button>
+          </div>
+          <p class="audio-status" id="audioStatus" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="engine-card" id="engineCard">
+        <div class="engine-head">
+          <svg class="gear" viewBox="0 0 100 100" aria-hidden="true"><path fill="#f59e0b" d="M50 8l5 12 12-6 3 13 13-1-3 13 12 6-8 10 8 10-12 6 3 13-13-1-3 13-12-6-5 12-5-12-12 6-3-13-13 1 3-13-12-6 8-10-8-10 12-6-3-13 13 1 3-13 12 6z"/><circle cx="50" cy="50" r="17" fill="#0e2a3a"/><circle cx="50" cy="50" r="8" fill="#eaf4f8"/></svg>
+          <span class="t" id="engineTitle"></span>
+          <span class="preview-tag">PREVIEW · TOPIC 4</span>
+        </div>
+        <p class="drag-hint" id="dragHint"></p>
+        <canvas id="engineCanvas" width="640" height="520" role="img"></canvas>
+        <div class="rpm-panel" role="img" id="rpmPanel">
+          <svg class="rpm-dial" viewBox="0 0 240 172" aria-hidden="true" focusable="false">
+            <circle cx="120" cy="118" r="106" fill="#0d2738" stroke="rgba(255,255,255,.35)" stroke-width="3"/>
+            <circle cx="120" cy="118" r="96" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="10"/>
+            <path d="M 40.3 164 A 92 92 0 1 1 199.7 164" fill="none" stroke="#2e5f7d" stroke-width="9" stroke-linecap="round"/>
+            <path d="M 207.5 89.6 A 92 92 0 0 1 199.7 164" fill="none" stroke="#dc2626" stroke-width="9" stroke-linecap="round"/>
+            <g id="rpmTicks"></g>
+            <g class="rpm-needle" id="rpmNeedle">
+              <polygon points="120,30 113.5,118 126.5,118" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
+              <polygon points="120,140 115,118 125,118" fill="#b45309"/>
+            </g>
+            <circle cx="120" cy="118" r="13" fill="#e8f2f7" stroke="#92400e" stroke-width="3"/>
+            <circle cx="120" cy="118" r="4.5" fill="#0e2a3a"/>
+            <text x="120" y="162" text-anchor="middle" font-family="'IBM Plex Mono',monospace"
+                  font-size="13" font-weight="700" letter-spacing="2" fill="#9fc3d4">×1000 RPM</text>
+          </svg>
+          <div class="rpm-readout">
+            <div class="rpm-title" id="rpmTitle"></div>
+            <div class="rpm-digital">
+              <span class="rpm-value" id="rpmValue">0</span>
+              <span class="rpm-unit">RPM</span>
+            </div>
+            <div class="rpm-crank" id="rpmCrank">CRANKSHAFT · 0.0 rev</div>
+            <p class="rpm-note" id="rpmNote"></p>
+          </div>
+        </div>
+        <div class="stroke-pills" aria-live="polite">
+          <div class="stroke-pill" data-s="0"><span class="en">Intake</span><span class="ur">انٹیک</span></div>
+          <div class="stroke-pill" data-s="1"><span class="en">Compression</span><span class="ur">کمپریشن</span></div>
+          <div class="stroke-pill" data-s="2"><span class="en">Power</span><span class="ur">پاور</span></div>
+          <div class="stroke-pill" data-s="3"><span class="en">Exhaust</span><span class="ur">ایگزاسٹ</span></div>
+        </div>
+        <div class="engine-controls">
+          <button type="button" class="btn btn-amber" id="playBtn" aria-pressed="true"></button>
+          <button type="button" class="btn btn-ghost" id="speedBtn"></button>
+          <button type="button" class="btn btn-ghost" id="liteBtn" aria-pressed="false"></button>
+          <p class="engine-note" id="strokeNote"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="goals">
+    <div class="sec-head"><span class="sec-num">01</span><h2 data-sec-h="goals"></h2><span class="alt" data-sec-alt="goals"></span>
+      <button type="button" class="listen-btn" data-listen="goals"></button></div>
+    <p class="sec-intro" data-sec-intro="goals"></p>
+    <div class="goals" id="goalsBox"></div>
+  </section>
+
+  <section id="subtopics">
+    <div class="sec-head"><span class="sec-num">02</span><h2 data-sec-h="subtopics"></h2><span class="alt" data-sec-alt="subtopics"></span>
+      <button type="button" class="listen-btn" data-listen="subtopics"></button></div>
+    <p class="sec-intro" data-sec-intro="subtopics"></p>
+    <div class="sub-grid" id="subBox"></div>
+  </section>
+
+  <section id="timeline">
+    <div class="sec-head"><span class="sec-num">03</span><h2 data-sec-h="timeline"></h2><span class="alt" data-sec-alt="timeline"></span>
+      <button type="button" class="listen-btn" data-listen="timeline"></button></div>
+    <p class="sec-intro" data-sec-intro="timeline"></p>
+    <div class="tl-rail" id="tlRail" role="group"></div>
+    <article class="tl-card" aria-live="polite">
+      <div class="tl-year" id="tlYear"></div>
+      <div>
+        <h3 id="tlTitle"></h3>
+        <span class="alt" id="tlAlt"></span>
+        <p id="tlBody"></p>
+        <div class="tl-why"><b id="tlWhyLabel"></b><span id="tlWhy"></span></div>
+      </div>
+    </article>
+    <div class="tl-nav">
+      <button type="button" class="btn" id="tlPrev"></button>
+      <div class="tl-progress" aria-hidden="true"><i id="tlBar"></i></div>
+      <span class="tl-count" id="tlCount"></span>
+      <button type="button" class="btn btn-amber" id="tlNext"></button>
+    </div>
+  </section>
+
+  <section id="terms">
+    <div class="sec-head"><span class="sec-num">04</span><h2 data-sec-h="terms"></h2><span class="alt" data-sec-alt="terms"></span>
+      <button type="button" class="listen-btn" data-listen="terms"></button></div>
+    <p class="sec-intro" data-sec-intro="terms"></p>
+    <div class="terms" id="termsBox"></div>
+  </section>
+
+  <section id="teacher">
+    <div class="sec-head"><span class="sec-num">05</span><h2 data-sec-h="teacher"></h2><span class="alt" data-sec-alt="teacher"></span>
+      <button type="button" class="listen-btn" data-listen="teacher"></button></div>
+    <div class="panel">
+      <div class="panel-head">
+        <h3 id="teacherPanelTitle"></h3>
+        <button type="button" class="btn btn-amber" id="notesToggle" aria-expanded="true"></button>
+      </div>
+      <div id="notesBody">
+        <div class="board">
+          <h4 id="boardTitle"></h4>
+          <ol id="boardList"></ol>
+        </div>
+        <div class="two-col">
+          <div class="mini"><h4 id="miscTitle"></h4><ul id="miscList"></ul></div>
+          <div class="mini"><h4 id="askTitle"></h4><ul id="askList"></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="revision">
+    <div class="sec-head"><span class="sec-num">06</span><h2 data-sec-h="revision"></h2><span class="alt" data-sec-alt="revision"></span>
+      <button type="button" class="listen-btn" data-listen="revision"></button></div>
+    <p class="sec-intro" data-sec-intro="revision"></p>
+    <div class="revision-summary">
+      <h4 id="summaryTitle"></h4>
+      <p id="summaryText"></p>
+    </div>
+    <div class="cards" id="cardsBox"></div>
+  </section>
+
+  <section id="quiz">
+    <div class="sec-head"><span class="sec-num">07</span><h2 data-sec-h="quiz"></h2><span class="alt" data-sec-alt="quiz"></span>
+      <button type="button" class="listen-btn" data-listen="quiz"></button></div>
+    <p class="sec-intro" data-sec-intro="quiz"></p>
+    <div id="quizBox"></div>
+    <div class="score-bar">
+      <div><span class="big" id="scoreBig">0 / 5</span><p id="scoreMsg"></p></div>
+      <button type="button" class="btn btn-amber" id="quizReset"></button>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="sec-head"><span class="sec-num">08</span><h2 data-sec-h="roadmap"></h2><span class="alt" data-sec-alt="roadmap"></span>
+      <button type="button" class="listen-btn" data-listen="roadmap"></button></div>
+    <p class="sec-intro" data-sec-intro="roadmap"></p>
+    <div class="road" id="roadBox"></div>
+  </section>
+
+  <section id="next">
+    <div class="next-card">
+      <span class="en" id="nextTag"></span>
+      <h3 id="nextTitle"></h3>
+      <p id="nextText"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p id="footer1"></p>
+    <p id="footer2"></p>
+  </div>
+</footer>
+
+<div class="audio-bar" id="audioBar" hidden>
+  <span class="ab-title" id="abTitle"></span>
+  <button type="button" class="ab-main" id="abPause"></button>
+  <button type="button" id="abStop"></button>
+</div>
+
+<script>
+/* ============================================================
+   DAE Visual Lectures — modular sample lesson
+   1) CONTENT  : all lesson text/data (ur + en) — reusable per topic
+   2) RENDER   : builds the page from CONTENT in the chosen language
+   3) AUDIO    : browser speech synthesis in the chosen language
+   4) ENGINE   : lightweight animated preview module.
+                 A real interactive 3D engine can replace this module
+                 later without touching content/render/audio/quiz.
+   ============================================================ */
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+/* ---------------- 1) CONTENT ---------------- */
+var UI = {
+ur:{
+  courseName:"I.C. Engines — پہلا سال، Auto & Farm Machinery",
+  modeTeacher:"استاد موڈ", modeStudent:"طالب علم موڈ", modeGroup:"موڈ منتخب کریں",
+  badge:"سیمپل پروٹوٹائپ — DAE طلبہ کے لیے، سرکاری ویب سائٹ نہیں",
+  daeBadges:["DAE · Diploma of Associate Engineer","Auto & Farm Machinery","AD-133 · I.C. Engines"],
+  h1:'انجن کی کہانی:<br><span class="hl">پہیے سے ہائبرڈ تک</span>',
+  heroAlt:'<span class="en">Topic 1 · History &amp; Development of Automobile</span>',
+  heroSub:'آج ہم جانیں گے کہ گاڑی اور اس کا انجن کیسے وجود میں آیا — ایک سادہ گیس انجن سے شروع ہو کر آج کی <span class="en">EFI</span>، ہائبرڈ اور الیکٹرک گاڑیوں تک۔ تاریخ کو رٹنا نہیں، کہانی کی طرح سمجھنا ہے۔',
+  stats:[["64 hrs","تھیوری — Theory"],["96 hrs","پریکٹیکل — Practical"],["2 hrs","یہ ٹاپک — Topic 1"],["14","کل ٹاپکس — Topics"]],
+  guideTeacherT:"استاد کے لیے رہنمائی",
+  guideTeacher:"پروجیکٹر پر یہ صفحہ کھولیں۔ پہلے ساتھ چلتا ہوا انجن دکھا کر سوال پوچھیں: ”یہ پسٹن اوپر نیچے کیوں ہو رہا ہے؟“ پھر نیچے ٹائم لائن ایک ایک سال کر کے آگے بڑھائیں۔ آخر میں بورڈ پوائنٹس اور کوئز سے لیکچر بند کریں۔",
+  guideStudentT:"طالب علم کے لیے رہنمائی",
+  guideStudent:"گھر پر موبائل سے پڑھیں: پہلے ٹائم لائن کے ہر سال پر ٹیپ کر کے کہانی پڑھیں، پھر ”60 سیکنڈ کا خلاصہ“ اور فلیش کارڈز دہرائیں، آخر میں کوئز حل کر کے اپنا اسکور دیکھیں۔ جہاں اٹکیں، وہی سوال کل کلاس میں پوچھیں۔",
+  audioTitle:"🔊 سنیں — آڈیو ٹیوٹوریل",
+  audioDesc:"پورا لیکچر اردو میں سنیں، یا نیچے ہر حصے کے ساتھ دیا گیا ”سنیں“ بٹن دبائیں۔ آواز آپ کے موبائل/کمپیوٹر کی اپنی آواز ہے — مفت، بغیر انٹرنیٹ ڈیٹا کے۔",
+  listenFull:"▶ پورا لیکچر سنیں", listen:"🔊 سنیں", pause:"⏸ روکیں (Pause)", resume:"▶ جاری رکھیں", stop:"⏹ بند کریں",
+  audioReady:"تیار ہے — سننے کے لیے بٹن دبائیں۔",
+  audioPlaying:function(t){ return "چل رہا ہے: " + t; },
+  audioPaused:function(t){ return "رکا ہوا ہے: " + t + " — ”جاری رکھیں“ دبائیں۔"; },
+  audioDone:"ختم ہو گیا۔ دوبارہ سننے کے لیے بٹن دبائیں۔",
+  audioNoUrdu:"معذرت — اس ڈیوائس پر اردو آواز (Urdu voice) موجود نہیں، اس لیے آڈیو نہیں چلایا گیا۔ اردو متن نیچے مکمل موجود ہے؛ موبائل کی Settings میں اردو Text-to-Speech انسٹال کرنے سے آواز بھی چلے گی۔",
+  audioUnsupported:"اس براؤزر میں آواز کی سہولت (speech) موجود نہیں۔ متن نیچے مکمل موجود ہے۔",
+  fullLessonTitle:"پورا لیکچر — ٹاپک 1",
+  engineTitle:"چار اسٹروک انجن — جھلک",
+  engineAria:"چار اسٹروک انجن کی اینیمیشن: پسٹن، والو اور کرینک شافٹ حرکت کرتے ہوئے",
+  play:"چلائیں ▶", pauseAnim:"روکیں ⏸", speedSlow:"رفتار: آہستہ", speedFast:"رفتار: تیز",
+  dragHint:"انجن کارڈ پر انگلی/ماؤس گھمائیں — ہلکا 3D جھکاؤ دیکھیں۔ کمزور موبائل پر Lite آن کر دیں۔",
+  rpmTitle:"کرینک شافٹ RPM میٹر",
+  rpmNote:"سوئی اور نمبر اوپر چلتی کرینک شافٹ کے اصل چکر ناپ کر بنتے ہیں۔ سیکھنے کے لیے ڈیمو رفتار ×100 دکھائی گئی ہے؛ رفتار بڑھائیں تو RPM بڑھے گا، روکیں تو صفر ہو جائے گا۔",
+  rpmAria:"RPM میٹر: کرینک شافٹ کی رفتار، ڈیمو رفتار سیکھنے کے لیے سو گنا دکھائی گئی ہے",
+  liteOff:"Lite: آف", liteOn:"Lite: آن ⚡",
+  strokeNotes:[
+    "انٹیک: پسٹن نیچے، انٹیک والو کھلا — ہوا اور فیول اندر آ رہا ہے۔",
+    "کمپریشن: دونوں والو بند، پسٹن اوپر — مرکب دب رہا ہے۔",
+    "پاور: اسپارک سے دھماکا! پسٹن زور سے نیچے — اصل طاقت یہی ہے۔",
+    "ایگزاسٹ: ایگزاسٹ والو کھلا، پسٹن اوپر — جلی ہوئی گیسیں باہر۔"],
+  sections:{
+    goals:{h:"آج ہم کیا سیکھیں گے؟",alt:'<span class="en">Learning Goals</span>',intro:"لیکچر کے آخر میں آپ یہ چار باتیں اپنے الفاظ میں بتا سکیں گے۔ یہی اس ٹاپک کا اصل امتحان ہے۔"},
+    subtopics:{h:"ٹاپک کے دو حصے",alt:'<span class="en">1.1 &amp; 1.2</span>',intro:"نصاب میں یہ ٹاپک دو حصوں میں ہے۔ ایک گاڑی کی کہانی ہے، دوسرا انجن کی — دونوں ساتھ ساتھ چلے، مگر شروعات الگ الگ ہوئی۔"},
+    timeline:{h:"وقت کا سفر — ٹائم لائن",alt:'<span class="en">Interactive Timeline</span>',intro:"ہر سال پر ٹیپ کریں اور کہانی پڑھیں یا ”سنیں“ دبا کر اس سال کی کہانی سنیں۔ استاد کلاس میں ایک ایک قدم آگے بڑھائے، طالب علم گھر پر اپنی رفتار سے دہرائے۔"},
+    terms:{h:"اہم اصطلاحات",alt:'<span class="en">Key Terms</span>',intro:"یہ الفاظ پورے مضمون میں بار بار آئیں گے۔ انگریزی نام یاد رکھیں، مطلب اردو میں سمجھیں — امتحان میں یہی کام آئے گا۔"},
+    teacher:{h:"استاد کے نوٹس اور بورڈ پوائنٹس",alt:'<span class="en">Teacher Notes</span>'},
+    revision:{h:"گھر پر دہرائی — طالب علم موڈ",alt:'<span class="en">Student Revision</span>',intro:"لیکچر کے بعد صرف پانچ منٹ: پہلے 60 سیکنڈ کا خلاصہ پڑھیں یا سنیں، پھر ہر کارڈ پر ٹیپ کر کے جواب خود سوچنے کے بعد دیکھیں۔"},
+    quiz:{h:"اپنی جانچ کریں — کوئز",alt:'<span class="en">5-Question Quiz</span>',intro:"ہر سوال کا جواب چنتے ہی فوراً پتہ چل جائے گا کہ درست ہے یا نہیں، ساتھ وجہ بھی ملے گی۔"},
+    roadmap:{h:"پورا کورس — ٹاپکس کا نقشہ",alt:'<span class="en">AD-133 Course Outline</span>',intro:'یہ <span class="en">AD-133 I.C. Engines</span> کا مکمل خاکہ ہے: تھیوری <span class="mono">64</span> گھنٹے، پریکٹیکل <span class="mono">96</span> گھنٹے۔ اس سیمپل میں صرف ٹاپک 1 کھلا ہے، باقی جلد آ رہے ہیں۔'}
+  },
+  goals:[
+    ["🕰️","<b>ترتیب یاد ہوگی:</b> 1860 سے آج تک انجن اور گاڑی کی بڑی تبدیلیاں کس ترتیب سے آئیں۔"],
+    ["⚙️",'<b>فرق سمجھ آئے گا:</b> <span class="en">History of Automobile</span> اور <span class="en">History of Engine</span> دو الگ کہانیاں کیوں ہیں۔'],
+    ["🔥",'<b>چار اسٹروک کی جڑ:</b> Otto کا <span class="en">Four-Stroke Cycle</span> آج کے پیٹرول انجن کی بنیاد کیوں ہے۔'],
+    ["🏭",'<b>گاڑی عام کیسے ہوئی:</b> <span class="en">Model T</span> اور <span class="en">Assembly Line</span> نے قیمت کیسے گھٹائی۔']],
+  subtopics:[
+    {code:"1.1",cls:"a",h:"گاڑی کی تاریخ",alt:'<span class="en">History of Automobile</span>',
+     p:"گاڑی کا مطلب ہے: بغیر گھوڑے کے خود چلنے والی سواری۔ پہلی کامیاب گاڑی تین پہیوں والی تھی، پھر لمبا سفر ثابت ہوا، پھر گاڑی امیروں کی چیز سے عام آدمی کی سواری بن گئی۔",
+     items:['<span class="mono">1885</span> — Benz کی تین پہیوں والی گاڑی','<span class="mono">1888</span> — Bertha Benz کا لمبا سفر','<span class="mono">1908</span> — Ford Model T، سستی گاڑی','<span class="mono">1913</span> — Assembly Line، تیز پیداوار']},
+    {code:"1.2",cls:"b",h:"انجن کی تاریخ",alt:'<span class="en">History of an Engine</span>',
+     p:'انجن گاڑی سے پہلے آیا۔ پہلے بھاپ کا انجن تھا، پھر سلنڈر کے اندر دھماکے سے طاقت لینے کا خیال آیا — یہی <span class="en">Internal Combustion (I.C.) Engine</span> ہے، جس کا پورا مضمون آپ پڑھ رہے ہیں۔',
+     items:['<span class="mono">1860</span> — Lenoir کا عملی گیس انجن','<span class="mono">1876</span> — Otto کا Four-Stroke Cycle','<span class="mono">1892–97</span> — Diesel انجن: بغیر اسپارک کے آگ','آج — <span class="en">EFI</span>، ہائبرڈ اور الیکٹرک دور']}],
+  whyLabel:"کیوں اہم ہے؟ ", prev:"← پچھلا", next:"اگلا →", tlGroup:"ٹائم لائن کے سال",
+  terms:[
+    ["Internal Combustion","انٹرنل کمبسچن","سلنڈر کے اندر فیول جل کر طاقت بنانا۔ I.C. کا مطلب یہی ہے۔"],
+    ["Four-Stroke Cycle","فور اسٹروک سائیکل","Intake، Compression، Power، Exhaust — پسٹن کی چار حرکتیں، ایک مکمل چکر۔"],
+    ["Piston & Cylinder","پسٹن اور سلنڈر","سلنڈر نالی ہے، پسٹن اس کے اندر اوپر نیچے چلنے والا حصہ۔"],
+    ["Compression","کمپریشن","ہوا یا مرکب کو دبا کر چھوٹی جگہ میں بند کرنا — دباؤ اور گرمی بڑھتی ہے۔"],
+    ["Spark Plug","اسپارک پلگ","پیٹرول انجن میں چنگاری دے کر مرکب کو آگ لگانے والا حصہ۔"],
+    ["Patent","پیٹنٹ","ایجاد کا قانونی حق — موجد کا نام اور حق محفوظ ہو جاتا ہے۔"],
+    ["Assembly Line","اسمبلی لائن","گاڑی لائن پر آگے بڑھتی ہے، ہر مزدور ایک ہی کام کرتا ہے — پیداوار تیز۔"],
+    ["EFI / Hybrid / EV","ای ایف آئی / ہائبرڈ / ای وی","EFI: کمپیوٹر سے فیول۔ Hybrid: انجن + موٹر۔ EV: صرف بیٹری اور موٹر۔"]],
+  teacherPanel:"کلاس میں پڑھانے کی ترتیب", notesShow:"نوٹس دکھائیں", notesHide:"نوٹس چھپائیں",
+  boardTitle:"📋 بورڈ پر لکھنے کے پوائنٹس — Board Points",
+  board:[
+    '<span class="mono">1860</span> Lenoir — پہلا عملی گیس انجن',
+    '<span class="mono">1876</span> Otto — Four-Stroke Cycle (پیٹرول انجن کی بنیاد)',
+    '<span class="mono">1885</span> Benz Patent-Motorwagen — پہلی گاڑی (پیٹنٹ <span class="mono">1886</span>)',
+    '<span class="mono">1888</span> Bertha Benz — پہلا لمبا سفر، گاڑی قابلِ بھروسا ثابت',
+    '<span class="mono">1892</span> Diesel پیٹنٹ، <span class="mono">1897</span> چلتا ہوا ڈیزل انجن — کمپریشن سے آگ',
+    '<span class="mono">1908</span> Ford Model T + <span class="mono">1913</span> Assembly Line — گاڑی عام آدمی تک',
+    'آج: <span class="en">EFI</span>، ہائبرڈ، <span class="en">EV</span> — کم فیول، کم دھواں'],
+  miscTitle:"⚠️ عام غلط فہمیاں",
+  misc:["”گاڑی پہلے آئی، انجن بعد میں“ — نہیں، انجن پہلے بنا، گاڑی بعد میں۔",
+        "”ڈیزل انجن میں بھی اسپارک پلگ ہوتا ہے“ — نہیں، ڈیزل کمپریشن کی گرمی سے جلتا ہے۔",
+        "”Benz کی گاڑی چار پہیوں والی تھی“ — نہیں، تین پہیے تھے۔"],
+  askTitle:"🗣️ کلاس میں پوچھنے کے سوال",
+  ask:["اگر Otto کا چار اسٹروک نہ ہوتا تو آج کا پیٹرول انجن کیسا ہوتا؟",
+       "Bertha Benz کے سفر نے گاڑی کی فروخت پر کیا اثر ڈالا ہوگا؟",
+       "Assembly Line سے قیمت کیوں گری؟ ایک مثال سے سمجھائیں۔"],
+  summaryTitle:"⏱️ 60 سیکنڈ کا خلاصہ",
+  summary:'<span class="mono">1860</span> Lenoir نے عملی گیس انجن بنایا۔ <span class="mono">1876</span> Otto نے چار اسٹروک دیا — آج کے پیٹرول انجن کی بنیاد۔ <span class="mono">1885</span> Benz نے پہلی گاڑی بنائی، <span class="mono">1888</span> میں Bertha Benz نے لمبا سفر کر کے اسے ثابت کیا۔ <span class="mono">1897</span> Diesel انجن چلا — بغیر اسپارک، کمپریشن سے آگ۔ <span class="mono">1908</span> Model T اور <span class="mono">1913</span> Assembly Line نے گاڑی سستی کر دی۔ آج دور ہے <span class="en">EFI</span>، ہائبرڈ اور <span class="en">EV</span> کا۔',
+  flashHint:"جواب دیکھنے کے لیے ٹیپ کریں",
+  flashcards:[
+    ["سوال: Four-Stroke Cycle کس نے اور کب دیا؟","Nikolaus Otto نے 1876 میں۔ Intake، Compression، Power، Exhaust — یہی آج کے پیٹرول انجن کا اصول ہے۔"],
+    ["سوال: پہلی گاڑی کس کی تھی اور کتنے پہیے تھے؟","Karl Benz کی Patent-Motorwagen، 1885 میں مکمل ہوئی (پیٹنٹ 1886)، تین پہیے تھے۔"],
+    ["سوال: ڈیزل انجن میں آگ کیسے لگتی ہے؟","اسپارک پلگ سے نہیں — ہوا کو زور سے دبانے (Compression) سے اتنی گرمی بنتی ہے کہ ڈیزل خود جل اٹھتا ہے۔"],
+    ["سوال: گاڑی عام آدمی تک کیسے پہنچی؟","Ford Model T (1908) سستی گاڑی تھی، اور Assembly Line (1913) سے پیداوار تیز ہوئی تو قیمت اور گھٹ گئی۔"]],
+  quizReset:"کوئز دوبارہ کریں",
+  scoreNone:"ابھی کوئی سوال حل نہیں ہوا — شروع کریں!",
+  scoreSome:function(d,r){ return d + " سوال ہو گئے، " + r + " باقی ہیں۔"; },
+  scoreFull:"شاباش! پورے نمبر — ٹاپک 1 پکا ہو گیا۔ 🎉",
+  scoreGood:"بہت خوب! غلط والے سوال ٹائم لائن میں دوبارہ دیکھ لیں۔",
+  scoreLow:"کوئی بات نہیں — ٹائم لائن ایک بار پھر پڑھ کر دوبارہ کوشش کریں۔",
+  topicOpen:"یہ ٹاپک کھلا ہے — پڑھیں ↓", comingSoon:"جلد آ رہا ہے",
+  nextTag:"NEXT · TOPIC 2", nextTitle:"اگلا ٹاپک: گاڑی کے اہم حصے",
+  nextText:'<span class="en">Main Components of Vehicle</span> — انجن، گیئر باکس، کلچ، ڈرائیو شافٹ، بریک اور اسٹیئرنگ: ہر حصہ کیا کرتا ہے اور آپس میں کیسے جڑا ہے۔ تاریخ کے بعد اب گاڑی کو کھول کر دیکھیں گے۔',
+  footer1:'<span class="en">DAE Visual Lectures · AD-133 I.C. Engines — Sample Lesson</span> · یہ DAE (Diploma of Associate Engineer) طلبہ اور اساتذہ کے لیے بنایا گیا ایک سیمپل / پروٹوٹائپ ہے، کسی سرکاری ادارے کی ویب سائٹ نہیں۔ مواد اپنی آسان زبان میں لکھا گیا ہے۔',
+  footer2:'یہ سیمپل مفت ہوسٹنگ کے لیے تیار ہے — مفت سب ڈومین جیسے <span class="mono">pages.dev</span>، <span class="mono">netlify.app</span> یا <span class="mono">github.io</span> پر بغیر کسی پیڈ ڈومین کے چل سکتا ہے۔'
+},
+en:{
+  courseName:"I.C. Engines — First Year, Auto & Farm Machinery",
+  modeTeacher:"Teacher Mode", modeStudent:"Student Mode", modeGroup:"Choose mode",
+  badge:"Sample prototype — for DAE students, not an official website",
+  daeBadges:["DAE · Diploma of Associate Engineer","Auto & Farm Machinery","AD-133 · I.C. Engines"],
+  h1:'The Story of the Engine:<br><span class="hl">From Wheels to Hybrid</span>',
+  heroAlt:'<span class="ur-txt">ٹاپک 1 · گاڑی اور انجن کی تاریخ</span>',
+  heroSub:"Today we learn how the automobile and its engine came into being — from a simple gas engine to today's EFI, hybrid and electric vehicles. History is not for memorising; it is a story to understand.",
+  stats:[["64 hrs","Theory"],["96 hrs","Practical"],["2 hrs","This topic — Topic 1"],["14","Total topics"]],
+  guideTeacherT:"Guide for the teacher",
+  guideTeacher:"Open this page on the projector. First show the moving engine and ask: “Why is this piston moving up and down?” Then walk through the timeline one year at a time. Close the lecture with the board points and the quiz.",
+  guideStudentT:"Guide for the student",
+  guideStudent:"Study on your phone at home: tap each year on the timeline and read the story, then revise the “60-second summary” and the flashcards, and finally take the quiz to see your score. Note down anything you get stuck on and ask it in class tomorrow.",
+  audioTitle:"🔊 Listen — Audio Tutorial",
+  audioDesc:"Listen to the full lesson in English, or press the “Listen” button beside any section below. The voice is your own phone/computer voice — free, with no data cost.",
+  listenFull:"▶ Listen to full lesson", listen:"🔊 Listen", pause:"⏸ Pause", resume:"▶ Resume", stop:"⏹ Stop",
+  audioReady:"Ready — press a button to listen.",
+  audioPlaying:function(t){ return "Now playing: " + t; },
+  audioPaused:function(t){ return "Paused: " + t + " — press Resume."; },
+  audioDone:"Finished. Press a button to listen again.",
+  audioNoUrdu:"Sorry — this device has no Urdu voice installed, so the audio was not played. The full Urdu text is available below; installing Urdu Text-to-Speech in your device Settings will enable the voice.",
+  audioUnsupported:"This browser does not support speech. The full text is available below.",
+  fullLessonTitle:"Full lesson — Topic 1",
+  engineTitle:"Four-Stroke Engine — Preview",
+  engineAria:"Animation of a four-stroke engine: piston, valves and crankshaft in motion",
+  play:"Play ▶", pauseAnim:"Pause ⏸", speedSlow:"Speed: Slow", speedFast:"Speed: Fast",
+  dragHint:"Move your finger/mouse over the engine card for a light 3D tilt. On a weak phone, turn Lite on.",
+  rpmTitle:"Crankshaft RPM Meter",
+  rpmNote:"The needle and number are measured from the actual crankshaft rotation above. Demo speed is shown ×100 for learning; raise the speed and RPM rises, pause and it falls to zero.",
+  rpmAria:"RPM meter: crankshaft speed, demo speed shown multiplied by one hundred for learning",
+  liteOff:"Lite: Off", liteOn:"Lite: On ⚡",
+  strokeNotes:[
+    "Intake: piston moves down, intake valve open — air and fuel enter.",
+    "Compression: both valves closed, piston moves up — the mixture is compressed.",
+    "Power: the spark ignites the mixture! Piston is pushed down — this is where power is made.",
+    "Exhaust: exhaust valve open, piston moves up — burnt gases leave."],
+  sections:{
+    goals:{h:"What will we learn today?",alt:'<span class="ur-txt">آج کے مقاصد</span>',intro:"By the end of the lecture you will be able to explain these four points in your own words. That is the real test of this topic."},
+    subtopics:{h:"The two parts of this topic",alt:'<span class="en">1.1 &amp; 1.2</span>',intro:"In the syllabus this topic has two parts. One is the story of the automobile, the other is the story of the engine — they grew together, but they started separately."},
+    timeline:{h:"A journey through time — Timeline",alt:'<span class="ur-txt">ٹائم لائن</span>',intro:"Tap any year to read its story, or press “Listen” to hear that year. The teacher steps through it in class; the student revises at home at their own pace."},
+    terms:{h:"Key Terms",alt:'<span class="ur-txt">اہم اصطلاحات</span>',intro:"These words will return again and again in this subject. Learn the English name and understand the meaning — that is what helps in the exam and the workshop."},
+    teacher:{h:"Teacher Notes & Board Points",alt:'<span class="ur-txt">استاد کے نوٹس</span>'},
+    revision:{h:"Home Revision — Student Mode",alt:'<span class="ur-txt">گھر پر دہرائی</span>',intro:"Just five minutes after the lecture: first read or listen to the 60-second summary, then tap each card only after you have thought of the answer yourself."},
+    quiz:{h:"Check Yourself — Quiz",alt:'<span class="ur-txt">کوئز</span>',intro:"Choose an answer and you will immediately see whether it is right or wrong, along with the reason."},
+    roadmap:{h:"The Full Course — Topic Map",alt:'<span class="ur-txt">ٹاپکس کا نقشہ</span>',intro:"This is the complete AD-133 I.C. Engines outline: 64 theory hours and 96 practical hours. In this sample only Topic 1 is open; the rest are coming soon."}
+  },
+  goals:[
+    ["🕰️","<b>The sequence:</b> the order in which the engine and the automobile changed from 1860 to today."],
+    ["⚙️","<b>The difference:</b> why History of Automobile and History of Engine are two separate stories."],
+    ["🔥","<b>The root of four-stroke:</b> why Otto's Four-Stroke Cycle is the basis of today's petrol engine."],
+    ["🏭","<b>How cars became common:</b> how the Model T and the Assembly Line brought the price down."]],
+  subtopics:[
+    {code:"1.1",cls:"a",h:"History of Automobile",alt:'<span class="ur-txt">گاڑی کی تاریخ</span>',
+     p:"An automobile is a vehicle that moves by itself, without a horse. The first successful car had three wheels; then a long journey proved it reliable; then the car went from a rich man's luxury to the common man's transport.",
+     items:['<span class="mono">1885</span> — Benz builds the three-wheeled car','<span class="mono">1888</span> — Bertha Benz makes the long journey','<span class="mono">1908</span> — Ford Model T, the affordable car','<span class="mono">1913</span> — Assembly Line, fast production']},
+    {code:"1.2",cls:"b",h:"History of an Engine",alt:'<span class="ur-txt">انجن کی تاریخ</span>',
+     p:"The engine came before the car. First there was the steam engine, then came the idea of taking power from an explosion inside a cylinder — that is the Internal Combustion (I.C.) Engine, the subject you are studying.",
+     items:['<span class="mono">1860</span> — Lenoir builds a practical gas engine','<span class="mono">1876</span> — Otto and the Four-Stroke Cycle','<span class="mono">1892–97</span> — Diesel engine: fire without a spark',"Today — the EFI, hybrid and electric era"]}],
+  whyLabel:"Why it matters: ", prev:"← Previous", next:"Next →", tlGroup:"Timeline years",
+  terms:[
+    ["Internal Combustion","انٹرنل کمبسچن","Burning fuel inside the cylinder to make power. That is what “I.C.” means."],
+    ["Four-Stroke Cycle","فور اسٹروک سائیکل","Intake, Compression, Power, Exhaust — four piston movements, one complete cycle."],
+    ["Piston & Cylinder","پسٹن اور سلنڈر","The cylinder is the bore; the piston is the part that moves up and down inside it."],
+    ["Compression","کمپریشن","Squeezing air or mixture into a small space — pressure and temperature rise."],
+    ["Spark Plug","اسپارک پلگ","The part that gives the spark to ignite the mixture in a petrol engine."],
+    ["Patent","پیٹنٹ","The legal right to an invention — the inventor's name and right are protected."],
+    ["Assembly Line","اسمبلی لائن","The car moves along a line and each worker does one job — production becomes fast."],
+    ["EFI / Hybrid / EV","ای ایف آئی / ہائبرڈ / ای وی","EFI: computer-controlled fuel. Hybrid: engine + motor. EV: battery and motor only."]],
+  teacherPanel:"How to teach this in class", notesShow:"Show notes", notesHide:"Hide notes",
+  boardTitle:"📋 Board Points",
+  board:[
+    '<span class="mono">1860</span> Lenoir — first practical gas engine',
+    '<span class="mono">1876</span> Otto — Four-Stroke Cycle (basis of the petrol engine)',
+    '<span class="mono">1885</span> Benz Patent-Motorwagen — first automobile (patented <span class="mono">1886</span>)',
+    '<span class="mono">1888</span> Bertha Benz — first long journey; the car proved reliable',
+    '<span class="mono">1892</span> Diesel patent, <span class="mono">1897</span> working diesel engine — ignition by compression',
+    '<span class="mono">1908</span> Ford Model T + <span class="mono">1913</span> Assembly Line — the car reaches the common man',
+    'Today: EFI, hybrid, EV — less fuel, less smoke'],
+  miscTitle:"⚠️ Common misconceptions",
+  misc:["“The car came first, the engine later” — no, the engine was built first, the car came after.",
+        "“A diesel engine also has a spark plug” — no, diesel ignites from the heat of compression.",
+        "“Benz's car had four wheels” — no, it had three wheels."],
+  askTitle:"🗣️ Questions to ask in class",
+  ask:["If Otto's four-stroke cycle had not existed, what would today's petrol engine look like?",
+       "What effect would Bertha Benz's journey have had on car sales?",
+       "Why did the Assembly Line reduce the price? Explain with an example."],
+  summaryTitle:"⏱️ The 60-Second Summary",
+  summary:'<span class="mono">1860</span> Lenoir built a practical gas engine. <span class="mono">1876</span> Otto gave the four-stroke cycle — the basis of today\'s petrol engine. <span class="mono">1885</span> Benz built the first automobile, and in <span class="mono">1888</span> Bertha Benz proved it with a long journey. <span class="mono">1897</span> the diesel engine ran — no spark, ignition by compression. <span class="mono">1908</span> the Model T and <span class="mono">1913</span> the Assembly Line made cars affordable. Today is the era of EFI, hybrid and EV.',
+  flashHint:"Tap to see the answer",
+  flashcards:[
+    ["Question: Who gave the Four-Stroke Cycle, and when?","Nikolaus Otto, in 1876. Intake, Compression, Power, Exhaust — this is still the principle of today's petrol engine."],
+    ["Question: Whose was the first automobile, and how many wheels did it have?","Karl Benz's Patent-Motorwagen, completed in 1885 (patented 1886), with three wheels."],
+    ["Question: How does fuel ignite in a diesel engine?","Not by a spark plug — compressing the air makes it so hot that the diesel ignites by itself."],
+    ["Question: How did the car reach the common man?","The Ford Model T (1908) was affordable, and the Assembly Line (1913) made production fast, so the price fell further."]],
+  quizReset:"Retake the quiz",
+  scoreNone:"No question attempted yet — let's start!",
+  scoreSome:function(d,r){ return d + " done, " + r + " remaining."; },
+  scoreFull:"Excellent! Full marks — Topic 1 is mastered. 🎉",
+  scoreGood:"Very good! Look at the wrong ones again on the timeline.",
+  scoreLow:"No problem — read the timeline once more and try again.",
+  topicOpen:"This topic is open — read it ↓", comingSoon:"Coming soon",
+  nextTag:"NEXT · TOPIC 2", nextTitle:"Next topic: Main Components of Vehicle",
+  nextText:"Engine, gearbox, clutch, drive shaft, brakes and steering: what each part does and how they are connected. After the history, we open up the vehicle itself.",
+  footer1:'<span class="en">DAE Visual Lectures · AD-133 I.C. Engines — Sample Lesson</span> · This is a sample / prototype made for DAE (Diploma of Associate Engineer) students and teachers, not the website of any official institution. The content is written in our own simple words.',
+  footer2:'This sample is ready for free hosting — it can run on a free subdomain such as <span class="mono">pages.dev</span>, <span class="mono">netlify.app</span> or <span class="mono">github.io</span> without any paid domain.'
+}};
+
+/* Timeline stops: shared year/name, text per language */
+var STOPS = [
+ {year:"1860", name:"Lenoir",
+  ur:{title:"لینوئر کا گیس انجن", alt:'<span class="en">Étienne Lenoir — first practical gas engine</span>',
+      body:"فرانسیسی موجد ایٹین لینوئر نے پہلا ایسا انجن بنایا جو واقعی کام کرتا تھا۔ یہ کوئلے کی گیس (coal gas) پر چلتا تھا اور کارخانوں میں استعمال ہوا۔ طاقت کم تھی اور فیول زیادہ لگتا تھا، مگر ثابت ہو گیا کہ سلنڈر کے اندر دھماکے سے مشین چل سکتی ہے۔",
+      why:"یہیں سے I.C. Engine کا دور شروع ہوا — بھاپ کے بغیر، اندر کے دھماکے سے طاقت۔"},
+  en:{title:"Lenoir's Gas Engine", alt:'<span class="ur-txt">لینوئر کا گیس انجن</span>',
+      body:"French inventor Étienne Lenoir built the first engine that truly worked. It ran on coal gas and was used in factories. Power was low and fuel use was high, but it proved that an explosion inside a cylinder could drive a machine.",
+      why:"This is where the I.C. Engine era began — power from an internal explosion, without steam."}},
+ {year:"1876", name:"Otto",
+  ur:{title:"اوٹو کا چار اسٹروک", alt:'<span class="en">Nikolaus Otto — four-stroke cycle</span>',
+      body:"جرمن انجینئر نکولاس اوٹو نے چار اسٹروک کا اصول دیا: Intake (مرکب اندر)، Compression (دباؤ)، Power (دھماکا، طاقت)، Exhaust (دھواں باہر)۔ مرکب کو پہلے دبانے سے انجن پہلے سے کہیں زیادہ طاقتور اور کفایتی ہو گیا۔",
+      why:"آج کا تقریباً ہر پیٹرول انجن اسی Otto Cycle پر چلتا ہے — ٹاپک 4 میں ہم اسے تفصیل سے پڑھیں گے۔"},
+  en:{title:"Otto's Four-Stroke Cycle", alt:'<span class="ur-txt">اوٹو کا چار اسٹروک</span>',
+      body:"German engineer Nikolaus Otto gave the four-stroke principle: Intake (mixture in), Compression (squeeze), Power (explosion, power), Exhaust (smoke out). Compressing the mixture first made the engine far more powerful and economical than before.",
+      why:"Almost every petrol engine today runs on this Otto Cycle — we will study it in detail in Topic 4."}},
+ {year:"1885", name:"Benz",
+  ur:{title:"بینز کی پہلی گاڑی", alt:'<span class="en">Karl Benz — Patent-Motorwagen (patented 1886)</span>',
+      body:"کارل بینز نے انجن کو پہیوں والی گاڑی میں لگا دیا۔ یہ تین پہیوں والی Patent-Motorwagen 1885 میں مکمل ہوئی اور 1886 میں اس کا پیٹنٹ ملا۔ یہ دنیا کی پہلی عملی موٹر گاڑی مانی جاتی ہے۔",
+      why:"انجن اور گاڑی پہلی بار ایک ہو گئے — یہیں سے Automobile کی تاریخ شروع ہوتی ہے۔"},
+  en:{title:"Benz Builds the First Automobile", alt:'<span class="ur-txt">بینز کی پہلی گاڑی</span>',
+      body:"Karl Benz fitted an engine into a wheeled vehicle. This three-wheeled Patent-Motorwagen was completed in 1885 and patented in 1886. It is regarded as the world's first practical motor car.",
+      why:"Engine and vehicle became one for the first time — the history of the automobile starts here."}},
+ {year:"1888", name:"Bertha Benz",
+  ur:{title:"برتھا بینز کا لمبا سفر", alt:'<span class="en">Bertha Benz — first long-distance journey</span>',
+      body:"کارل بینز کی اہلیہ برتھا بینز نے بغیر بتائے گاڑی نکالی اور تقریباً 106 کلومیٹر کا سفر طے کیا۔ راستے میں فیول بھی خریدا اور چھوٹی مرمت بھی خود کی۔ اس سفر نے دنیا کو دکھا دیا کہ گاڑی صرف تجربہ نہیں، سفر کا ذریعہ ہے۔",
+      why:"ایک سفر نے لوگوں کا بھروسا جیت لیا — گاڑی کی مانگ یہیں سے بڑھی۔"},
+  en:{title:"Bertha Benz's Long Journey", alt:'<span class="ur-txt">برتھا بینز کا لمبا سفر</span>',
+      body:"Karl Benz's wife, Bertha Benz, took the car out without telling him and drove about 106 kilometres. On the way she bought fuel and even made small repairs herself. Her journey showed the world that the car was not just an experiment, but a means of travel.",
+      why:"One journey won people's trust — demand for the automobile grew from here."}},
+ {year:"1892", name:"Diesel patent",
+  ur:{title:"ڈیزل کا خیال اور پیٹنٹ", alt:'<span class="en">Rudolf Diesel — compression-ignition patent</span>',
+      body:"روڈولف ڈیزل نے سوچا: اگر ہوا کو بہت زور سے دبایا جائے تو وہ اتنی گرم ہو جائے گی کہ فیول چنگاری کے بغیر خود جل اٹھے گا۔ 1892 میں اس خیال کا پیٹنٹ ملا۔ یہ اسپارک پلگ کے بغیر چلنے والا بالکل نیا اصول تھا۔",
+      why:"پیٹرول کے علاوہ دوسرا راستہ کھلا — کمپریشن سے آگ، زیادہ طاقت اور کفایت۔"},
+  en:{title:"Diesel's Idea and Patent", alt:'<span class="ur-txt">ڈیزل کا خیال اور پیٹنٹ</span>',
+      body:"Rudolf Diesel thought: if air is compressed very strongly, it will become so hot that fuel will ignite by itself, without a spark. This idea was patented in 1892. It was a completely new principle — an engine with no spark plug.",
+      why:"A second path opened besides petrol — ignition by compression, with more power and economy."}},
+ {year:"1897", name:"Diesel engine",
+  ur:{title:"چلتا ہوا ڈیزل انجن", alt:'<span class="en">First working diesel engine</span>',
+      body:"پانچ سال کی محنت کے بعد 1897 میں ڈیزل کا انجن واقعی چل پڑا۔ یہ بھاری تھا مگر فیول کی بچت میں سب سے آگے۔ آج ٹرک، بس، ٹریکٹر اور جنریٹر — جہاں زور چاہیے، وہاں ڈیزل انجن ہے۔",
+      why:"Auto & Farm Machinery میں ڈیزل انجن آپ کا روز کا ساتھی ہوگا — ٹریکٹر اسی پر چلتا ہے۔"},
+  en:{title:"The Working Diesel Engine", alt:'<span class="ur-txt">چلتا ہوا ڈیزل انجن</span>',
+      body:"After five years of work, Diesel's engine actually ran in 1897. It was heavy, but ahead of everything in fuel economy. Today — truck, bus, tractor, generator — wherever pulling power is needed, there is a diesel engine.",
+      why:"In Auto & Farm Machinery the diesel engine will be your daily companion — the tractor runs on it."}},
+ {year:"1908", name:"Model T",
+  ur:{title:"فورڈ ماڈل ٹی — سستی گاڑی", alt:'<span class="en">Ford Model T — the affordable car</span>',
+      body:"ہنری فورڈ نے Model T بنائی جو مضبوط بھی تھی اور سستی بھی۔ اس سے پہلے گاڑی صرف امیروں کی چیز تھی؛ Model T نے گاڑی کو عام آدمی کی پہنچ میں لا دیا۔",
+      why:"گاڑی عیاشی سے ضرورت بن گئی — سڑکوں کا نقشہ بدل گیا۔"},
+  en:{title:"Ford Model T — The Affordable Car", alt:'<span class="ur-txt">فورڈ ماڈل ٹی — سستی گاڑی</span>',
+      body:"Henry Ford built the Model T, which was both strong and affordable. Before it, the car was only for the rich; the Model T brought the car within reach of the common man.",
+      why:"The car changed from luxury to necessity — the face of the roads changed."}},
+ {year:"1913", name:"Assembly line",
+  ur:{title:"اسمبلی لائن — تیز پیداوار", alt:'<span class="en">Moving assembly line</span>',
+      body:"فورڈ کے کارخانے میں گاڑی ایک چلتی لائن پر آگے بڑھتی اور ہر مزدور صرف ایک کام کرتا۔ نتیجہ: گاڑی بننے کا وقت گھنٹوں سے گھٹ گیا اور قیمت مزید نیچے آ گئی۔ یہ طریقہ آج بھی ہر کارخانے میں استعمال ہوتا ہے۔",
+      why:"پیداوار کا یہ اصول آج کی پوری آٹو انڈسٹری کی بنیاد ہے۔"},
+  en:{title:"Assembly Line — Fast Production", alt:'<span class="ur-txt">اسمبلی لائن — تیز پیداوار</span>',
+      body:"In Ford's factory the car moved forward on a moving line and each worker did only one job. The result: the time to build a car fell by hours and the price came down further. This method is still used in every factory today.",
+      why:"This production principle is the foundation of today's entire auto industry."}},
+ {year:"Today", name:"EFI · Hybrid · EV",
+  ur:{title:"آج کا دور: EFI، ہائبرڈ، الیکٹرک", alt:'<span class="en">Modern era — EFI, hybrid &amp; electric</span>',
+      body:"آج انجن کمپیوٹر (ECU) سے چلتا ہے: EFI سسٹم ناپ تول کر فیول دیتا ہے، سینسر ہر لمحہ نگرانی کرتے ہیں۔ ہائبرڈ گاڑی میں انجن اور موٹر مل کر کام کرتے ہیں، اور EV میں انجن ہی نہیں — صرف بیٹری اور موٹر۔ مقصد ایک ہی ہے: کم فیول، کم دھواں، زیادہ طاقت۔",
+      why:"آپ جو مضمون پڑھ رہے ہیں، اس کا مستقبل یہی ہے — مکینک کے ساتھ الیکٹرانکس بھی سیکھنا ہوگی۔"},
+  en:{title:"Today: EFI, Hybrid, Electric", alt:'<span class="ur-txt">آج کا دور</span>',
+      body:"Today's engine is run by a computer (ECU): the EFI system meters fuel precisely and sensors watch every moment. In a hybrid, engine and motor work together, and in an EV there is no engine at all — only a battery and a motor. The goal is one: less fuel, less smoke, more power.",
+      why:"This is the future of the subject you are studying — along with mechanics, you will need electronics too."}}
+];
+var TODAY_YEAR = {ur:"آج", en:"Today"};
+
+/* Quiz: answer index shared, text per language */
+var QUIZ = [
+ {ans:1,
+  ur:{q:"Four-Stroke Cycle عملی شکل میں کس نے دیا؟",
+      opts:["Étienne Lenoir","Nikolaus Otto","Karl Benz","Henry Ford"],
+      why:"درست! Otto نے 1876 میں چار اسٹروک کا اصول دیا — یہی آج کے پیٹرول انجن کی بنیاد ہے۔",
+      no:"نہیں — درست جواب Nikolaus Otto ہے، 1876 میں۔ Lenoir کا انجن اس سے پہلے کا سادہ گیس انجن تھا۔"},
+  en:{q:"Who gave the Four-Stroke Cycle in practical form?",
+      opts:["Étienne Lenoir","Nikolaus Otto","Karl Benz","Henry Ford"],
+      why:"Correct! Otto gave the four-stroke principle in 1876 — it is still the basis of today's petrol engine.",
+      no:"No — the correct answer is Nikolaus Otto, in 1876. Lenoir's engine was the earlier, simple gas engine."}},
+ {ans:0,
+  ur:{q:"Benz Patent-Motorwagen کب مکمل ہوئی اور کتنے پہیے تھے؟",
+      opts:["1885 — تین پہیے","1888 — چار پہیے","1908 — چار پہیے","1876 — تین پہیے"],
+      why:"درست! گاڑی 1885 میں مکمل ہوئی، پیٹنٹ 1886 میں ملا، اور پہیے تین تھے۔",
+      no:"نہیں — گاڑی 1885 میں مکمل ہوئی (پیٹنٹ 1886) اور اس کے تین پہیے تھے۔"},
+  en:{q:"When was the Benz Patent-Motorwagen completed, and how many wheels did it have?",
+      opts:["1885 — three wheels","1888 — four wheels","1908 — four wheels","1876 — three wheels"],
+      why:"Correct! The car was completed in 1885, patented in 1886, and it had three wheels.",
+      no:"No — the car was completed in 1885 (patented 1886) and it had three wheels."}},
+ {ans:1,
+  ur:{q:"Bertha Benz کے 1888 کے سفر کی سب سے بڑی اہمیت کیا تھی؟",
+      opts:["وہ سب سے تیز گاڑی چلانے والی بنیں","ثابت ہوا کہ گاڑی لمبے سفر کے قابل اور قابلِ بھروسا ہے","انہوں نے ڈیزل انجن ایجاد کیا","انہوں نے Assembly Line شروع کی"],
+      why:"درست! تقریباً 106 کلومیٹر کے سفر نے دنیا کو گاڑی پر بھروسا دلایا۔",
+      no:"نہیں — اس سفر نے ثابت کیا کہ گاڑی لمبے سفر کے قابل ہے، اسی سے لوگوں کا بھروسا بنا۔"},
+  en:{q:"What was the greatest importance of Bertha Benz's 1888 journey?",
+      opts:["She became the fastest car driver","It proved the car was capable of long journeys and reliable","She invented the diesel engine","She started the Assembly Line"],
+      why:"Correct! The journey of about 106 kilometres gave the world confidence in the automobile.",
+      no:"No — the journey proved the car could travel long distances; that is what built people's trust."}},
+ {ans:1,
+  ur:{q:"ڈیزل انجن میں فیول کیسے جلتا ہے؟",
+      opts:["اسپارک پلگ کی چنگاری سے","کمپریشن سے گرم ہوا میں خود جل اٹھتا ہے","بیٹری کی گرمی سے","ایگزاسٹ کی آگ سے"],
+      why:"درست! ڈیزل انجن میں اسپارک پلگ نہیں ہوتا — دبی ہوئی گرم ہوا فیول کو جلا دیتی ہے۔",
+      no:"نہیں — ڈیزل میں اسپارک پلگ نہیں ہوتا؛ کمپریشن کی گرمی فیول کو جلاتی ہے۔"},
+  en:{q:"How does fuel ignite in a diesel engine?",
+      opts:["By the spark of a spark plug","It ignites by itself in air heated by compression","By heat from the battery","By fire from the exhaust"],
+      why:"Correct! A diesel engine has no spark plug — the hot compressed air ignites the fuel.",
+      no:"No — a diesel has no spark plug; the heat of compression ignites the fuel."}},
+ {ans:1,
+  ur:{q:"Assembly Line (1913) کا سب سے بڑا فائدہ کیا ہوا؟",
+      opts:["گاڑی زیادہ بھاری ہو گئی","پیداوار تیز ہوئی اور گاڑی سستی ہو گئی","انجن ختم ہو گیا","فیول مفت ملنے لگا"],
+      why:"درست! ہر مزدور ایک کام کرتا، گاڑی لائن پر آگے بڑھتی — وقت اور قیمت دونوں گھٹ گئے۔",
+      no:"نہیں — Assembly Line سے پیداوار تیز ہوئی اور گاڑی کی قیمت گھٹ گئی۔"},
+  en:{q:"What was the biggest benefit of the Assembly Line (1913)?",
+      opts:["Cars became heavier","Production became fast and cars became affordable","The engine came to an end","Fuel became free"],
+      why:"Correct! Each worker did one job while the car moved along the line — both time and price fell.",
+      no:"No — the Assembly Line made production fast and brought the price of cars down."}}
+];
+
+/* AD-133 roadmap: [English title, Urdu title] */
+var TOPICS = [
+ ["History and development of automobile","گاڑی اور انجن کی تاریخ"],
+ ["Main components of vehicle","گاڑی کے اہم حصے"],
+ ["Construction and working of IC engine parts","انجن کے حصوں کی بناوٹ اور کام"],
+ ["IC engine fundamentals and operations","انجن کے بنیادی اصول — چار اسٹروک پیٹرول/ڈیزل"],
+ ["Valve train mechanism","والو ٹرین کا نظام"],
+ ["Classifications of engines","انجن کی اقسام"],
+ ["Engine bearings","انجن بیئرنگز"],
+ ["Intake system","انٹیک سسٹم"],
+ ["Exhaust system","ایگزاسٹ سسٹم"],
+ ["Cooling system","کولنگ سسٹم"],
+ ["Lubricating system","لبریکیشن سسٹم"],
+ ["Petrol fuel system","پیٹرول فیول سسٹم"],
+ ["Ignition system","اگنیشن سسٹم"],
+ ["Four-stroke motorcycle engine","چار اسٹروک موٹر سائیکل انجن"]
+];
+
+/* ---------------- 2) STATE + RENDER ---------------- */
+var lang = "ur", mode = "teacher", tlCur = 0, notesHidden = false, lite = false;
+var quizAnswers = QUIZ.map(function(){ return null; });
+var flashOpen = [false,false,false,false];
+function T(){ return UI[lang]; }
+function strip(html){ var d=document.createElement("div"); d.innerHTML=html; return d.textContent.replace(/\s+/g," ").trim(); }
+function yearLabel(s){ return s.year==="Today" ? TODAY_YEAR[lang] : s.year; }
+
+function renderStatic(){
+  var t=T();
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==="ur" ? "rtl" : "ltr";
+  document.title = lang==="ur" ? "DAE Visual Lectures — AD-133 I.C. Engines · ٹاپک 1: گاڑی اور انجن کی تاریخ"
+                               : "DAE Visual Lectures — AD-133 I.C. Engines · Topic 1: History of Automobile";
+  $("courseName").textContent=t.courseName;
+  $("modeTeacher").textContent=t.modeTeacher;
+  $("modeStudent").textContent=t.modeStudent;
+  $("modeGroup").setAttribute("aria-label",t.modeGroup);
+  $("modeTeacher").setAttribute("aria-pressed",mode==="teacher"?"true":"false");
+  $("modeStudent").setAttribute("aria-pressed",mode==="student"?"true":"false");
+  var lbs=document.querySelectorAll(".lang-toggle button");
+  for(var i=0;i<lbs.length;i++) lbs[i].setAttribute("aria-pressed",lbs[i].getAttribute("data-lang")===lang?"true":"false");
+  $("badge").textContent=t.badge;
+  $("daeBadges").innerHTML=t.daeBadges.map(function(b){return '<span class="dae-badge">'+esc(b)+'</span>';}).join("");
+  $("h1").innerHTML=t.h1;
+  $("heroAlt").innerHTML=t.heroAlt;
+  $("heroSub").innerHTML=t.heroSub;
+  $("statRow").innerHTML=t.stats.map(function(s){
+    return '<div class="stat"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>';}).join("");
+  $("guideTitle").textContent = mode==="teacher" ? t.guideTeacherT : t.guideStudentT;
+  $("guideText").textContent  = mode==="teacher" ? t.guideTeacher  : t.guideStudent;
+  $("audioTitle").textContent=t.audioTitle;
+  $("audioDesc").textContent=t.audioDesc;
+  $("listenFull").textContent=t.listenFull;
+  $("engineTitle").textContent=t.engineTitle;
+  $("engineCanvas").setAttribute("aria-label",t.engineAria);
+  $("dragHint").textContent=t.dragHint;
+  $("rpmTitle").textContent=t.rpmTitle;
+  $("rpmNote").textContent=t.rpmNote;
+  $("rpmPanel").setAttribute("aria-label",t.rpmAria);
+  Object.keys(t.sections).forEach(function(k){
+    var s=t.sections[k];
+    var h=document.querySelector('[data-sec-h="'+k+'"]'); if(h) h.textContent=s.h;
+    var a=document.querySelector('[data-sec-alt="'+k+'"]'); if(a) a.innerHTML=s.alt||"";
+    var intro=document.querySelector('[data-sec-intro="'+k+'"]'); if(intro&&s.intro) intro.innerHTML=s.intro;
+  });
+  var lbtns=document.querySelectorAll("[data-listen]");
+  for(var j=0;j<lbtns.length;j++) lbtns[j].textContent=t.listen;
+  $("tlPrev").textContent=t.prev; $("tlNext").textContent=t.next;
+  $("tlRail").setAttribute("aria-label",t.tlGroup);
+  $("tlWhyLabel").textContent=t.whyLabel;
+  $("teacherPanelTitle").textContent=t.teacherPanel;
+  $("boardTitle").textContent=t.boardTitle;
+  $("miscTitle").textContent=t.miscTitle;
+  $("askTitle").textContent=t.askTitle;
+  $("summaryTitle").textContent=t.summaryTitle;
+  $("summaryText").innerHTML=t.summary;
+  $("quizReset").textContent=t.quizReset;
+  $("nextTag").textContent=t.nextTag;
+  $("nextTitle").textContent=t.nextTitle;
+  $("nextText").innerHTML=t.nextText;
+  $("footer1").innerHTML=t.footer1;
+  $("footer2").innerHTML=t.footer2;
+  syncNotes(); syncAudioUI(); updateEngineLabels();
+}
+function syncNotes(){
+  var t=T();
+  $("notesBody").hidden=notesHidden;
+  $("notesToggle").textContent=notesHidden?t.notesShow:t.notesHide;
+  $("notesToggle").setAttribute("aria-expanded",notesHidden?"false":"true");
+}
+function renderLists(){
+  var t=T();
+  $("goalsBox").innerHTML=t.goals.map(function(g){
+    return '<div class="goal tilt"><span class="g-ic">'+g[0]+'</span><p>'+g[1]+'</p></div>';}).join("");
+  $("subBox").innerHTML=t.subtopics.map(function(s){
+    return '<article class="sub-card '+s.cls+'"><span class="sub-code">'+s.code+'</span><h3>'+esc(s.h)+'</h3>'+
+      '<span class="alt">'+s.alt+'</span><p>'+s.p+'</p><ul>'+
+      s.items.map(function(i){return '<li>'+i+'</li>';}).join("")+'</ul></article>';}).join("");
+  $("termsBox").innerHTML=t.terms.map(function(x){
+    return '<div class="term"><span class="en">'+esc(x[0])+'</span><span class="pron">'+esc(x[1])+'</span><p>'+esc(x[2])+'</p></div>';}).join("");
+  $("boardList").innerHTML=t.board.map(function(b){return '<li>'+b+'</li>';}).join("");
+  $("miscList").innerHTML=t.misc.map(function(b){return '<li>'+esc(b)+'</li>';}).join("");
+  $("askList").innerHTML=t.ask.map(function(b){return '<li>'+esc(b)+'</li>';}).join("");
+  $("cardsBox").innerHTML=t.flashcards.map(function(f,i){
+    return '<button type="button" class="flash tilt'+(flashOpen[i]?' open':'')+'" data-flash="'+i+'" aria-expanded="'+flashOpen[i]+'">'+
+      '<span class="q">'+esc(f[0])+'</span><span class="hint">'+esc(t.flashHint)+'</span>'+
+      '<span class="a">'+esc(f[1])+'</span></button>';}).join("");
+  var fl=document.querySelectorAll("[data-flash]");
+  for(var i=0;i<fl.length;i++) fl[i].addEventListener("click",function(){
+    var idx=+this.getAttribute("data-flash");
+    flashOpen[idx]=!flashOpen[idx];
+    this.classList.toggle("open",flashOpen[idx]);
+    this.setAttribute("aria-expanded",flashOpen[idx]?"true":"false");
+  });
+  $("roadBox").innerHTML=TOPICS.map(function(tp,i){
+    var open=i===0;
+    var primary=lang==="ur"?tp[1]:tp[0], alt=lang==="ur"?tp[0]:tp[1];
+    var tag=open?'<a class="tag" href="#timeline">'+esc(t.topicOpen)+'</a>'
+                :'<span class="tag">'+esc(t.comingSoon)+'</span>';
+    return '<div class="topic tilt '+(open?'open':'soon')+'"><span class="no">TOPIC '+(i+1)+(open?' · 2 hrs':'')+'</span>'+
+      '<h4>'+esc(primary)+'</h4><span class="alt '+(lang==="ur"?'en':'ur-txt')+'">'+esc(alt)+'</span>'+tag+'</div>';
+  }).join("");
+}
+function renderTimeline(){
+  var rail=$("tlRail"); rail.innerHTML="";
+  STOPS.forEach(function(s,i){
+    var b=document.createElement("button");
+    b.type="button"; b.className="tl-stop";
+    b.setAttribute("aria-pressed",i===tlCur?"true":"false");
+    b.innerHTML='<span class="yr"></span><span class="nm"></span>';
+    b.querySelector(".yr").textContent=yearLabel(s);
+    b.querySelector(".nm").textContent=s.name;
+    b.addEventListener("click",function(){ tlCur=i; renderTimeline(); });
+    rail.appendChild(b);
+  });
+  var s=STOPS[tlCur], d=s[lang];
+  $("tlYear").textContent=yearLabel(s);
+  $("tlTitle").textContent=d.title;
+  $("tlAlt").innerHTML=d.alt;
+  $("tlBody").textContent=d.body;
+  $("tlWhy").textContent=d.why;
+  $("tlCount").textContent=(tlCur+1)+" / "+STOPS.length;
+  $("tlBar").style.width=((tlCur+1)/STOPS.length*100)+"%";
+  $("tlPrev").disabled=tlCur===0;
+  $("tlNext").disabled=tlCur===STOPS.length-1;
+}
+function renderQuiz(){
+  var t=T(), box=$("quizBox"); box.innerHTML="";
+  QUIZ.forEach(function(item,qi){
+    var d=item[lang], chosen=quizAnswers[qi];
+    var card=document.createElement("div"); card.className="quiz-q";
+    var h=document.createElement("h4");
+    h.innerHTML='<span class="mono">Q'+(qi+1)+'.</span> ';
+    h.appendChild(document.createTextNode(d.q));
+    card.appendChild(h);
+    var opts=document.createElement("div"); opts.className="opts";
+    d.opts.forEach(function(text,oi){
+      var b=document.createElement("button");
+      b.type="button"; b.className="opt"; b.textContent=text;
+      if(chosen!==null){
+        b.disabled=true;
+        if(oi===item.ans) b.classList.add("correct");
+        else if(oi===chosen) b.classList.add("wrong");
+      }
+      b.addEventListener("click",function(){
+        if(quizAnswers[qi]!==null) return;
+        quizAnswers[qi]=oi; renderQuiz();
+      });
+      opts.appendChild(b);
+    });
+    card.appendChild(opts);
+    if(chosen!==null){
+      var fb=document.createElement("p");
+      var ok=chosen===item.ans;
+      fb.className="feedback show "+(ok?"ok":"no");
+      fb.setAttribute("aria-live","polite");
+      fb.textContent=(ok?"✓ ":"✗ ")+(ok?d.why:d.no);
+      card.appendChild(fb);
+    }
+    box.appendChild(card);
+  });
+  updateScore();
+}
+function updateScore(){
+  var t=T(), done=0, score=0;
+  quizAnswers.forEach(function(a,i){ if(a!==null){ done++; if(a===QUIZ[i].ans) score++; } });
+  $("scoreBig").textContent=score+" / "+QUIZ.length;
+  $("scoreMsg").textContent =
+    done===0 ? t.scoreNone :
+    done<QUIZ.length ? t.scoreSome(done,QUIZ.length-done) :
+    score===QUIZ.length ? t.scoreFull :
+    score>=3 ? t.scoreGood : t.scoreLow;
+}
+function renderAll(){ renderStatic(); renderLists(); renderTimeline(); renderQuiz(); }
+
+/* ---------------- 3) AUDIO (speech synthesis) ---------------- */
+var synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
+var audioState = "idle"; /* idle | playing | paused */
+var audioTitle = "", audioSection = "", audioToken = 0;
+var speechQueue = [], speechIndex = 0, speechVoice = null;
+var keepAliveTimer = null, nextTimer = null, awaitingNext = false, utteranceSeq = 0;
+
+function narrationFor(section){
+  var t=T(), parts=[];
+  function stopText(s){ var d=s[lang];
+    return yearLabel(s)+". "+d.title+". "+d.body+" "+t.whyLabel+d.why; }
+  if(section==="goals"){
+    parts.push(t.sections.goals.h);
+    t.goals.forEach(function(g){ parts.push(strip(g[1])); });
+  } else if(section==="subtopics"){
+    t.subtopics.forEach(function(s){
+      parts.push(s.code+". "+s.h+". "+strip(s.p));
+      s.items.forEach(function(i){ parts.push(strip(i)+"."); });
+    });
+  } else if(section==="timeline"){
+    parts.push(stopText(STOPS[tlCur]));
+  } else if(section==="terms"){
+    parts.push(t.sections.terms.h);
+    t.terms.forEach(function(x){ parts.push(x[0]+". "+x[2]); });
+  } else if(section==="teacher"){
+    parts.push(strip(t.boardTitle));
+    t.board.forEach(function(b){ parts.push(strip(b)+"."); });
+    parts.push(t.miscTitle);
+    t.misc.forEach(function(b){ parts.push(b); });
+  } else if(section==="revision"){
+    parts.push(strip(t.summaryTitle)+". "+strip(t.summary));
+    t.flashcards.forEach(function(f){ parts.push(f[0]+" "+f[1]); });
+  } else if(section==="quiz"){
+    parts.push(t.sections.quiz.h);
+    QUIZ.forEach(function(item,i){
+      var d=item[lang];
+      parts.push((lang==="ur"?"سوال ":"Question ")+(i+1)+". "+d.q);
+      d.opts.forEach(function(o,oi){ parts.push((oi+1)+". "+o+"."); });
+    });
+  } else if(section==="roadmap"){
+    parts.push(t.sections.roadmap.h+". "+strip(t.sections.roadmap.intro));
+    TOPICS.forEach(function(tp,i){
+      parts.push((lang==="ur"?"ٹاپک ":"Topic ")+(i+1)+". "+(lang==="ur"?tp[1]:tp[0])+".");
+    });
+  } else { /* full lesson */
+    parts.push(strip(t.h1)+". "+strip(t.heroSub));
+    parts.push(narrationFor("subtopics"));
+    STOPS.forEach(function(s){ parts.push(stopText(s)); });
+    parts.push(strip(t.summaryTitle)+". "+strip(t.summary));
+  }
+  return parts.join(" ");
+}
+function sectionTitle(section){
+  var t=T();
+  if(section==="full") return t.fullLessonTitle;
+  if(section==="timeline") return yearLabel(STOPS[tlCur])+" — "+STOPS[tlCur][lang].title;
+  return t.sections[section].h;
+}
+function pickVoice(){
+  if(!synth) return null;
+  var voices=synth.getVoices()||[];
+  var want = lang==="ur" ? /^ur([-_]|$)/i : /^en([-_]|$)/i;
+  var matches=voices.filter(function(v){ return want.test(v.lang||""); });
+  if(!matches.length) return null;
+  function score(v){
+    var name=(v.name||"").toLowerCase(), s=0;
+    /* Prefer natural / neural voices; avoid robotic ones that sound cut. */
+    if(/natural|neural/.test(name)) s+=60;
+    if(/online/.test(name)) s+=25;
+    if(/google/.test(name)) s+=35;
+    if(/microsoft/.test(name)) s+=20;
+    if(/aria|jenny|guy|sonia|ryan|samantha|karen|moira|fiona/.test(name)) s+=40;
+    if(/zira|david|mark|hazel/.test(name)) s+=8;
+    if(/espeak|robot|compact|festival/.test(name)) s-=80;
+    if(lang==="en"){
+      if(/^en[-_]US/i.test(v.lang)) s+=30;
+      else if(/^en[-_]GB/i.test(v.lang)) s+=22;
+      else if(/^en[-_]AU|^en[-_]CA/i.test(v.lang)) s+=14;
+      else s+=5;
+    } else {
+      if(/^ur[-_]PK/i.test(v.lang)) s+=30;
+      else s+=15;
+    }
+    if(v.default) s+=5;
+    if(!v.localService) s+=6; /* network voices are usually smoother */
+    return s;
+  }
+  matches.sort(function(a,b){ return score(b)-score(a); });
+  return matches[0];
+}
+/* Make written text speakable: drop emoji/symbols, soften dashes,
+   spell out abbreviations so the voice does not stumble or cut. */
+function cleanForSpeech(text){
+  var s=String(text)
+    .replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F\u200D]/gu," ")
+    .replace(/[—–]/g,", ")
+    .replace(/[·•|]/g,", ")
+    .replace(/\//g," ")
+    .replace(/[()\[\]]/g,", ")
+    .replace(/["“”«»]/g,"")
+    .replace(/\bI\.C\./g,"I C")
+    .replace(/\bEFI\b/g,"E F I")
+    .replace(/\bECU\b/g,"E C U")
+    .replace(/\bEV\b/g,"E V")
+    .replace(/\bDAE\b/g,"D A E")
+    .replace(/\bAD-133\b/g,"A D 133")
+    .replace(/\bRPM\b/g,"R P M")
+    .replace(/\bhrs\b/g, lang==="en" ? "hours" : "hrs")
+    .replace(/(\d)\.(\d)/g, lang==="en" ? "$1 point $2" : "$1 $2")
+    .replace(/\s+([,.!?؟۔،;:])/g,"$1")
+    .replace(/,\s*,/g,",")
+    .replace(/\s+/g," ")
+    .trim();
+  return s;
+}
+/* Split into natural sentence-sized pieces (max ~150 chars).
+   Short fragments are merged with the next sentence so the voice
+   flows instead of stopping and starting. */
+function splitSentences(text){
+  var clean=cleanForSpeech(text);
+  var raw=clean.match(/[^.!?؟۔]+[.!?؟۔]*/g)||[clean];
+  var pieces=[];
+  raw.forEach(function(part){
+    var c=part.trim(); if(!c) return;
+    while(c.length>150){
+      var window=c.slice(0,151);
+      var cut=Math.max(window.lastIndexOf(", "),window.lastIndexOf("، "),
+                       window.lastIndexOf("; "),window.lastIndexOf(": "));
+      if(cut<55) cut=window.lastIndexOf(" ");
+      if(cut<55) cut=150;
+      pieces.push(c.slice(0,cut+1).trim());
+      c=c.slice(cut+1).trim();
+    }
+    if(c) pieces.push(c);
+  });
+  var merged=[];
+  pieces.forEach(function(p){
+    if(merged.length && merged[merged.length-1].length<26 &&
+       merged[merged.length-1].length+p.length<=160){
+      merged[merged.length-1]+=" "+p;
+    } else merged.push(p);
+  });
+  return merged.filter(function(p){ return /[\p{L}\p{N}]/u.test(p); });
+}
+function setStatus(msg,warn){
+  var el=$("audioStatus"); el.textContent=msg;
+  el.className="audio-status"+(warn?" warn":"");
+}
+function syncAudioUI(){
+  var t=T(), active=audioState!=="idle";
+  $("pauseBtn").textContent = audioState==="paused" ? t.resume : t.pause;
+  $("stopBtn").textContent = t.stop;
+  $("pauseBtn").disabled=!active; $("stopBtn").disabled=!active;
+  $("audioBar").hidden=!active;
+  $("abTitle").textContent = active ? "🔊 "+audioTitle : "";
+  $("abPause").textContent = audioState==="paused" ? t.resume : t.pause;
+  $("abStop").textContent = t.stop;
+  var btns=document.querySelectorAll("[data-listen]");
+  for(var i=0;i<btns.length;i++)
+    btns[i].classList.toggle("playing",active&&btns[i].getAttribute("data-listen")===audioSection);
+}
+/* Chrome silently stops long speech after ~15s; a periodic resume()
+   while speaking keeps the narration flowing without audible cuts. */
+function startKeepAlive(token){
+  stopKeepAlive();
+  keepAliveTimer=setInterval(function(){
+    if(token!==audioToken || audioState!=="playing" || !synth) return;
+    if(synth.speaking && !synth.paused) synth.resume();
+  },4000);
+}
+function stopKeepAlive(){
+  if(keepAliveTimer){ clearInterval(keepAliveTimer); keepAliveTimer=null; }
+}
+function clearSpeechTimers(){
+  stopKeepAlive();
+  if(nextTimer){ clearTimeout(nextTimer); nextTimer=null; }
+  awaitingNext=false;
+}
+function finishAudio(token){
+  if(token!==audioToken) return;
+  clearSpeechTimers();
+  speechQueue=[]; speechIndex=0;
+  audioState="idle"; audioSection=""; audioTitle="";
+  setStatus(T().audioDone,false); syncAudioUI();
+}
+/* Speak one sentence at a time and chain the next on completion —
+   never queue everything at once, so utterances cannot overlap,
+   get dropped, or hit Chrome's long-utterance cutoff. */
+function speakNext(token){
+  if(token!==audioToken || audioState!=="playing" || !synth) return;
+  awaitingNext=false;
+  if(speechIndex>=speechQueue.length){ finishAudio(token); return; }
+  var chunk=speechQueue[speechIndex];
+  var u=new SpeechSynthesisUtterance(chunk);
+  u.lang = speechVoice ? speechVoice.lang : (lang==="ur" ? "ur-PK" : "en-US");
+  if(speechVoice) u.voice=speechVoice;
+  u.rate = lang==="ur" ? 0.9 : 0.92;  /* slightly slower = fluent, not rushed */
+  u.pitch = 1;
+  u.volume = 1;
+  var mySeq=++utteranceSeq, advanced=false;
+  function advance(){
+    if(advanced || mySeq!==utteranceSeq || token!==audioToken) return;
+    advanced=true;
+    speechIndex++;
+    if(audioState!=="playing"){ awaitingNext=true; return; }
+    awaitingNext=true;
+    nextTimer=setTimeout(function(){ nextTimer=null; speakNext(token); },70);
+  }
+  u.onend=advance;
+  u.onerror=function(e){
+    var err=e&&e.error;
+    if(err==="interrupted"||err==="canceled") return; /* our own stop/switch */
+    advance();
+  };
+  synth.speak(u);
+  if(synth.paused) synth.resume();
+}
+function stopAudio(silent){
+  audioToken++;
+  utteranceSeq++;
+  clearSpeechTimers();
+  speechQueue=[]; speechIndex=0; speechVoice=null;
+  if(synth) synth.cancel();
+  audioState="idle"; audioTitle=""; audioSection="";
+  syncAudioUI();
+  if(!silent) setStatus(T().audioReady,false);
+}
+function speak(section){
+  var t=T();
+  if(!synth){ setStatus(t.audioUnsupported,true); return; }
+  var token=++audioToken;
+  utteranceSeq++;
+  clearSpeechTimers();
+  speechQueue=[]; speechIndex=0;
+  var wasActive=synth.speaking||synth.pending||synth.paused;
+  synth.cancel();
+  audioState="idle"; audioSection=""; syncAudioUI();
+  function begin(){
+    if(token!==audioToken) return;
+    var voice=pickVoice();
+    if(lang==="ur" && !voice){
+      /* Never narrate Urdu text in an English voice. */
+      audioState="idle"; syncAudioUI();
+      setStatus(t.audioNoUrdu,true);
+      return;
+    }
+    speechVoice=voice;
+    speechQueue=splitSentences(narrationFor(section));
+    speechIndex=0;
+    if(!speechQueue.length){ setStatus(t.audioReady,false); return; }
+    audioSection=section; audioTitle=sectionTitle(section);
+    audioState="playing";
+    setStatus(t.audioPlaying(audioTitle),false);
+    syncAudioUI();
+    startKeepAlive(token);
+    speakNext(token);
+  }
+  function beginAfterVoices(){
+    /* Voices often load asynchronously; wait briefly before judging. */
+    if((synth.getVoices()||[]).length===0){
+      var waited=false;
+      var onVoices=function(){
+        if(waited) return; waited=true;
+        synth.removeEventListener("voiceschanged",onVoices);
+        begin();
+      };
+      synth.addEventListener("voiceschanged",onVoices);
+      setTimeout(onVoices,900);
+    } else begin();
+  }
+  /* Give cancel() a moment to settle so Chrome cannot swallow the
+     first sentence of the new narration. */
+  if(wasActive) nextTimer=setTimeout(function(){ nextTimer=null; beginAfterVoices(); },140);
+  else beginAfterVoices();
+}
+function togglePause(){
+  if(!synth||audioState==="idle") return;
+  var t=T(), token=audioToken;
+  if(audioState==="playing"){
+    audioState="paused";
+    stopKeepAlive();
+    if(nextTimer){ clearTimeout(nextTimer); nextTimer=null; awaitingNext=true; }
+    synth.pause();
+    setStatus(t.audioPaused(audioTitle),false);
+  } else {
+    audioState="playing";
+    synth.resume();
+    startKeepAlive(token);
+    setStatus(t.audioPlaying(audioTitle),false);
+    if(awaitingNext && !synth.speaking && !synth.pending) speakNext(token);
+  }
+  syncAudioUI();
+}
+$("listenFull").addEventListener("click",function(){ speak("full"); });
+$("pauseBtn").addEventListener("click",togglePause);
+$("abPause").addEventListener("click",togglePause);
+$("stopBtn").addEventListener("click",function(){ stopAudio(false); });
+$("abStop").addEventListener("click",function(){ stopAudio(false); });
+var listenBtns=document.querySelectorAll("[data-listen]");
+for(var lb=0;lb<listenBtns.length;lb++)
+  listenBtns[lb].addEventListener("click",function(){ speak(this.getAttribute("data-listen")); });
+
+/* language + mode switching */
+var langBtns=document.querySelectorAll(".lang-toggle button");
+for(var lg=0;lg<langBtns.length;lg++)
+  langBtns[lg].addEventListener("click",function(){
+    var next=this.getAttribute("data-lang");
+    if(next===lang) return;
+    stopAudio(true);           /* switching language stops narration */
+    lang=next;                 /* remembered for this session (in-memory) */
+    renderAll();
+    setStatus(T().audioReady,false);
+  });
+$("modeTeacher").addEventListener("click",function(){ mode="teacher"; notesHidden=false; renderAll(); });
+$("modeStudent").addEventListener("click",function(){ mode="student"; notesHidden=true; renderAll(); });
+$("notesToggle").addEventListener("click",function(){ notesHidden=!notesHidden; syncNotes(); });
+$("tlPrev").addEventListener("click",function(){ if(tlCur>0){ tlCur--; renderTimeline(); } });
+$("tlNext").addEventListener("click",function(){ if(tlCur<STOPS.length-1){ tlCur++; renderTimeline(); } });
+$("quizReset").addEventListener("click",function(){
+  quizAnswers=QUIZ.map(function(){ return null; }); renderQuiz();
+});
+
+/* ---------------- 4) ENGINE PREVIEW MODULE (lightweight) ----------------
+   Self-contained: a future interactive 3D engine module only needs to
+   replace this section and keep updateEngineLabels() + the controls. */
+var canvas=$("engineCanvas"), ctx=canvas.getContext("2d");
+var W=canvas.width, H=canvas.height;
+var angle=0, playing=true, speed=1, lastStroke=-1;
+/* RPM is measured from real crankshaft rotation: crankTotalDeg only
+   advances when the crankshaft visibly turns, and updateRpm() divides
+   the angle turned by elapsed time. Display is scaled x100 (noted in
+   the UI) so the slow teaching animation reads like a real engine. */
+var crankTotalDeg=0, lastFrameTs=null, measuredRpm=0;
+var RPM_SCALE=100, RPM_MAX=4000, CRANK_DEG_PER_SEC=69; /* 1.15deg/frame @60fps */
+var lastRpmText="", lastCrankText="";
+function buildRpmDial(){
+  var g=$("rpmTicks"); if(!g) return;
+  var NS="http://www.w3.org/2000/svg";
+  function polar(r,deg){ var a=deg*Math.PI/180;
+    return [120+r*Math.sin(a),118-r*Math.cos(a)]; }
+  for(var rpm=0;rpm<=RPM_MAX;rpm+=250){
+    var deg=-120+(rpm/RPM_MAX)*240;
+    var major=rpm%1000===0, medium=rpm%500===0;
+    var p1=polar(major?72:(medium?78:83),deg), p2=polar(90,deg);
+    var line=document.createElementNS(NS,"line");
+    line.setAttribute("x1",p1[0].toFixed(1)); line.setAttribute("y1",p1[1].toFixed(1));
+    line.setAttribute("x2",p2[0].toFixed(1)); line.setAttribute("y2",p2[1].toFixed(1));
+    line.setAttribute("stroke",rpm>=3200?"#f87171":"#eaf4f8");
+    line.setAttribute("stroke-width",major?4:(medium?2.5:1.5));
+    line.setAttribute("stroke-linecap","round");
+    g.appendChild(line);
+    if(major){
+      var lp=polar(56,deg);
+      var text=document.createElementNS(NS,"text");
+      text.setAttribute("x",lp[0].toFixed(1)); text.setAttribute("y",(lp[1]+7).toFixed(1));
+      text.setAttribute("text-anchor","middle");
+      text.setAttribute("font-family","'IBM Plex Mono',monospace");
+      text.setAttribute("font-size","21"); text.setAttribute("font-weight","700");
+      text.setAttribute("fill",rpm>=3000?"#fca5a5":"#eaf4f8");
+      text.textContent=String(rpm/1000);
+      g.appendChild(text);
+    }
+  }
+}
+function updateRpm(dtMs,deltaDeg){
+  var instant=0;
+  if(playing && dtMs>0)
+    instant=(deltaDeg/360)/(dtMs/60000)*RPM_SCALE; /* rev/min, scaled */
+  var tau=playing?160:170;
+  var alpha=1-Math.exp(-Math.max(dtMs,0)/tau);
+  measuredRpm+=(instant-measuredRpm)*alpha;
+  if(!playing && measuredRpm<2) measuredRpm=0;
+  var shown=Math.max(0,Math.min(RPM_MAX,measuredRpm));
+  var needle=$("rpmNeedle");
+  if(needle) needle.style.transform=
+    "rotate("+(-120+(shown/RPM_MAX)*240).toFixed(2)+"deg)";
+  var rounded=Math.round(measuredRpm/10)*10;
+  var valueText=rounded.toLocaleString("en-US");
+  if(valueText!==lastRpmText){ lastRpmText=valueText; $("rpmValue").textContent=valueText; }
+  var crankText="CRANKSHAFT · "+(crankTotalDeg/360).toFixed(1)+" rev";
+  if(crankText!==lastCrankText){ lastCrankText=crankText; $("rpmCrank").textContent=crankText; }
+}
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var weakDevice=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||
+               (navigator.deviceMemory&&navigator.deviceMemory<=2);
+if(reduced||weakDevice){ playing=false; lite=true; }
+var pills=document.querySelectorAll(".stroke-pill");
+
+function updateEngineLabels(){
+  var t=T();
+  $("playBtn").textContent=playing?t.pauseAnim:t.play;
+  $("playBtn").setAttribute("aria-pressed",playing?"true":"false");
+  $("speedBtn").textContent=speed===1?t.speedSlow:t.speedFast;
+  $("liteBtn").textContent=lite?t.liteOn:t.liteOff;
+  $("liteBtn").setAttribute("aria-pressed",lite?"true":"false");
+  document.body.classList.toggle("lite",lite);
+  if(lastStroke>=0) $("strokeNote").textContent=t.strokeNotes[lastStroke];
+}
+$("playBtn").addEventListener("click",function(){ playing=!playing; updateEngineLabels(); });
+$("speedBtn").addEventListener("click",function(){ speed=speed===1?2.4:1; updateEngineLabels(); });
+$("liteBtn").addEventListener("click",function(){
+  lite=!lite;
+  if(lite) resetTilt();
+  updateEngineLabels();
+});
+
+/* drag / hover tilt on the hero engine card (selected 3D touch) */
+var engineCard=$("engineCard"), tiltActive=false;
+function resetTilt(){ engineCard.style.transform=""; }
+engineCard.addEventListener("pointermove",function(e){
+  if(lite||reduced) return;
+  var r=engineCard.getBoundingClientRect();
+  var x=(e.clientX-r.left)/r.width-0.5, y=(e.clientY-r.top)/r.height-0.5;
+  engineCard.style.transform="perspective(900px) rotateY("+(x*10).toFixed(2)+"deg) rotateX("+(-y*8).toFixed(2)+"deg)";
+  tiltActive=true;
+});
+engineCard.addEventListener("pointerleave",function(){ tiltActive=false; resetTilt(); });
+engineCard.addEventListener("pointerup",function(){ tiltActive=false; resetTilt(); });
+
+function roundRect(x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+function draw(){
+  var stroke=Math.floor(angle/180)%4;
+  var phase=(angle%180)/180;
+  var crank=angle*Math.PI/180;
+  var cx=W/2, cylW=190, cylTop=92, cylBot=330;
+  var crankY=438, crankR=52;
+  var pinX=cx+Math.sin(crank)*crankR;
+  var pinY=crankY-Math.cos(crank)*crankR;
+  var rodLen=168, dx=pinX-cx;
+  var wristY=pinY-Math.sqrt(Math.max(rodLen*rodLen-dx*dx,1));
+  var pistonH=62, pistonY=wristY-pistonH+14;
+
+  ctx.clearRect(0,0,W,H);
+  var bg=ctx.createRadialGradient(cx,240,60,cx,240,380);
+  bg.addColorStop(0,"rgba(56,130,170,.35)"); bg.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+
+  ctx.lineWidth=26; ctx.lineCap="round";
+  ctx.strokeStyle=stroke===0?"#38bdf8":"#33586e";
+  ctx.beginPath(); ctx.moveTo(cx-150,38); ctx.quadraticCurveTo(cx-96,44,cx-58,cylTop-6); ctx.stroke();
+  ctx.strokeStyle=stroke===3?"#94a3b8":"#33586e";
+  ctx.beginPath(); ctx.moveTo(cx+58,cylTop-6); ctx.quadraticCurveTo(cx+96,44,cx+150,38); ctx.stroke();
+  ctx.font="700 17px 'IBM Plex Sans',sans-serif"; ctx.textAlign="center";
+  ctx.fillStyle="#7dd3fc"; ctx.fillText("INTAKE",cx-168,34);
+  ctx.fillStyle="#cbd5e1"; ctx.fillText("EXHAUST",cx+172,34);
+
+  var block=ctx.createLinearGradient(cx-cylW/2-34,0,cx+cylW/2+34,0);
+  block.addColorStop(0,"#1d4258"); block.addColorStop(.5,"#2e5f7d"); block.addColorStop(1,"#16303f");
+  ctx.fillStyle=block;
+  roundRect(cx-cylW/2-34,cylTop-26,cylW+68,cylBot-cylTop+66,18); ctx.fill();
+  ctx.strokeStyle="rgba(255,255,255,.25)"; ctx.lineWidth=2; ctx.stroke();
+  ctx.strokeStyle="rgba(255,255,255,.14)"; ctx.lineWidth=5;
+  for(var fy=cylTop+16;fy<cylBot+34;fy+=26){
+    ctx.beginPath(); ctx.moveTo(cx-cylW/2-30,fy); ctx.lineTo(cx-cylW/2-8,fy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx+cylW/2+8,fy); ctx.lineTo(cx+cylW/2+30,fy); ctx.stroke();
+  }
+
+  var gasColors=["rgba(56,189,248,.55)","rgba(167,139,250,.6)","rgba(251,146,60,.85)","rgba(148,163,184,.55)"];
+  var chamberH=Math.max(pistonY-cylTop,6);
+  var gas=ctx.createLinearGradient(0,cylTop,0,pistonY);
+  gas.addColorStop(0,gasColors[stroke]); gas.addColorStop(1,"rgba(255,255,255,.06)");
+  ctx.fillStyle=gas; ctx.fillRect(cx-cylW/2,cylTop,cylW,chamberH);
+  ctx.fillStyle="rgba(255,255,255,.75)";
+  var pCount=lite?10:26;
+  for(var p=0;p<pCount;p++){
+    var px=cx-cylW/2+12+((p*67+Math.floor(angle*2))%(cylW-24));
+    var py=cylTop+8+((p*41+Math.floor(angle*3))%Math.max(chamberH-14,4));
+    ctx.beginPath(); ctx.arc(px,py,stroke===2?3.4:2.4,0,7); ctx.fill();
+  }
+  if(stroke===2&&phase<0.35){
+    var fr=26+phase*130, fa=1-phase/0.35;
+    var flame=ctx.createRadialGradient(cx,cylTop+16,4,cx,cylTop+16,fr);
+    flame.addColorStop(0,"rgba(255,240,180,"+(0.95*fa)+")");
+    flame.addColorStop(.55,"rgba(249,115,22,"+(0.75*fa)+")");
+    flame.addColorStop(1,"rgba(220,38,38,0)");
+    ctx.fillStyle=flame;
+    ctx.beginPath(); ctx.arc(cx,cylTop+16,fr,0,7); ctx.fill();
+  }
+
+  ctx.strokeStyle="rgba(220,240,250,.8)"; ctx.lineWidth=4;
+  ctx.beginPath(); ctx.moveTo(cx-cylW/2,cylTop-8); ctx.lineTo(cx-cylW/2,cylBot+30); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx+cylW/2,cylTop-8); ctx.lineTo(cx+cylW/2,cylBot+30); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx-cylW/2-6,cylTop-10); ctx.lineTo(cx+cylW/2+6,cylTop-10); ctx.stroke();
+
+  function valve(vx,open,color){
+    var drop=open*17;
+    ctx.strokeStyle="#dbeafe"; ctx.lineWidth=6; ctx.lineCap="round";
+    ctx.beginPath(); ctx.moveTo(vx,cylTop-52); ctx.lineTo(vx,cylTop-8+drop); ctx.stroke();
+    ctx.fillStyle=color;
+    ctx.beginPath();
+    ctx.moveTo(vx-21,cylTop-2+drop); ctx.lineTo(vx+21,cylTop-2+drop);
+    ctx.lineTo(vx+9,cylTop+12+drop); ctx.lineTo(vx-9,cylTop+12+drop);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle="rgba(219,234,254,.65)"; ctx.lineWidth=3;
+    ctx.beginPath();
+    for(var s2=0;s2<=4;s2++){
+      var sy=cylTop-50+s2*9+drop*0.4;
+      if(s2===0) ctx.moveTo(vx-11,sy); else ctx.lineTo(vx+(s2%2?11:-11),sy);
+    }
+    ctx.stroke();
+  }
+  valve(cx-56,stroke===0?Math.sin(phase*Math.PI):0,"#38bdf8");
+  valve(cx+56,stroke===3?Math.sin(phase*Math.PI):0,"#94a3b8");
+
+  ctx.fillStyle="#e2e8f0"; roundRect(cx-9,cylTop-58,18,40,5); ctx.fill();
+  ctx.fillStyle="#f59e0b"; roundRect(cx-13,cylTop-66,26,14,5); ctx.fill();
+  if(stroke===2&&phase<0.12){
+    ctx.strokeStyle="#fde047"; ctx.lineWidth=4; ctx.lineJoin="round";
+    ctx.beginPath();
+    ctx.moveTo(cx,cylTop-16); ctx.lineTo(cx-9,cylTop+2); ctx.lineTo(cx+4,cylTop+2);
+    ctx.lineTo(cx-5,cylTop+20); ctx.stroke();
+  }
+  ctx.font="600 14px 'IBM Plex Sans',sans-serif";
+  ctx.fillStyle="#fcd34d"; ctx.fillText("SPARK PLUG",cx,cylTop-78);
+
+  var pist=ctx.createLinearGradient(cx-cylW/2,0,cx+cylW/2,0);
+  pist.addColorStop(0,"#7d97a8"); pist.addColorStop(.35,"#e8f2f7");
+  pist.addColorStop(.65,"#a9c2d1"); pist.addColorStop(1,"#637d8f");
+  ctx.fillStyle=pist;
+  roundRect(cx-cylW/2+3,pistonY,cylW-6,pistonH,8); ctx.fill();
+  ctx.strokeStyle="rgba(10,25,35,.55)"; ctx.lineWidth=2; ctx.stroke();
+  ctx.strokeStyle="rgba(10,25,35,.4)"; ctx.lineWidth=3;
+  [12,22,32].forEach(function(off){
+    ctx.beginPath(); ctx.moveTo(cx-cylW/2+8,pistonY+off); ctx.lineTo(cx+cylW/2-8,pistonY+off); ctx.stroke();
+  });
+
+  ctx.strokeStyle="#c7dbe6"; ctx.lineWidth=17; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(cx,wristY); ctx.lineTo(pinX,pinY); ctx.stroke();
+  ctx.strokeStyle="#5b7a8d"; ctx.lineWidth=6;
+  ctx.beginPath(); ctx.moveTo(cx,wristY); ctx.lineTo(pinX,pinY); ctx.stroke();
+  ctx.fillStyle="#f59e0b";
+  ctx.beginPath(); ctx.arc(cx,wristY,10,0,7); ctx.fill();
+  ctx.strokeStyle="#92400e"; ctx.lineWidth=2; ctx.stroke();
+
+  var fly=ctx.createRadialGradient(cx-16,crankY-16,8,cx,crankY,86);
+  fly.addColorStop(0,"#3d6a85"); fly.addColorStop(1,"#122c3c");
+  ctx.fillStyle=fly;
+  ctx.beginPath(); ctx.arc(cx,crankY,82,0,7); ctx.fill();
+  ctx.strokeStyle="rgba(255,255,255,.35)"; ctx.lineWidth=3; ctx.stroke();
+  ctx.strokeStyle="rgba(255,255,255,.18)"; ctx.lineWidth=10;
+  ctx.beginPath(); ctx.arc(cx,crankY,62,0,7); ctx.stroke();
+  ctx.strokeStyle="#f59e0b"; ctx.lineWidth=15; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(cx,crankY); ctx.lineTo(pinX,pinY); ctx.stroke();
+  ctx.fillStyle="#fbbf24";
+  ctx.beginPath(); ctx.arc(pinX,pinY,12,0,7); ctx.fill();
+  ctx.strokeStyle="#92400e"; ctx.lineWidth=2; ctx.stroke();
+  ctx.fillStyle="#e8f2f7";
+  ctx.beginPath(); ctx.arc(cx,crankY,13,0,7); ctx.fill();
+  ctx.font="600 14px 'IBM Plex Sans',sans-serif";
+  ctx.fillStyle="#9fc3d4"; ctx.fillText("CRANKSHAFT",cx,H-8);
+  ctx.fillStyle="#dbeafe"; ctx.textAlign="left";
+  ctx.fillText("PISTON",cx+cylW/2+44,pistonY+pistonH/2+5);
+  ctx.textAlign="center";
+
+  if(stroke!==lastStroke){
+    lastStroke=stroke;
+    for(var i=0;i<pills.length;i++) pills[i].classList.toggle("active",i===stroke);
+    $("strokeNote").textContent=T().strokeNotes[stroke];
+  }
+}
+function frame(ts){
+  var dt=(lastFrameTs===null||typeof ts!=="number") ? 16.7
+         : Math.min(Math.max(ts-lastFrameTs,0),100);
+  if(typeof ts==="number") lastFrameTs=ts;
+  var deltaDeg=playing ? CRANK_DEG_PER_SEC*speed*dt/1000 : 0;
+  crankTotalDeg+=deltaDeg;
+  angle=(angle+deltaDeg)%720;
+  draw();
+  updateRpm(dt,deltaDeg);
+  requestAnimationFrame(frame);
+}
+
+/* init */
+buildRpmDial();
+renderAll();
+setStatus(T().audioReady,false);
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
