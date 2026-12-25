@@ -120,7 +120,8 @@ h1 .hl{color:var(--orange)}
 .engine-note{font-size:.9rem; color:#b9d2de; margin:0; flex:1 1 200px}
 
 /* sections */
-section{padding:38px 0 6px}
+section{padding:38px 0 6px;scroll-margin-top:96px}
+#theory,#exam,#next{scroll-margin-top:96px}
 .sec-head{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:6px}
 .sec-num{font-family:"IBM Plex Mono",monospace; direction:ltr; font-weight:700; background:var(--ink); color:var(--bg); border-radius:10px; padding:0 12px; line-height:1.9; flex:none}
 .sec-head h2{margin:0; font-size:clamp(1.5rem,4vw,2.1rem); line-height:1.9}
@@ -298,6 +299,153 @@ html[dir="ltr"] .rpm-note{line-height:1.5}
 .tl-stop[aria-pressed="true"]{box-shadow:0 8px 14px rgba(16,34,46,.35),inset 0 2px 0 rgba(255,255,255,.25)}
 .sec-num{box-shadow:3px 3px 0 rgba(234,88,12,.85)}
 @media(max-width:560px){ .audio-bar .ab-title{font-size:.85rem} .mode-toggle button,.lang-toggle button{padding:4px 13px} }
+
+/* audio dock inside engine card + seek + theory + one-screen mobile stage */
+.engine-card .audio-panel{margin:0 14px 14px;box-shadow:none;padding:12px 16px 14px}
+.audio-panel h2{font-size:1rem}
+.seek-row{display:flex;align-items:center;gap:10px;margin-top:10px;direction:ltr}
+.seek-row input[type=range]{flex:1;min-width:0;accent-color:var(--amber);height:28px;cursor:pointer}
+.seek-time{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.audio-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.audio-nav .btn{padding:2px 16px;font-size:.9rem;min-height:40px}
+.theory-btn{flex:none;border:2px solid var(--amber);background:transparent;color:#fcd34d;border-radius:999px;
+  padding:2px 16px;font-weight:700;font-size:.9rem;line-height:1.8;min-height:40px}
+.theory-btn:hover{background:rgba(245,158,11,.18)}
+#soundBtn[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.topic-nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  margin-top:18px;background:var(--panel2);border:2px solid var(--line);border-radius:var(--radius);
+  padding:12px 18px;box-shadow:4px 4px 0 rgba(16,34,46,.85)}
+.topic-nav .tn-cur{font-weight:700}
+.topic-nav .tn-btns{display:flex;flex-wrap:wrap;gap:8px}
+.theory-panel{border:2px solid var(--line);border-radius:22px;background:var(--panel2);
+  box-shadow:var(--shadow);padding:22px 26px 26px}
+.theory-panel h3{margin:22px 0 4px;font-size:1.35rem;line-height:1.9;color:var(--orange)}
+.theory-panel h3:first-of-type{margin-top:10px}
+.theory-panel p{margin:6px 0;max-width:62em}
+.theory-panel ul{margin:6px 0;padding-inline-start:1.3em}
+.theory-panel li{margin:3px 0}
+.theory-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.theory-head h2{margin:0;font-size:clamp(1.4rem,4vw,2rem);line-height:1.9}
+.field-box{margin-top:24px;background:var(--navy);color:#eaf4f8;border:2px dashed var(--amber);
+  border-radius:18px;padding:16px 22px 20px}
+.field-box h3{margin:0 0 4px;color:var(--amber);font-size:1.15rem}
+.field-box ul{margin:4px 0;padding-inline-start:1.3em}
+.field-box li{margin:4px 0}
+.exam-box{margin-top:20px;background:var(--chip);border:2px solid var(--line);border-radius:18px;padding:14px 22px 18px}
+.exam-box h3{margin:0 0 4px;font-size:1.1rem;color:var(--ink)}
+button.topic{width:100%;text-align:start;font:inherit;cursor:pointer;color:#eaf4f8}
+button.topic .tag{background:var(--amber);color:#1c1206;border-color:var(--amber)}
+.next-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+
+/* ===== ONE MOBILE SCREEN: header + engine + RPM + audio, no scroll ===== */
+@media(max-width:759px){
+  .toolbar-in{padding-top:6px;padding-bottom:6px;gap:4px 8px}
+  .course-tag{min-height:34px;gap:7px}
+  .course-code{padding:0 9px;font-size:.85rem}
+  .course-name{font-size:.8rem;line-height:1.5;max-width:52vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mode-toggle button,.lang-toggle button{min-height:34px;padding:2px 12px;font-size:.85rem;line-height:1.6}
+  .hero{padding:8px 0 4px}
+  .hero::before{display:none}
+  .hero-grid{display:flex;flex-direction:column;gap:14px}
+  .hero-intro{order:2}
+  .engine-card{order:1}
+  .engine-head{padding:8px 12px 0;flex-wrap:nowrap}
+  .engine-head .t{font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .engine-head .gear{width:26px;height:26px}
+  .preview-tag{display:none}
+  .drag-hint{display:none}
+  #engineCanvas{width:min(100%,calc(27dvh * 640 / 520));height:auto;margin:0 auto}
+  .rpm-panel{grid-template-columns:auto 1fr;justify-items:stretch;text-align:start;
+    margin:2px 10px 6px;padding:6px 12px 8px;gap:2px 12px}
+  .rpm-dial{width:118px}
+  .rpm-title{font-size:.85rem}
+  .rpm-value{font-size:2.1rem}
+  .rpm-unit{font-size:.85rem}
+  .rpm-crank{font-size:.72rem;text-align:start}
+  .rpm-note{display:none}
+  html[dir="rtl"] .rpm-title{text-align:right}
+  .stroke-pills{gap:5px;padding:2px 10px}
+  .stroke-pill{padding:2px 1px 3px;border-radius:9px}
+  .stroke-pill .en{font-size:.68rem}
+  .stroke-pill .ur{display:none}
+  .engine-controls{gap:6px;padding:6px 10px 8px;flex-wrap:nowrap}
+  .engine-controls .btn{padding:2px 12px;font-size:.85rem;min-height:40px;white-space:nowrap}
+  .engine-note{display:none}
+  #liteBtn{display:none}
+  .engine-card .audio-panel{margin:0 10px 10px;padding:8px 12px 10px}
+  .audio-panel h2{font-size:.92rem;line-height:1.7}
+  .audio-panel p{display:none}
+  .audio-panel .audio-status{display:block;margin:4px 0 0!important;font-size:.8rem!important;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .audio-btns{gap:6px;flex-wrap:nowrap}
+  .audio-btns .btn{padding:2px 12px;font-size:.88rem;min-height:42px;white-space:nowrap}
+  #listenFull{flex:1}
+  .seek-row{margin-top:2px}
+  .seek-row input[type=range]{height:24px}
+  .audio-nav{margin-top:2px;flex-wrap:nowrap}
+  .audio-nav .btn{flex:1;padding:2px 6px;font-size:.8rem;min-height:38px;white-space:nowrap}
+  h1{font-size:1.9rem}
+  .theory-panel{padding:16px 18px 20px}
+}
+
+
+.hint-bar{display:flex;align-items:center;gap:10px;background:var(--amber);color:#1c1206;
+  border:2px solid var(--line);border-radius:14px;padding:6px 14px;margin:14px 0 4px;
+  font-weight:700;box-shadow:4px 4px 0 rgba(16,34,46,.85)}
+.hint-bar .hint-steps{flex:1;line-height:1.9}
+.hint-bar button{flex:none;border:2px solid #1c1206;background:#fff7e6;color:#1c1206;
+  border-radius:999px;padding:2px 16px;font-weight:700;min-height:40px;line-height:1.7}
+@media(max-width:759px){
+  .hint-bar{margin:6px 0 6px;padding:4px 10px;font-size:.82rem;gap:6px}
+  .hint-bar .hint-steps{line-height:1.65}
+  .hint-bar button{min-height:36px;padding:0 12px;font-size:.82rem}
+  .theory-btn{padding:2px 12px;font-size:.85rem;min-height:38px}
+}
+
+.exam-grid{display:grid;gap:14px;margin-top:14px}
+@media(min-width:860px){.exam-grid{grid-template-columns:1fr 1fr}}
+.exam-card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px 18px 18px}
+.exam-card h3{margin:0 0 4px;font-size:1.1rem;color:var(--orange)}
+.exam-card ul,.exam-card ol{margin:4px 0;padding-inline-start:1.3em}
+.exam-card li{margin:4px 0}
+.exam-qa{margin-top:14px;display:grid;gap:10px}
+.exam-qa details{background:var(--panel2);border:2px solid var(--line);border-radius:14px;padding:10px 16px 12px}
+.exam-qa summary{font-weight:700;cursor:pointer;min-height:32px;line-height:1.9}
+.exam-qa p{margin:4px 0 2px;color:var(--muted)}
+
+/* mobile overflow guard: every stage row shrinks inside the viewport */
+@media(max-width:759px){
+  section,#theory,#exam,#next{scroll-margin-top:118px}
+  html,body{overflow-x:clip;max-width:100%}
+  .wrap{padding:0 10px}
+  .toolbar-in{flex-direction:column;align-items:stretch;gap:4px}
+  .course-tag{justify-content:flex-start;min-width:0}
+  .course-name{max-width:none;flex:1;min-width:0}
+  .toggles{flex-wrap:nowrap;justify-content:space-between;width:100%}
+  .mode-toggle button,.lang-toggle button{padding:2px 10px}
+  .hero-grid>*{min-width:0;width:100%;max-width:100%}
+  .engine-card{width:100%;max-width:100%}
+  .hint-bar{max-width:100%}
+  .hint-steps{min-width:0}
+  .rpm-panel{grid-template-columns:104px minmax(0,1fr)}
+  .rpm-dial{width:104px}
+  .rpm-readout{min-width:0}
+  .rpm-title,.rpm-crank{white-space:normal;overflow-wrap:anywhere}
+  .stroke-pills{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stroke-pill{min-width:0;overflow:hidden}
+  .stroke-pill .en{font-size:.62rem;white-space:nowrap}
+  .engine-controls{flex-wrap:nowrap}
+  .engine-controls .btn{flex:1 1 0;min-width:0;padding:2px 4px;font-size:.8rem;
+    white-space:normal;line-height:1.5;text-align:center}
+  .audio-btns .btn{flex:1 1 0;min-width:0;padding:2px 4px;font-size:.84rem;
+    white-space:normal;line-height:1.5;text-align:center}
+  #listenFull{flex:1.5 1 0}
+  .audio-nav .btn{flex:1 1 0;min-width:0;padding:2px 2px;font-size:.74rem;
+    white-space:normal;line-height:1.45;text-align:center}
+  .audio-panel h2,.audio-panel .audio-status{max-width:100%}
+  .seek-row{min-width:0}
+  .topic-nav .tn-btns{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -323,8 +471,12 @@ html[dir="ltr"] .rpm-note{line-height:1.5}
 
 <main class="wrap">
   <div class="hero">
+    <div class="hint-bar" id="hintBar">
+      <span class="hint-steps" id="hintSteps"></span>
+      <button type="button" id="hintClose"></button>
+    </div>
     <div class="hero-grid">
-      <div>
+      <div class="hero-intro">
         <span class="sample-badge"><span class="dot"></span><span id="badge"></span></span>
         <div class="dae-badges" id="daeBadges"></div>
         <h1 id="h1"></h1>
@@ -335,16 +487,6 @@ html[dir="ltr"] .rpm-note{line-height:1.5}
           <h2 id="guideTitle"></h2>
           <p id="guideText"></p>
         </div>
-        <div class="audio-panel">
-          <h2 id="audioTitle"></h2>
-          <p id="audioDesc"></p>
-          <div class="audio-btns">
-            <button type="button" class="btn btn-amber" id="listenFull"></button>
-            <button type="button" class="btn" id="pauseBtn" disabled></button>
-            <button type="button" class="btn" id="stopBtn" disabled></button>
-          </div>
-          <p class="audio-status" id="audioStatus" aria-live="polite"></p>
-        </div>
       </div>
 
       <div class="engine-card" id="engineCard">
@@ -352,6 +494,7 @@ html[dir="ltr"] .rpm-note{line-height:1.5}
           <svg class="gear" viewBox="0 0 100 100" aria-hidden="true"><path fill="#f59e0b" d="M50 8l5 12 12-6 3 13 13-1-3 13 12 6-8 10 8 10-12 6 3 13-13-1-3 13-12-6-5 12-5-12-12 6-3-13-13 1 3-13-12-6 8-10-8-10 12-6-3-13 13 1 3-13 12 6z"/><circle cx="50" cy="50" r="17" fill="#0e2a3a"/><circle cx="50" cy="50" r="8" fill="#eaf4f8"/></svg>
           <span class="t" id="engineTitle"></span>
           <span class="preview-tag">PREVIEW · TOPIC 4</span>
+          <button type="button" class="theory-btn" id="theoryBtnTop"></button>
         </div>
         <p class="drag-hint" id="dragHint"></p>
         <canvas id="engineCanvas" width="640" height="520" role="img"></canvas>
@@ -390,12 +533,75 @@ html[dir="ltr"] .rpm-note{line-height:1.5}
         <div class="engine-controls">
           <button type="button" class="btn btn-amber" id="playBtn" aria-pressed="true"></button>
           <button type="button" class="btn btn-ghost" id="speedBtn"></button>
+          <button type="button" class="btn btn-ghost" id="soundBtn" aria-pressed="false"></button>
           <button type="button" class="btn btn-ghost" id="liteBtn" aria-pressed="false"></button>
           <p class="engine-note" id="strokeNote"></p>
+        </div>
+        <div class="audio-panel">
+          <h2 id="audioTitle"></h2>
+          <p id="audioDesc"></p>
+          <div class="audio-btns">
+            <button type="button" class="btn btn-amber" id="listenFull"></button>
+            <button type="button" class="btn" id="pauseBtn" disabled></button>
+            <button type="button" class="btn" id="stopBtn" disabled></button>
+          </div>
+          <div class="seek-row">
+            <span class="seek-time" id="seekCur">0:00</span>
+            <input type="range" id="audioSeek" min="0" max="100" value="0" step="0.1" disabled>
+            <span class="seek-time" id="seekDur">0:00</span>
+          </div>
+          <div class="audio-nav">
+            <button type="button" class="btn" id="prevSection"></button>
+            <button type="button" class="btn" id="nextSection"></button>
+            <button type="button" class="btn" id="theoryBtnDock"></button>
+            <button type="button" class="btn" id="examBtnDock"></button>
+            <button type="button" class="btn" id="nextTopicBtn"></button>
+          </div>
+          <p class="audio-status" id="audioStatus" aria-live="polite"></p>
+          <audio id="mp3Player" preload="metadata"></audio>
         </div>
       </div>
     </div>
   </div>
+
+  <div class="topic-nav">
+    <span class="tn-cur" id="tnCurrent"></span>
+    <span class="tn-btns">
+      <button type="button" class="btn btn-amber" id="theoryBtnNav"></button>
+      <button type="button" class="btn" id="examBtnNav"></button>
+      <button type="button" class="btn" id="nextTopicBtn2"></button>
+    </span>
+  </div>
+
+  <section id="theory" hidden>
+    <div class="theory-panel">
+      <div class="theory-head">
+        <h2 id="theoryTitle" tabindex="-1"></h2>
+        <button type="button" class="btn" id="theoryClose"></button>
+      </div>
+      <div id="theoryBody"></div>
+      <div class="next-actions">
+        <button type="button" class="btn btn-amber" id="theoryListen"></button>
+        <button type="button" class="btn" id="theoryNextTopic"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="exam" hidden>
+    <div class="theory-panel">
+      <div class="theory-head">
+        <h2 id="examTitle" tabindex="-1"></h2>
+        <button type="button" class="btn" id="examClose"></button>
+      </div>
+      <p id="examIntro"></p>
+      <div class="next-actions">
+        <button type="button" class="btn btn-amber" id="examListen"></button>
+        <button type="button" class="btn" id="examFlashBtn"></button>
+        <button type="button" class="btn" id="examQuizBtn"></button>
+      </div>
+      <div id="examBody"></div>
+    </div>
+  </section>
 
   <section id="goals">
     <div class="sec-head"><span class="sec-num">01</span><h2 data-sec-h="goals"></h2><span class="alt" data-sec-alt="goals"></span>
@@ -495,6 +701,10 @@ html[dir="ltr"] .rpm-note{line-height:1.5}
       <span class="en" id="nextTag"></span>
       <h3 id="nextTitle"></h3>
       <p id="nextText"></p>
+      <div class="next-actions">
+        <button type="button" class="btn btn-amber" id="nextTheoryBtn"></button>
+        <button type="button" class="btn btn-ghost" id="backTopBtn"></button>
+      </div>
     </div>
   </section>
 </main>
@@ -543,7 +753,7 @@ ur:{
   guideStudentT:"طالب علم کے لیے رہنمائی",
   guideStudent:"گھر پر موبائل سے پڑھیں: پہلے ٹائم لائن کے ہر سال پر ٹیپ کر کے کہانی پڑھیں، پھر ”60 سیکنڈ کا خلاصہ“ اور فلیش کارڈز دہرائیں، آخر میں کوئز حل کر کے اپنا اسکور دیکھیں۔ جہاں اٹکیں، وہی سوال کل کلاس میں پوچھیں۔",
   audioTitle:"🔊 سنیں — آڈیو ٹیوٹوریل",
-  audioDesc:"پورا لیکچر اردو میں سنیں، یا نیچے ہر حصے کے ساتھ دیا گیا ”سنیں“ بٹن دبائیں۔ آواز آپ کے موبائل/کمپیوٹر کی اپنی آواز ہے — مفت، بغیر انٹرنیٹ ڈیٹا کے۔",
+  audioDesc:"اوپر انجن چلتا دیکھیں اور یہیں سے پورا لیکچر سنیں۔ روکنا ہو تو ⏸ دبائیں، آگے پیچھے کرنے کے لیے نیچے والی لکیر کھسکائیں، اور اگلے حصے کے لیے ”اگلا حصہ“ دبائیں۔",
   listenFull:"▶ پورا لیکچر سنیں", listen:"🔊 سنیں", pause:"⏸ روکیں (Pause)", resume:"▶ جاری رکھیں", stop:"⏹ بند کریں",
   audioReady:"تیار ہے — سننے کے لیے بٹن دبائیں۔",
   audioPlaying:function(t){ return "چل رہا ہے: " + t; },
@@ -629,11 +839,24 @@ ur:{
   scoreFull:"شاباش! پورے نمبر — ٹاپک 1 پکا ہو گیا۔ 🎉",
   scoreGood:"بہت خوب! غلط والے سوال ٹائم لائن میں دوبارہ دیکھ لیں۔",
   scoreLow:"کوئی بات نہیں — ٹائم لائن ایک بار پھر پڑھ کر دوبارہ کوشش کریں۔",
-  topicOpen:"یہ ٹاپک کھلا ہے — پڑھیں ↓", comingSoon:"جلد آ رہا ہے",
+  topicOpen:"📖 تھیوری کھولیں", comingSoon:"جلد آ رہا ہے",
   nextTag:"NEXT · TOPIC 2", nextTitle:"اگلا ٹاپک: گاڑی کے اہم حصے",
   nextText:'<span class="en">Main Components of Vehicle</span> — انجن، گیئر باکس، کلچ، ڈرائیو شافٹ، بریک اور اسٹیئرنگ: ہر حصہ کیا کرتا ہے اور آپس میں کیسے جڑا ہے۔ تاریخ کے بعد اب گاڑی کو کھول کر دیکھیں گے۔',
   footer1:'<span class="en">DAE Visual Lectures · AD-133 I.C. Engines — Sample Lesson</span> · یہ DAE (Diploma of Associate Engineer) طلبہ اور اساتذہ کے لیے بنایا گیا ایک سیمپل / پروٹوٹائپ ہے، کسی سرکاری ادارے کی ویب سائٹ نہیں۔ مواد اپنی آسان زبان میں لکھا گیا ہے۔',
-  footer2:'یہ سیمپل مفت ہوسٹنگ کے لیے تیار ہے — مفت سب ڈومین جیسے <span class="mono">pages.dev</span>، <span class="mono">netlify.app</span> یا <span class="mono">github.io</span> پر بغیر کسی پیڈ ڈومین کے چل سکتا ہے۔'
+  soundOff:"🔇 انجن آواز: بند", soundOn:"🔊 انجن آواز: آن",
+  theoryBtn:"📖 تھیوری پڑھیں", theoryTitle:"📖 تھیوری — ٹاپک 1: گاڑی اور انجن کی تاریخ",
+  theoryClose:"← واپس جائیں", nextTopic:"⏭ اگلا ٹاپک", backTop:"⬆ اوپر جائیں",
+  tnCurrent:"ابھی پڑھ رہے ہیں: ٹاپک 1 — گاڑی اور انجن کی تاریخ",
+  prevSection:"⏮ پچھلا حصہ", nextSection:"اگلا حصہ ⏭",
+  seekLabel:"آڈیو آگے پیچھے کریں",
+  examBtn:"🎓 امتحان کی تیاری", examTitle:"🎓 امتحان کی تیاری — آخری دنوں کی دہرائی",
+  examIntro:"وقت کم ہے؟ بس یہ صفحہ پڑھ لیں: 60 سیکنڈ کا خلاصہ، سب سے اہم نکات، ممکنہ سوالات مختصر جواب کے ساتھ — پھر فلیش کارڈ اور کوئز سے خود کو جانچ لیں۔",
+  examSummaryH:"⏱️ 60 سیکنڈ کا خلاصہ", examBoardH:"⭐ سب سے اہم بورڈ / امتحانی نکات",
+  examQaH:"❓ ممکنہ امتحانی سوالات — جواب دیکھنے کے لیے ٹیپ کریں",
+  examFlash:"🃏 فلیش کارڈز", examQuiz:"✅ فوری کوئز",
+  hintSteps:"آسان طریقہ: ① زبان چنیں (اردو / English) ② ▶ سنیں دبائیں ③ 📖 تھیوری کھول کر ساتھ پڑھیں",
+  hintClose:"سمجھ گیا ✓",
+  footer2:'ہر ٹاپک اسی طرح آئے گا: حرکت کرتا خاکہ، آواز، تھیوری اور کوئز — استاد کلاس میں پڑھائے، طالب علم گھر پر دہرائے۔'
 },
 en:{
   courseName:"I.C. Engines — First Year, Auto & Farm Machinery",
@@ -649,7 +872,7 @@ en:{
   guideStudentT:"Guide for the student",
   guideStudent:"Study on your phone at home: tap each year on the timeline and read the story, then revise the “60-second summary” and the flashcards, and finally take the quiz to see your score. Note down anything you get stuck on and ask it in class tomorrow.",
   audioTitle:"🔊 Listen — Audio Tutorial",
-  audioDesc:"Listen to the full lesson in English, or press the “Listen” button beside any section below. The voice is your own phone/computer voice — free, with no data cost.",
+  audioDesc:"Watch the engine above and listen to the full lesson right here. Press ⏸ to pause, drag the bar below to move forward or back, and use “Next part” for the next section.",
   listenFull:"▶ Listen to full lesson", listen:"🔊 Listen", pause:"⏸ Pause", resume:"▶ Resume", stop:"⏹ Stop",
   audioReady:"Ready — press a button to listen.",
   audioPlaying:function(t){ return "Now playing: " + t; },
@@ -735,11 +958,24 @@ en:{
   scoreFull:"Excellent! Full marks — Topic 1 is mastered. 🎉",
   scoreGood:"Very good! Look at the wrong ones again on the timeline.",
   scoreLow:"No problem — read the timeline once more and try again.",
-  topicOpen:"This topic is open — read it ↓", comingSoon:"Coming soon",
+  topicOpen:"📖 Open Theory", comingSoon:"Coming soon",
   nextTag:"NEXT · TOPIC 2", nextTitle:"Next topic: Main Components of Vehicle",
   nextText:"Engine, gearbox, clutch, drive shaft, brakes and steering: what each part does and how they are connected. After the history, we open up the vehicle itself.",
   footer1:'<span class="en">DAE Visual Lectures · AD-133 I.C. Engines — Sample Lesson</span> · This is a sample / prototype made for DAE (Diploma of Associate Engineer) students and teachers, not the website of any official institution. The content is written in our own simple words.',
-  footer2:'This sample is ready for free hosting — it can run on a free subdomain such as <span class="mono">pages.dev</span>, <span class="mono">netlify.app</span> or <span class="mono">github.io</span> without any paid domain.'
+  soundOff:"🔇 Engine sound: Off", soundOn:"🔊 Engine sound: On",
+  theoryBtn:"📖 Read Theory", theoryTitle:"📖 Theory — Topic 1: History of Automobile & Engine",
+  theoryClose:"← Back", nextTopic:"⏭ Next Topic", backTop:"⬆ Back to top",
+  tnCurrent:"You are studying: Topic 1 — History of Automobile & Engine",
+  prevSection:"⏮ Previous part", nextSection:"Next part ⏭",
+  seekLabel:"Move audio forward or back",
+  examBtn:"🎓 Exam Revision", examTitle:"🎓 Exam Revision — last-days revision",
+  examIntro:"Short on time? Just study this page: the 60-second summary, the most important points, likely questions with short answers — then test yourself with flashcards and the quiz.",
+  examSummaryH:"⏱️ The 60-Second Summary", examBoardH:"⭐ Most important board / exam points",
+  examQaH:"❓ Likely exam questions — tap to see the answer",
+  examFlash:"🃏 Flashcards", examQuiz:"✅ Quick Quiz",
+  hintSteps:"Easy to use: ① Choose language (اردو / English) ② Press ▶ Listen ③ Open 📖 Theory and read along",
+  hintClose:"Got it ✓",
+  footer2:'Every topic will follow this pattern: a moving diagram, audio, theory and a quiz — the teacher teaches in class, the student revises at home.'
 }};
 
 /* Timeline stops: shared year/name, text per language */
@@ -877,8 +1113,88 @@ var TOPICS = [
  ["Four-stroke motorcycle engine","چار اسٹروک موٹر سائیکل انجن"]
 ];
 
+
+/* Theory (book-style) for Topic 1 + extra field knowledge */
+var THEORY = {
+ur:{
+ intro:"یہ تھیوری کورس آؤٹ لائن کے مطابق ہے: 1.1 گاڑی کی تاریخ اور 1.2 انجن کی تاریخ۔ استاد یہیں سے پڑھائے، کتاب کھولنے کی ضرورت نہیں؛ طالب علم ساتھ ساتھ پڑھے اور سنے۔",
+ blocks:[
+  {h:"1.1 گاڑی کی تاریخ — History of Automobile",
+   paras:[
+    "گاڑی (Automobile) کا مطلب ہے خود چلنے والی سواری — ایسی گاڑی جو گھوڑے یا انسان کے دھکے کے بغیر اپنے انجن کی طاقت سے چلے۔ انیسویں صدی میں بھاپ سے چلنے والی گاڑیاں آزمائی گئیں، مگر وہ بھاری، سست اور خطرناک تھیں۔ اصل کامیابی تب ملی جب چھوٹا اور ہلکا پیٹرول انجن بنا اور اسے پہیوں والی گاڑی میں لگایا گیا۔",
+    "1885 میں جرمن انجینئر کارل بینز نے تین پہیوں والی Patent-Motorwagen مکمل کی اور 1886 میں اس کا پیٹنٹ حاصل کیا۔ یہ دنیا کی پہلی عملی موٹر گاڑی مانی جاتی ہے۔ 1888 میں برتھا بینز نے تقریباً 106 کلومیٹر کا لمبا سفر کر کے ثابت کیا کہ گاڑی صرف تجربہ نہیں، سفر کا قابلِ بھروسا ذریعہ ہے۔ اس سفر کے بعد لوگوں کا اعتماد بڑھا اور گاڑیوں کی مانگ شروع ہوئی۔",
+    "شروع میں گاڑی صرف امیروں کی چیز تھی کیونکہ ہر گاڑی ہاتھ سے بنتی تھی اور بہت مہنگی تھی۔ 1908 میں ہنری فورڈ کی Model T آئی جو مضبوط اور نسبتاً سستی تھی، اور 1913 میں Assembly Line شروع ہوئی جس سے پیداوار تیز اور قیمت کم ہو گئی۔ یوں گاڑی عام آدمی کی سواری بن گئی اور سڑکوں، شہروں اور روزگار کا نقشہ بدل گیا۔"],
+   points:["1885 — Benz کی تین پہیوں والی پہلی گاڑی (پیٹنٹ 1886)","1888 — Bertha Benz کا 106 کلومیٹر سفر، گاڑی قابلِ بھروسا ثابت","1908 — Ford Model T، سستی گاڑی","1913 — Assembly Line، تیز پیداوار اور کم قیمت"]},
+  {h:"1.2 انجن کی تاریخ — History of an Engine",
+   paras:[
+    "انجن گاڑی سے پہلے آیا۔ پہلے بھاپ کا انجن کارخانوں اور ریل میں استعمال ہوا، مگر وہ بڑا اور بھاری تھا۔ پھر خیال آیا کہ فیول کو سلنڈر کے اندر ہی جلایا جائے تاکہ دھماکے کی طاقت سیدھی پسٹن کو دھکیلے — یہی Internal Combustion (I.C.) Engine ہے، اور یہی ہمارا مضمون AD-133 ہے۔",
+    "1860 میں ایٹین لینوئر نے پہلا عملی گیس انجن بنایا۔ 1876 میں نکولاس اوٹو نے چار اسٹروک کا اصول دیا: Intake، Compression، Power، Exhaust۔ مرکب کو جلانے سے پہلے دبانے سے انجن زیادہ طاقتور اور کفایتی ہو گیا، اور آج کا تقریباً ہر پیٹرول انجن اسی Otto Cycle پر چلتا ہے۔ اس کے بعد روڈولف ڈیزل نے 1892 میں پیٹنٹ لیا اور 1897 میں چلتا ہوا ڈیزل انجن بنایا، جس میں اسپارک پلگ نہیں ہوتا — ہوا کو زور سے دبانے کی گرمی سے فیول خود جل اٹھتا ہے۔",
+    "آج انجن کمپیوٹر (ECU) کے کنٹرول میں ہے: EFI سسٹم ناپ تول کر فیول دیتا ہے، سینسر ہر لمحہ نگرانی کرتے ہیں۔ ہائبرڈ گاڑی میں انجن اور الیکٹرک موٹر مل کر کام کرتے ہیں اور EV میں انجن ہی نہیں ہوتا، صرف بیٹری اور موٹر ہوتی ہے۔ مقصد ایک ہی ہے: کم فیول، کم دھواں، زیادہ طاقت۔ اس لیے آج کے مکینک کو مکینیکل کام کے ساتھ الیکٹرانکس بھی سیکھنی ہوگی۔"],
+   points:["1860 — Lenoir کا عملی گیس انجن","1876 — Otto کا Four-Stroke Cycle (پیٹرول انجن کی بنیاد)","1892 پیٹنٹ، 1897 — Diesel انجن، کمپریشن سے آگ","آج — EFI، ہائبرڈ اور EV کا دور"]}],
+ examTitle:"✍️ امتحان کے لیے یاد رکھیں",
+ exam:["ترتیب یاد کریں: 1860 Lenoir ← 1876 Otto ← 1885 Benz ← 1888 Bertha Benz ← 1897 Diesel ← 1908 Model T ← 1913 Assembly Line۔",
+       "فرق واضح رکھیں: گاڑی کی تاریخ (1.1) سواری کی کہانی ہے، انجن کی تاریخ (1.2) طاقت بنانے والی مشین کی کہانی ہے۔",
+       "ڈیزل انجن میں اسپارک پلگ نہیں ہوتا؛ آگ کمپریشن کی گرمی سے لگتی ہے۔",
+       "Benz کی پہلی گاڑی کے تین پہیے تھے، چار نہیں۔"],
+ fieldTitle:"🧰 اضافی معلومات — Field Knowledge (میدان کی بنیادی باتیں)",
+ fieldIntro:"یہ باتیں نصاب سے باہر ہیں مگر ورکشاپ اور فیلڈ میں ہر DAE طالب علم کو آنی چاہئیں:",
+ field:["حفاظت سب سے پہلے: چلتے انجن کے قریب ڈھیلے کپڑے اور زیور نہ پہنیں، گرم ایگزاسٹ اور گھومتے بیلٹ/پنکھے سے ہاتھ دور رکھیں۔",
+        "روزانہ کی جانچ: انجن آئل، کولنٹ، بریک آئل اور ٹائر پریشر — گاڑی چلانے سے پہلے یہ چار چیزیں دیکھنا عادت بنائیں۔",
+        "یونٹ سمجھیں: انجن کی طاقت HP/kW میں، رفتار RPM میں اور ٹارک Nm میں ناپی جاتی ہے؛ گیج پڑھنا سیکھیں۔",
+        "آواز سے خرابی پہچانیں: کھٹ کھٹ، سیٹی جیسی آواز یا دھواں — رنگ اور آواز مکینک کو خرابی کی طرف اشارہ کرتے ہیں۔",
+        "اوزار کی پہچان: اسپینر، ساکٹ سیٹ، ٹارک رینچ اور ملٹی میٹر — صحیح اوزار سے کام آسان اور پرزہ محفوظ رہتا ہے۔",
+        "آگے کا میدان: EFI، سینسر، ہائبرڈ اور EV تیزی سے بڑھ رہے ہیں؛ جو مکینک الیکٹرانکس سیکھے گا، اسی کی مانگ زیادہ ہوگی۔"]
+},
+en:{
+ intro:"This theory follows the course outline: 1.1 History of Automobile and 1.2 History of an Engine. The teacher can teach from here without opening a book; the student can read and listen along.",
+ blocks:[
+  {h:"1.1 History of Automobile",
+   paras:[
+    "An automobile is a vehicle that moves by itself — it runs on the power of its own engine, without a horse or a human push. In the nineteenth century steam vehicles were tried, but they were heavy, slow and dangerous. Real success came when a small, light petrol engine was built and fitted into a wheeled vehicle.",
+    "In 1885 the German engineer Karl Benz completed the three-wheeled Patent-Motorwagen and patented it in 1886. It is regarded as the world's first practical motor car. In 1888 Bertha Benz drove about 106 kilometres and proved that the car was not just an experiment but a reliable means of travel. After her journey people's trust grew and demand for cars began.",
+    "At first the car was only for the rich, because every car was built by hand and was very expensive. In 1908 Henry Ford's Model T arrived — strong and comparatively affordable — and in 1913 the Assembly Line began, making production fast and prices low. In this way the car became the common man's transport and changed roads, cities and jobs."],
+   points:["1885 — Benz builds the first, three-wheeled automobile (patented 1886)","1888 — Bertha Benz drives 106 km; the car proves reliable","1908 — Ford Model T, the affordable car","1913 — Assembly Line: fast production, lower price"]},
+  {h:"1.2 History of an Engine",
+   paras:[
+    "The engine came before the car. First the steam engine was used in factories and railways, but it was big and heavy. Then came the idea of burning fuel inside the cylinder itself, so the force of the explosion pushes the piston directly — this is the Internal Combustion (I.C.) Engine, and it is our subject, AD-133.",
+    "In 1860 Étienne Lenoir built the first practical gas engine. In 1876 Nikolaus Otto gave the four-stroke principle: Intake, Compression, Power, Exhaust. Compressing the mixture before burning it made the engine more powerful and economical, and almost every petrol engine today runs on this Otto Cycle. After that, Rudolf Diesel took his patent in 1892 and built a working diesel engine in 1897, which has no spark plug — the heat of strongly compressed air ignites the fuel by itself.",
+    "Today's engine is controlled by a computer (ECU): the EFI system meters fuel precisely and sensors watch every moment. In a hybrid vehicle the engine and electric motor work together, and in an EV there is no engine at all, only a battery and a motor. The goal is one: less fuel, less smoke, more power. That is why today's mechanic must learn electronics along with mechanical work."],
+   points:["1860 — Lenoir builds a practical gas engine","1876 — Otto's Four-Stroke Cycle (basis of the petrol engine)","1892 patent, 1897 — Diesel engine, ignition by compression","Today — the era of EFI, hybrid and EV"]}],
+ examTitle:"✍️ Remember for the exam",
+ exam:["Learn the sequence: 1860 Lenoir → 1876 Otto → 1885 Benz → 1888 Bertha Benz → 1897 Diesel → 1908 Model T → 1913 Assembly Line.",
+       "Keep the difference clear: History of Automobile (1.1) is the story of the vehicle; History of an Engine (1.2) is the story of the machine that makes power.",
+       "A diesel engine has no spark plug; ignition comes from the heat of compression.",
+       "Benz's first car had three wheels, not four."],
+ fieldTitle:"🧰 Field Knowledge — basic things every student should know",
+ fieldIntro:"These points are beyond the syllabus, but every DAE student should know them for the workshop and the field:",
+ field:["Safety first: no loose clothes or jewellery near a running engine; keep hands away from the hot exhaust and moving belts/fans.",
+        "Daily checks: engine oil, coolant, brake oil and tyre pressure — make checking these four a habit before driving.",
+        "Understand units: engine power is measured in HP/kW, speed in RPM and torque in Nm; learn to read gauges.",
+        "Diagnose by sound and smoke: knocking, whistling or smoke colour points the mechanic towards the fault.",
+        "Know your tools: spanners, socket set, torque wrench and multimeter — the right tool makes work easy and keeps parts safe.",
+        "The road ahead: EFI, sensors, hybrid and EV are growing fast; the mechanic who learns electronics will be in greater demand."]
+}};
+
+var EXAM_QA = {
+ur:[
+ ["I.C. Engine سے کیا مراد ہے؟","Internal Combustion Engine — فیول سلنڈر کے اندر جلتا ہے اور دھماکے کی طاقت پسٹن کو دھکیلتی ہے۔"],
+ ["چار اسٹروک کے نام ترتیب سے لکھیں۔","Intake، Compression، Power، Exhaust — یہ Otto Cycle ہے (1876)۔"],
+ ["پہلی گاڑی کس نے، کب بنائی؟","Karl Benz نے 1885 میں تین پہیوں والی Patent-Motorwagen بنائی؛ پیٹنٹ 1886 میں ملا۔"],
+ ["Bertha Benz کا سفر کیوں مشہور ہے؟","1888 میں تقریباً 106 کلومیٹر سفر کر کے ثابت کیا کہ گاڑی لمبے سفر کے قابل اور قابلِ بھروسا ہے۔"],
+ ["پیٹرول اور ڈیزل انجن میں آگ لگنے کا فرق بتائیں۔","پیٹرول میں اسپارک پلگ چنگاری دیتا ہے؛ ڈیزل میں کمپریشن کی گرمی سے فیول خود جل اٹھتا ہے، اسپارک پلگ نہیں ہوتا۔"],
+ ["Assembly Line سے گاڑی سستی کیوں ہوئی؟","گاڑی چلتی لائن پر آگے بڑھتی اور ہر مزدور ایک کام کرتا، اس لیے پیداوار تیز ہوئی اور قیمت گھٹ گئی (Ford، 1913)۔"]],
+en:[
+ ["What is meant by I.C. Engine?","Internal Combustion Engine — fuel burns inside the cylinder and the force of the explosion pushes the piston."],
+ ["Write the four strokes in order.","Intake, Compression, Power, Exhaust — this is the Otto Cycle (1876)."],
+ ["Who built the first automobile, and when?","Karl Benz built the three-wheeled Patent-Motorwagen in 1885; it was patented in 1886."],
+ ["Why is Bertha Benz's journey famous?","In 1888 she drove about 106 km and proved the car was capable of long journeys and reliable."],
+ ["Difference in ignition: petrol vs diesel engine?","In petrol, a spark plug gives the spark; in diesel, the heat of compression ignites the fuel by itself — there is no spark plug."],
+ ["Why did the Assembly Line make cars affordable?","The car moved along a line and each worker did one job, so production became fast and the price fell (Ford, 1913)."]]
+};
+
 /* ---------------- 2) STATE + RENDER ---------------- */
 var lang = "ur", mode = "teacher", tlCur = 0, notesHidden = false, lite = false;
+var hintDismissed = false, theoryOpen = false;
 var quizAnswers = QUIZ.map(function(){ return null; });
 var flashOpen = [false,false,false,false];
 function T(){ return UI[lang]; }
@@ -940,6 +1256,27 @@ function renderStatic(){
   $("nextText").innerHTML=t.nextText;
   $("footer1").innerHTML=t.footer1;
   $("footer2").innerHTML=t.footer2;
+  $("hintSteps").textContent=t.hintSteps;
+  $("hintClose").textContent=t.hintClose;
+  $("hintBar").hidden=hintDismissed;
+  ["theoryBtnTop","theoryBtnDock","theoryBtnNav","nextTheoryBtn"].forEach(function(id){ $(id).textContent=t.theoryBtn; });
+  ["nextTopicBtn","nextTopicBtn2","theoryNextTopic"].forEach(function(id){ $(id).textContent=t.nextTopic; });
+  $("tnCurrent").textContent=t.tnCurrent;
+  $("theoryTitle").textContent=t.theoryTitle;
+  $("theoryClose").textContent=t.theoryClose;
+  $("theoryListen").textContent=t.listenFull;
+  $("backTopBtn").textContent=t.backTop;
+  $("prevSection").textContent=t.prevSection;
+  $("nextSection").textContent=t.nextSection;
+  $("audioSeek").setAttribute("aria-label",t.seekLabel);
+  ["examBtnDock","examBtnNav"].forEach(function(id){ $(id).textContent=t.examBtn; });
+  $("examTitle").textContent=t.examTitle;
+  $("examIntro").textContent=t.examIntro;
+  $("examClose").textContent=t.theoryClose;
+  $("examListen").textContent=t.listenFull;
+  $("examFlashBtn").textContent=t.examFlash;
+  $("examQuizBtn").textContent=t.examQuiz;
+  renderTheory(); renderExam();
   syncNotes(); syncAudioUI(); updateEngineLabels();
 }
 function syncNotes(){
@@ -947,6 +1284,47 @@ function syncNotes(){
   $("notesBody").hidden=notesHidden;
   $("notesToggle").textContent=notesHidden?t.notesShow:t.notesHide;
   $("notesToggle").setAttribute("aria-expanded",notesHidden?"false":"true");
+}
+function renderTheory(){
+  var th=THEORY[lang], html="<p>"+esc(th.intro)+"</p>";
+  th.blocks.forEach(function(b){
+    html+="<h3>"+esc(b.h)+"</h3>";
+    b.paras.forEach(function(p){ html+="<p>"+esc(p)+"</p>"; });
+    html+="<ul>"+b.points.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul>";
+  });
+  html+='<div class="exam-box"><h3>'+esc(th.examTitle)+"</h3><ul>"+
+    th.exam.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul></div>";
+  html+='<div class="field-box"><h3>'+esc(th.fieldTitle)+"</h3><p>"+esc(th.fieldIntro)+"</p><ul>"+
+    th.field.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul></div>";
+  $("theoryBody").innerHTML=html;
+}
+function renderExam(){
+  var t=T();
+  var html='<div class="exam-grid">'+
+    '<div class="exam-card"><h3>'+esc(t.examSummaryH)+'</h3><p>'+t.summary+'</p></div>'+
+    '<div class="exam-card"><h3>'+esc(t.examBoardH)+'</h3><ol>'+
+      t.board.map(function(b){return "<li>"+b+"</li>";}).join("")+"</ol></div></div>";
+  html+='<h3 style="margin:20px 0 4px;color:var(--orange)">'+esc(t.examQaH)+'</h3><div class="exam-qa">'+
+    EXAM_QA[lang].map(function(qa){
+      return "<details><summary>"+esc(qa[0])+"</summary><p>"+esc(qa[1])+"</p></details>";
+    }).join("")+"</div>";
+  $("examBody").innerHTML=html;
+}
+function openExam(){
+  $("exam").hidden=false;
+  $("exam").scrollIntoView({behavior:"smooth",block:"start"});
+  setTimeout(function(){ $("examTitle").focus({preventScroll:true}); },350);
+}
+function openTheory(){
+  theoryOpen=true;
+  $("theory").hidden=false;
+  $("theory").scrollIntoView({behavior:"smooth",block:"start"});
+  setTimeout(function(){ $("theoryTitle").focus({preventScroll:true}); },350);
+}
+function closeTheory(){
+  theoryOpen=false;
+  $("theory").hidden=true;
+  document.querySelector(".topic-nav").scrollIntoView({behavior:"smooth",block:"center"});
 }
 function renderLists(){
   var t=T();
@@ -975,11 +1353,15 @@ function renderLists(){
   $("roadBox").innerHTML=TOPICS.map(function(tp,i){
     var open=i===0;
     var primary=lang==="ur"?tp[1]:tp[0], alt=lang==="ur"?tp[0]:tp[1];
-    var tag=open?'<a class="tag" href="#timeline">'+esc(t.topicOpen)+'</a>'
+    var tag=open?'<span class="tag">'+esc(t.topicOpen)+'</span>'
                 :'<span class="tag">'+esc(t.comingSoon)+'</span>';
-    return '<div class="topic tilt '+(open?'open':'soon')+'"><span class="no">TOPIC '+(i+1)+(open?' · 2 hrs':'')+'</span>'+
-      '<h4>'+esc(primary)+'</h4><span class="alt '+(lang==="ur"?'en':'ur-txt')+'">'+esc(alt)+'</span>'+tag+'</div>';
+    var inner='<span class="no">TOPIC '+(i+1)+(open?' · 2 hrs':'')+'</span>'+
+      '<h4>'+esc(primary)+'</h4><span class="alt '+(lang==="ur"?'en':'ur-txt')+'">'+esc(alt)+'</span>'+tag;
+    return open?'<button type="button" class="topic tilt open" data-theory-open="1">'+inner+'</button>'
+               :'<div class="topic tilt soon">'+inner+'</div>';
   }).join("");
+  var tb=document.querySelector("[data-theory-open]");
+  if(tb) tb.addEventListener("click",openTheory);
 }
 function renderTimeline(){
   var rail=$("tlRail"); rail.innerHTML="";
@@ -1059,6 +1441,21 @@ var audioState = "idle"; /* idle | playing | paused */
 var audioTitle = "", audioSection = "", audioToken = 0;
 var speechQueue = [], speechIndex = 0, speechVoice = null;
 var keepAliveTimer = null, nextTimer = null, awaitingNext = false, utteranceSeq = 0;
+var audioMode = null; /* "mp3" | "tts" | null */
+var SECTION_ORDER = ["goals","subtopics","timeline","terms","teacher","revision","quiz","roadmap"];
+var SECTION_FILE = {goals:"01-goals",subtopics:"02-subtopics",timeline:"03-timeline",terms:"04-terms",
+  teacher:"05-teacher",revision:"06-revision",quiz:"07-quiz",roadmap:"08-roadmap"};
+var mp3 = $("mp3Player"), playlist = [], playlistIdx = 0, mp3PlayedAny = false;
+function mp3Src(section){
+  var lw = lang==="ur" ? "urdu" : "english";
+  return section==="full" ? "audio/topic1-"+lw+".mp3"
+                          : "audio/topic1-"+lw+"-"+SECTION_FILE[section]+".mp3";
+}
+function fmtTime(sec){
+  if(!isFinite(sec)||sec<0) sec=0;
+  var m=Math.floor(sec/60), r=Math.floor(sec%60);
+  return m+":"+(r<10?"0":"")+r;
+}
 
 function narrationFor(section){
   var t=T(), parts=[];
@@ -1210,6 +1607,8 @@ function syncAudioUI(){
   $("abTitle").textContent = active ? "🔊 "+audioTitle : "";
   $("abPause").textContent = audioState==="paused" ? t.resume : t.pause;
   $("abStop").textContent = t.stop;
+  $("audioSeek").disabled = !(active && audioMode==="mp3");
+  if(!active){ $("audioSeek").value=0; $("seekCur").textContent="0:00"; $("seekDur").textContent="0:00"; }
   var btns=document.querySelectorAll("[data-listen]");
   for(var i=0;i<btns.length;i++)
     btns[i].classList.toggle("playing",active&&btns[i].getAttribute("data-listen")===audioSection);
@@ -1234,7 +1633,7 @@ function clearSpeechTimers(){
 function finishAudio(token){
   if(token!==audioToken) return;
   clearSpeechTimers();
-  speechQueue=[]; speechIndex=0;
+  speechQueue=[]; speechIndex=0; audioMode=null; playlist=[]; playlistIdx=0;
   audioState="idle"; audioSection=""; audioTitle="";
   setStatus(T().audioDone,false); syncAudioUI();
 }
@@ -1249,7 +1648,7 @@ function speakNext(token){
   var u=new SpeechSynthesisUtterance(chunk);
   u.lang = speechVoice ? speechVoice.lang : (lang==="ur" ? "ur-PK" : "en-US");
   if(speechVoice) u.voice=speechVoice;
-  u.rate = lang==="ur" ? 0.9 : 0.92;  /* slightly slower = fluent, not rushed */
+  u.rate = lang==="ur" ? 0.9 : 0.87;  /* English slightly slower so non-fluent students can follow */
   u.pitch = 1;
   u.volume = 1;
   var mySeq=++utteranceSeq, advanced=false;
@@ -1276,14 +1675,16 @@ function stopAudio(silent){
   clearSpeechTimers();
   speechQueue=[]; speechIndex=0; speechVoice=null;
   if(synth) synth.cancel();
+  try{ mp3.pause(); mp3.removeAttribute("src"); mp3.load(); }catch(e){}
+  audioMode=null; playlist=[]; playlistIdx=0;
   audioState="idle"; audioTitle=""; audioSection="";
   syncAudioUI();
   if(!silent) setStatus(T().audioReady,false);
 }
-function speak(section){
+function speakTTS(section, token){
   var t=T();
   if(!synth){ setStatus(t.audioUnsupported,true); return; }
-  var token=++audioToken;
+  audioMode="tts";
   utteranceSeq++;
   clearSpeechTimers();
   speechQueue=[]; speechIndex=0;
@@ -1308,7 +1709,7 @@ function speak(section){
     setStatus(t.audioPlaying(audioTitle),false);
     syncAudioUI();
     startKeepAlive(token);
-    speakNext(token);
+    warmUpThenSpeak(token);
   }
   function beginAfterVoices(){
     /* Voices often load asynchronously; wait briefly before judging. */
@@ -1328,9 +1729,99 @@ function speak(section){
   if(wasActive) nextTimer=setTimeout(function(){ nextTimer=null; beginAfterVoices(); },140);
   else beginAfterVoices();
 }
+/* Warm-up: a silent lead-in utterance wakes the voice engine, then a
+   400ms pause, so the first real sentence is never clipped. */
+function warmUpThenSpeak(token){
+  var settled=false;
+  function go(){
+    if(settled || token!==audioToken) return;
+    settled=true;
+    nextTimer=setTimeout(function(){
+      nextTimer=null;
+      if(token!==audioToken) return;
+      if(audioState!=="playing"){ awaitingNext=true; return; }
+      speakNext(token);
+    },400);
+  }
+  try{
+    var w=new SpeechSynthesisUtterance(lang==="ur"?"۔":".");
+    w.lang = speechVoice ? speechVoice.lang : (lang==="ur" ? "ur-PK" : "en-US");
+    if(speechVoice) w.voice=speechVoice;
+    w.volume=0; w.rate=1;
+    w.onend=go; w.onerror=go;
+    synth.speak(w);
+    if(synth.paused) synth.resume();
+  }catch(e){ go(); }
+  setTimeout(go,1200); /* never hang if the warm-up utterance stalls */
+}
+/* Prefer recorded MP3 narration beside this page
+   (audio/topic1-urdu.mp3 / audio/topic1-english.mp3 and per-section
+   files); fall back to device speech with warm-up if files are absent. */
+function speak(section){
+  var token=++audioToken;
+  utteranceSeq++;
+  clearSpeechTimers();
+  speechQueue=[]; speechIndex=0;
+  if(synth) synth.cancel();
+  try{ mp3.pause(); }catch(e){}
+  audioMode=null; mp3PlayedAny=false;
+  playlist = section==="full"
+    ? ["full"].concat(SECTION_ORDER)   /* full file first, else section playlist */
+    : [section];
+  playlistIdx=0;
+  audioState="playing"; audioSection=section; audioTitle=sectionTitle(section);
+  setStatus(T().audioPlaying(audioTitle),false);
+  syncAudioUI();
+  tryMp3Item(token, section);
+}
+function tryMp3Item(token, fallbackSection){
+  if(token!==audioToken) return;
+  if(playlistIdx>=playlist.length){
+    if(mp3PlayedAny) finishAudio(token);
+    else speakTTS(fallbackSection, token);
+    return;
+  }
+  var item=playlist[playlistIdx], settled=false;
+  audioSection=item; audioTitle=sectionTitle(item);
+  setStatus(T().audioPlaying(audioTitle),false); syncAudioUI();
+  function fail(){
+    if(settled || token!==audioToken) return;
+    settled=true;
+    playlistIdx++;
+    tryMp3Item(token, fallbackSection);
+  }
+  mp3.onended=function(){
+    if(token!==audioToken) return;
+    if(item==="full"){ finishAudio(token); return; }
+    playlistIdx++;
+    if(playlistIdx<playlist.length && mp3PlayedAny) tryMp3Item(token, fallbackSection);
+    else finishAudio(token);
+  };
+  mp3.onerror=fail;
+  mp3.onplaying=function(){
+    if(token!==audioToken) return;
+    audioMode="mp3"; mp3PlayedAny=true;
+    audioState="playing";
+    setStatus(T().audioPlaying(audioTitle),false); syncAudioUI();
+  };
+  try{
+    mp3.src=mp3Src(item);
+    mp3.load();
+    var pr=mp3.play();
+    if(pr && pr.catch) pr.catch(fail);
+  }catch(e){ fail(); }
+}
 function togglePause(){
-  if(!synth||audioState==="idle") return;
+  if(audioState==="idle") return;
   var t=T(), token=audioToken;
+  if(audioMode==="mp3"){
+    if(audioState==="playing"){ mp3.pause(); audioState="paused";
+      setStatus(t.audioPaused(audioTitle),false); }
+    else { var pr=mp3.play(); if(pr&&pr.catch) pr.catch(function(){});
+      audioState="playing"; setStatus(t.audioPlaying(audioTitle),false); }
+    syncAudioUI(); return;
+  }
+  if(!synth) return;
   if(audioState==="playing"){
     audioState="paused";
     stopKeepAlive();
@@ -1354,6 +1845,28 @@ $("abStop").addEventListener("click",function(){ stopAudio(false); });
 var listenBtns=document.querySelectorAll("[data-listen]");
 for(var lb=0;lb<listenBtns.length;lb++)
   listenBtns[lb].addEventListener("click",function(){ speak(this.getAttribute("data-listen")); });
+mp3.addEventListener("loadedmetadata",function(){
+  $("seekDur").textContent=fmtTime(mp3.duration);
+});
+mp3.addEventListener("timeupdate",function(){
+  if(mp3.duration>0){
+    $("audioSeek").value=(mp3.currentTime/mp3.duration*100).toFixed(1);
+    $("seekCur").textContent=fmtTime(mp3.currentTime);
+    $("seekDur").textContent=fmtTime(mp3.duration);
+  }
+});
+$("audioSeek").addEventListener("input",function(){
+  if(audioMode==="mp3" && mp3.duration>0)
+    mp3.currentTime=(parseFloat(this.value)/100)*mp3.duration;
+});
+function playRelativeSection(dir){
+  var idx=SECTION_ORDER.indexOf(audioSection);
+  if(idx<0) idx=dir>0?-1:SECTION_ORDER.length;
+  var next=Math.min(SECTION_ORDER.length-1,Math.max(0,idx+dir));
+  speak(SECTION_ORDER[next]);
+}
+$("prevSection").addEventListener("click",function(){ playRelativeSection(-1); });
+$("nextSection").addEventListener("click",function(){ playRelativeSection(1); });
 
 /* language + mode switching */
 var langBtns=document.querySelectorAll(".lang-toggle button");
@@ -1371,6 +1884,34 @@ $("modeStudent").addEventListener("click",function(){ mode="student"; notesHidde
 $("notesToggle").addEventListener("click",function(){ notesHidden=!notesHidden; syncNotes(); });
 $("tlPrev").addEventListener("click",function(){ if(tlCur>0){ tlCur--; renderTimeline(); } });
 $("tlNext").addEventListener("click",function(){ if(tlCur<STOPS.length-1){ tlCur++; renderTimeline(); } });
+$("hintClose").addEventListener("click",function(){
+  hintDismissed=true; $("hintBar").hidden=true;
+});
+["theoryBtnTop","theoryBtnDock","theoryBtnNav","nextTheoryBtn"].forEach(function(id){
+  $(id).addEventListener("click",openTheory);
+});
+$("theoryClose").addEventListener("click",closeTheory);
+["examBtnDock","examBtnNav"].forEach(function(id){ $(id).addEventListener("click",openExam); });
+$("examClose").addEventListener("click",function(){
+  $("exam").hidden=true;
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+$("examListen").addEventListener("click",function(){ speak("revision"); });
+$("examFlashBtn").addEventListener("click",function(){
+  $("revision").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("examQuizBtn").addEventListener("click",function(){
+  $("quiz").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("theoryListen").addEventListener("click",function(){ speak("full"); });
+["nextTopicBtn","nextTopicBtn2","theoryNextTopic"].forEach(function(id){
+  $(id).addEventListener("click",function(){
+    $("next").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+});
+$("backTopBtn").addEventListener("click",function(){
+  window.scrollTo({top:0,behavior:"smooth"});
+});
 $("quizReset").addEventListener("click",function(){
   quizAnswers=QUIZ.map(function(){ return null; }); renderQuiz();
 });
@@ -1440,6 +1981,65 @@ var weakDevice=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)
                (navigator.deviceMemory&&navigator.deviceMemory<=2);
 if(reduced||weakDevice){ playing=false; lite=true; }
 var pills=document.querySelectorAll(".stroke-pill");
+/* Engine sounds: synthesized, synced to strokes, off by default */
+var soundOn=false, actx=null, masterGain=null, noiseBuf=null;
+function ensureAudioCtx(){
+  if(actx) { if(actx.state==="suspended") actx.resume(); return true; }
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC) return false;
+  actx=new AC();
+  masterGain=actx.createGain(); masterGain.gain.value=0.32;
+  masterGain.connect(actx.destination);
+  noiseBuf=actx.createBuffer(1,actx.sampleRate*0.6,actx.sampleRate);
+  var d=noiseBuf.getChannelData(0);
+  for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+  return true;
+}
+function whoosh(freqFrom,freqTo,dur,vol){
+  if(!actx) return;
+  var t0=actx.currentTime;
+  var src=actx.createBufferSource(); src.buffer=noiseBuf;
+  var f=actx.createBiquadFilter(); f.type="bandpass"; f.Q.value=1.1;
+  f.frequency.setValueAtTime(freqFrom,t0);
+  f.frequency.exponentialRampToValueAtTime(Math.max(freqTo,40),t0+dur);
+  var g=actx.createGain();
+  g.gain.setValueAtTime(0.0001,t0);
+  g.gain.exponentialRampToValueAtTime(vol,t0+dur*0.35);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+  src.connect(f); f.connect(g); g.connect(masterGain);
+  src.start(t0); src.stop(t0+dur+0.05);
+}
+function sparkTick(){
+  if(!actx) return;
+  var t0=actx.currentTime;
+  var src=actx.createBufferSource(); src.buffer=noiseBuf;
+  var f=actx.createBiquadFilter(); f.type="highpass"; f.frequency.value=4200;
+  var g=actx.createGain();
+  g.gain.setValueAtTime(0.5,t0);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+0.045);
+  src.connect(f); f.connect(g); g.connect(masterGain);
+  src.start(t0); src.stop(t0+0.06);
+}
+function combustionThump(){
+  if(!actx) return;
+  var t0=actx.currentTime+0.03;
+  var o=actx.createOscillator(); o.type="sine";
+  o.frequency.setValueAtTime(120,t0);
+  o.frequency.exponentialRampToValueAtTime(46,t0+0.22);
+  var g=actx.createGain();
+  g.gain.setValueAtTime(0.0001,t0);
+  g.gain.exponentialRampToValueAtTime(0.85,t0+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+0.26);
+  o.connect(g); g.connect(masterGain);
+  o.start(t0); o.stop(t0+0.3);
+  whoosh(900,220,0.2,0.18);
+}
+function strokeSound(stroke){
+  if(!soundOn||!playing||!actx) return;
+  if(stroke===0) whoosh(500,1500,0.42,0.20);        /* intake */
+  else if(stroke===2){ sparkTick(); combustionThump(); } /* spark + power */
+  else if(stroke===3) whoosh(1600,420,0.42,0.20);   /* exhaust */
+}
 
 function updateEngineLabels(){
   var t=T();
@@ -1447,12 +2047,24 @@ function updateEngineLabels(){
   $("playBtn").setAttribute("aria-pressed",playing?"true":"false");
   $("speedBtn").textContent=speed===1?t.speedSlow:t.speedFast;
   $("liteBtn").textContent=lite?t.liteOn:t.liteOff;
+  $("soundBtn").textContent=soundOn?t.soundOn:t.soundOff;
+  $("soundBtn").setAttribute("aria-pressed",soundOn?"true":"false");
   $("liteBtn").setAttribute("aria-pressed",lite?"true":"false");
   document.body.classList.toggle("lite",lite);
   if(lastStroke>=0) $("strokeNote").textContent=t.strokeNotes[lastStroke];
 }
-$("playBtn").addEventListener("click",function(){ playing=!playing; updateEngineLabels(); });
+$("playBtn").addEventListener("click",function(){
+  playing=!playing;
+  if(actx){ if(playing&&soundOn) actx.resume(); else if(!playing) actx.suspend(); }
+  updateEngineLabels();
+});
 $("speedBtn").addEventListener("click",function(){ speed=speed===1?2.4:1; updateEngineLabels(); });
+$("soundBtn").addEventListener("click",function(){
+  soundOn=!soundOn;
+  if(soundOn) ensureAudioCtx();
+  else if(actx) actx.suspend();
+  updateEngineLabels();
+});
 $("liteBtn").addEventListener("click",function(){
   lite=!lite;
   if(lite) resetTilt();
@@ -1612,7 +2224,9 @@ function draw(){
   ctx.textAlign="center";
 
   if(stroke!==lastStroke){
+    var prevStroke=lastStroke;
     lastStroke=stroke;
+    if(prevStroke>=0) strokeSound(stroke);
     for(var i=0;i<pills.length;i++) pills[i].classList.toggle("active",i===stroke);
     $("strokeNote").textContent=T().strokeNotes[stroke];
   }
