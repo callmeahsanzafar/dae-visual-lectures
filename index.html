@@ -446,6 +446,186 @@ button.topic .tag{background:var(--amber);color:#1c1206;border-color:var(--amber
   .seek-row{min-width:0}
   .topic-nav .tn-btns{flex-wrap:wrap}
 }
+/* ===== ONE-SCREEN TEACHING DASHBOARD (desktop + mobile) =====
+   First viewport = toolbar + dashboard, exactly 100dvh: engine,
+   live stroke explanation, RPM and every control visible, no scroll.
+   Longer content (intro, timeline, theory...) continues below. */
+.wrap{max-width:1440px}
+.toolbar{height:60px}
+.toolbar-in{height:100%;padding-top:0;padding-bottom:0;align-items:center;flex-wrap:nowrap}
+.course-tag{min-height:38px;min-width:0}
+.course-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toggles{flex-wrap:nowrap;flex:none}
+.mode-toggle button,.lang-toggle button{min-height:36px;padding:2px 16px;line-height:1.7}
+.hero{height:calc(100vh - 60px);height:calc(100dvh - 60px);min-height:560px;
+  display:flex;flex-direction:column;gap:8px;padding:8px 0 10px;box-sizing:border-box}
+.hero::before{display:none}
+.hint-bar{margin:0;flex:none;padding:4px 14px}
+.hint-bar .hint-steps{line-height:1.75;min-width:0}
+.dash-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0}
+.dash-title{display:flex;align-items:baseline;gap:16px;min-width:0}
+.dash-head h1{font-size:clamp(1.3rem,2.7vw,2.1rem);line-height:1.65;margin:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[dir="ltr"] .dash-head h1{line-height:1.2}
+.dash-head .hero-alt{margin:0;font-size:.98rem;white-space:nowrap}
+.dash-head .dae-badges{margin:0;flex:none;flex-wrap:nowrap}
+@media(max-width:1180px){.dash-head .dae-badges{display:none}}
+.dash-grid{flex:1;min-height:0;display:grid;gap:14px;
+  grid-template-columns:minmax(0,1.02fr) minmax(370px,.98fr)}
+.engine-card{display:flex;flex-direction:column;min-height:0;min-width:0}
+.engine-head{flex:none;padding:9px 16px 2px;flex-wrap:nowrap}
+.engine-head .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drag-hint{display:none}
+.canvas-wrap{flex:1;min-height:0;position:relative}
+#engineCanvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.engine-controls{flex:none;flex-wrap:nowrap;padding:8px 14px 12px}
+.engine-controls .btn{flex:1 1 0;min-width:0;white-space:nowrap;padding:3px 8px}
+.dash-side{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.stroke-panel{flex:none;background:var(--navy);color:#eaf4f8;border:2px solid var(--line);
+  border-top:8px solid #38bdf8;border-radius:18px;padding:10px 16px 12px;box-shadow:var(--shadow)}
+.stroke-panel[data-s="1"]{border-top-color:#a78bfa}
+.stroke-panel[data-s="2"]{border-top-color:#fb923c}
+.stroke-panel[data-s="3"]{border-top-color:#94a3b8}
+.stroke-panel-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.stroke-now{font-weight:700;color:#9fc3d4;font-size:.9rem}
+.stroke-name{font-size:1.45rem;line-height:1.7;color:var(--amber)}
+html[dir="ltr"] .stroke-name{line-height:1.25}
+.stroke-jump{margin-inline-start:auto;font-size:.82rem;color:#9fc3d4}
+.stroke-panel .stroke-pills{padding:6px 0 2px}
+button.stroke-pill{font:inherit;color:#eaf4f8;background:transparent;cursor:pointer;min-height:48px}
+button.stroke-pill:hover{opacity:.85;border-color:rgba(255,255,255,.65)}
+.stroke-note{margin:6px 0 0;font-size:1.06rem;line-height:1.95;min-height:2em}
+html[dir="ltr"] .stroke-note{line-height:1.55}
+.dash-side .rpm-panel{flex:1;min-height:0;margin:0;align-content:center}
+.dash-side .rpm-dial{width:auto;height:100%;max-height:230px;max-width:52%}
+.dash-side .rpm-note{display:none}
+.dash-side .audio-panel{flex:none;margin:0;padding:10px 16px 12px}
+.dash-side #audioDesc{display:none}
+.dash-side .audio-panel h2{line-height:1.7}
+.dash-side .audio-status{margin:6px 0 0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.audio-btns{flex-wrap:nowrap}
+.audio-btns .btn{flex:1 1 0;min-width:0;white-space:nowrap;padding:3px 8px}
+#listenFull{flex:1.6 1 0}
+.audio-nav{flex-wrap:nowrap}
+.audio-nav .btn{flex:1 1 0;min-width:0;white-space:nowrap;padding:2px 4px;font-size:.86rem}
+.intro-below{display:grid;gap:18px;padding:26px 0 4px;align-items:start}
+@media(min-width:900px){.intro-below{grid-template-columns:1.1fr .9fr}}
+.intro-below .guidance{margin:0}
+.intro-below .hero-sub{margin-top:14px}
+@media(max-width:959px) and (min-width:760px){
+  .dash-grid{grid-template-columns:minmax(0,1fr) minmax(330px,.95fr)}
+  .dash-head .hero-alt{display:none}
+}
+/* mobile: same one screen, stacked — canvas flexes to the space left */
+@media(max-width:759px){
+  .toolbar{height:92px}
+  .toolbar-in{flex-direction:column;align-items:stretch;justify-content:center;gap:4px;padding:4px 10px}
+  .course-tag{min-height:30px}
+  .course-name{font-size:.82rem}
+  .toggles{justify-content:space-between;width:100%}
+  .mode-toggle button,.lang-toggle button{min-height:34px;padding:1px 12px;font-size:.86rem}
+  .hero{height:calc(100vh - 92px);height:calc(100dvh - 92px);min-height:620px;
+    padding:6px 0 8px;gap:6px}
+  .hint-bar{font-size:.8rem;padding:3px 10px}
+  .hint-bar .hint-steps{line-height:1.6}
+  .hint-bar button{min-height:34px}
+  .dash-head h1{font-size:1.18rem}
+  .dash-head .hero-alt{display:none}
+  .dash-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:8px}
+  .engine-head{padding:6px 10px 0}
+  .engine-head .gear{width:24px;height:24px}
+  .preview-tag{display:none}
+  .theory-btn{min-height:36px;padding:1px 12px;font-size:.84rem}
+  .engine-controls{gap:6px;padding:6px 10px 9px}
+  .engine-controls .btn{font-size:.8rem;line-height:1.5;white-space:normal;min-height:42px;padding:2px 3px}
+  #liteBtn{display:block}
+  .dash-side{gap:7px}
+  .stroke-panel{padding:7px 12px 8px;border-top-width:6px}
+  .stroke-name{font-size:1.12rem}
+  .stroke-now{font-size:.8rem}
+  .stroke-jump{display:none}
+  .stroke-panel .stroke-pills{padding:4px 0 0;gap:5px}
+  button.stroke-pill{min-height:38px;padding:1px}
+  .stroke-pill .en{font-size:.64rem}
+  .stroke-pill .ur{display:none}
+  .stroke-note{font-size:.94rem;line-height:1.8;margin-top:4px;min-height:0}
+  html[dir="ltr"] .stroke-note{line-height:1.45}
+  .dash-side .rpm-panel{flex:none;grid-template-columns:96px minmax(0,1fr);
+    padding:5px 12px 6px;gap:2px 12px;justify-items:stretch;text-align:start}
+  .dash-side .rpm-dial{width:96px;height:auto;max-width:none;max-height:none}
+  .rpm-title{font-size:.84rem}
+  html[dir="rtl"] .rpm-title{text-align:right}
+  .rpm-value{font-size:2rem}
+  .rpm-crank{font-size:.7rem}
+  .dash-side .audio-panel{padding:7px 12px 8px}
+  .dash-side .audio-panel h2{display:none}
+  .audio-btns{gap:6px}
+  .audio-btns .btn{font-size:.86rem;line-height:1.5;white-space:normal;min-height:42px;padding:2px 3px}
+  .seek-row{margin-top:2px}
+  .seek-row input[type=range]{height:22px}
+  .audio-nav{gap:5px;margin-top:2px}
+  .audio-nav .btn{font-size:.74rem;line-height:1.45;white-space:normal;min-height:38px;padding:2px 2px}
+  .dash-side .audio-status{font-size:.78rem!important;margin-top:3px!important}
+}
+/* very short screens: shrink chrome first, canvas keeps the rest */
+@media(max-height:720px){
+  .hint-bar{display:none}
+  .dash-side .rpm-dial{max-height:150px}
+  .stroke-note{font-size:.98rem}
+}
+@media(max-width:759px) and (max-height:720px){
+  .dash-side .rpm-dial{width:72px}
+  .rpm-value{font-size:1.6rem}
+  .stroke-note{font-size:.88rem;line-height:1.65}
+}
+
+/* dashboard fixes: item order, large dial, full title, compact mobile */
+.dash-grid>*{order:0}
+@media(max-width:1599px){.dash-head .dae-badges{display:none}}
+.dash-head h1{font-size:clamp(1.25rem,2.4vw,1.9rem)}
+.dash-side{justify-content:space-between}
+.dash-side .rpm-panel{flex:none;height:clamp(165px,26dvh,245px);align-content:stretch}
+.dash-side .rpm-dial{height:100%;width:auto;max-width:46%;max-height:none;justify-self:center}
+.dash-side .rpm-readout{align-self:center}
+.dash-side .audio-panel h2{line-height:2.05;font-size:.98rem}
+@media(max-height:720px){.dash-side .rpm-panel{height:150px}}
+@media(max-width:759px){
+  .hint-bar button{line-height:1.45}
+  .dash-head h1{font-size:1.08rem;line-height:1.55}
+  .stroke-panel{padding:6px 12px 7px}
+  .stroke-name{font-size:1.05rem;line-height:1.55}
+  button.stroke-pill{min-height:36px}
+  .stroke-note{font-size:.9rem;line-height:1.7}
+  .dash-side .rpm-panel{height:auto;padding:4px 12px 5px;grid-template-columns:84px minmax(0,1fr)}
+  .dash-side .rpm-dial{width:84px;height:auto;max-width:none}
+  .rpm-value{font-size:1.85rem}
+  .engine-controls .btn,.audio-btns .btn{min-height:40px}
+  .audio-nav .btn{min-height:36px}
+  .dash-side .audio-panel{padding:6px 12px 7px}
+}
+
+/* RPM dial fills its panel column */
+.dash-side .rpm-panel{grid-template-columns:minmax(205px,44%) minmax(0,1fr)}
+.dash-side .rpm-dial{width:100%;height:100%;max-width:none;justify-self:stretch}
+@media(max-width:759px){
+  .dash-side .rpm-panel{grid-template-columns:84px minmax(0,1fr)}
+  .dash-side .rpm-dial{width:84px;height:auto}
+}
+
+/* mobile: give the engine the height — hint/status move out of the way */
+@media(max-width:759px){
+  .hint-bar{display:none}
+  .dash-head h1{font-size:1rem;line-height:1.45}
+  .stroke-now{display:none}
+  .stroke-jump{display:inline;font-size:.74rem}
+  .stroke-note{font-size:.88rem}
+  .dash-side .audio-status{display:none}
+  .seek-row{margin-top:0}
+}
+
+/* Nastaliq title glyphs must not clip at the edge */
+.dash-head{padding-inline:8px}
+.dash-head h1{overflow:visible;text-overflow:clip;padding-inline:4px}
 </style>
 </head>
 <body>
@@ -470,25 +650,19 @@ button.topic .tag{background:var(--amber);color:#1c1206;border-color:var(--amber
 </header>
 
 <main class="wrap">
-  <div class="hero">
+  <div class="hero" id="dashboard">
     <div class="hint-bar" id="hintBar">
       <span class="hint-steps" id="hintSteps"></span>
       <button type="button" id="hintClose"></button>
     </div>
-    <div class="hero-grid">
-      <div class="hero-intro">
-        <span class="sample-badge"><span class="dot"></span><span id="badge"></span></span>
-        <div class="dae-badges" id="daeBadges"></div>
+    <div class="dash-head">
+      <div class="dash-title">
         <h1 id="h1"></h1>
         <p class="hero-alt" id="heroAlt"></p>
-        <p class="hero-sub" id="heroSub"></p>
-        <div class="stat-row" id="statRow"></div>
-        <div class="guidance" aria-live="polite">
-          <h2 id="guideTitle"></h2>
-          <p id="guideText"></p>
-        </div>
       </div>
-
+      <div class="dae-badges" id="daeBadges"></div>
+    </div>
+    <div class="dash-grid">
       <div class="engine-card" id="engineCard">
         <div class="engine-head">
           <svg class="gear" viewBox="0 0 100 100" aria-hidden="true"><path fill="#f59e0b" d="M50 8l5 12 12-6 3 13 13-1-3 13 12 6-8 10 8 10-12 6 3 13-13-1-3 13-12-6-5 12-5-12-12 6-3-13-13 1 3-13-12-6 8-10-8-10 12-6-3-13 13 1 3-13 12 6z"/><circle cx="50" cy="50" r="17" fill="#0e2a3a"/><circle cx="50" cy="50" r="8" fill="#eaf4f8"/></svg>
@@ -497,70 +671,91 @@ button.topic .tag{background:var(--amber);color:#1c1206;border-color:var(--amber
           <button type="button" class="theory-btn" id="theoryBtnTop"></button>
         </div>
         <p class="drag-hint" id="dragHint"></p>
-        <canvas id="engineCanvas" width="640" height="520" role="img"></canvas>
-        <div class="rpm-panel" role="img" id="rpmPanel">
-          <svg class="rpm-dial" viewBox="0 0 240 172" aria-hidden="true" focusable="false">
-            <circle cx="120" cy="118" r="106" fill="#0d2738" stroke="rgba(255,255,255,.35)" stroke-width="3"/>
-            <circle cx="120" cy="118" r="96" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="10"/>
-            <path d="M 40.3 164 A 92 92 0 1 1 199.7 164" fill="none" stroke="#2e5f7d" stroke-width="9" stroke-linecap="round"/>
-            <path d="M 207.5 89.6 A 92 92 0 0 1 199.7 164" fill="none" stroke="#dc2626" stroke-width="9" stroke-linecap="round"/>
-            <g id="rpmTicks"></g>
-            <g class="rpm-needle" id="rpmNeedle">
-              <polygon points="120,30 113.5,118 126.5,118" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
-              <polygon points="120,140 115,118 125,118" fill="#b45309"/>
-            </g>
-            <circle cx="120" cy="118" r="13" fill="#e8f2f7" stroke="#92400e" stroke-width="3"/>
-            <circle cx="120" cy="118" r="4.5" fill="#0e2a3a"/>
-            <text x="120" y="162" text-anchor="middle" font-family="'IBM Plex Mono',monospace"
-                  font-size="13" font-weight="700" letter-spacing="2" fill="#9fc3d4">×1000 RPM</text>
-          </svg>
-          <div class="rpm-readout">
-            <div class="rpm-title" id="rpmTitle"></div>
-            <div class="rpm-digital">
-              <span class="rpm-value" id="rpmValue">0</span>
-              <span class="rpm-unit">RPM</span>
-            </div>
-            <div class="rpm-crank" id="rpmCrank">CRANKSHAFT · 0.0 rev</div>
-            <p class="rpm-note" id="rpmNote"></p>
-          </div>
-        </div>
-        <div class="stroke-pills" aria-live="polite">
-          <div class="stroke-pill" data-s="0"><span class="en">Intake</span><span class="ur">انٹیک</span></div>
-          <div class="stroke-pill" data-s="1"><span class="en">Compression</span><span class="ur">کمپریشن</span></div>
-          <div class="stroke-pill" data-s="2"><span class="en">Power</span><span class="ur">پاور</span></div>
-          <div class="stroke-pill" data-s="3"><span class="en">Exhaust</span><span class="ur">ایگزاسٹ</span></div>
-        </div>
+        <div class="canvas-wrap"><canvas id="engineCanvas" width="640" height="520" role="img"></canvas></div>
         <div class="engine-controls">
           <button type="button" class="btn btn-amber" id="playBtn" aria-pressed="true"></button>
           <button type="button" class="btn btn-ghost" id="speedBtn"></button>
           <button type="button" class="btn btn-ghost" id="soundBtn" aria-pressed="false"></button>
           <button type="button" class="btn btn-ghost" id="liteBtn" aria-pressed="false"></button>
-          <p class="engine-note" id="strokeNote"></p>
-        </div>
-        <div class="audio-panel">
-          <h2 id="audioTitle"></h2>
-          <p id="audioDesc"></p>
-          <div class="audio-btns">
-            <button type="button" class="btn btn-amber" id="listenFull"></button>
-            <button type="button" class="btn" id="pauseBtn" disabled></button>
-            <button type="button" class="btn" id="stopBtn" disabled></button>
-          </div>
-          <div class="seek-row">
-            <span class="seek-time" id="seekCur">0:00</span>
-            <input type="range" id="audioSeek" min="0" max="100" value="0" step="0.1" disabled>
-            <span class="seek-time" id="seekDur">0:00</span>
-          </div>
-          <div class="audio-nav">
-            <button type="button" class="btn" id="prevSection"></button>
-            <button type="button" class="btn" id="nextSection"></button>
-            <button type="button" class="btn" id="theoryBtnDock"></button>
-            <button type="button" class="btn" id="examBtnDock"></button>
-            <button type="button" class="btn" id="nextTopicBtn"></button>
-          </div>
-          <p class="audio-status" id="audioStatus" aria-live="polite"></p>
-          <audio id="mp3Player" preload="metadata"></audio>
         </div>
       </div>
+      <div class="dash-side">
+        <div class="stroke-panel" id="strokePanel" data-s="0" aria-live="polite">
+          <div class="stroke-panel-head">
+            <span class="stroke-now" id="strokeNowLabel"></span>
+            <strong class="stroke-name" id="strokeName"></strong>
+            <span class="stroke-jump" id="strokeJumpHint"></span>
+          </div>
+          <div class="stroke-pills">
+            <button type="button" class="stroke-pill" data-s="0"><span class="en">Intake</span><span class="ur">انٹیک</span></button>
+            <button type="button" class="stroke-pill" data-s="1"><span class="en">Compression</span><span class="ur">کمپریشن</span></button>
+            <button type="button" class="stroke-pill" data-s="2"><span class="en">Power</span><span class="ur">پاور</span></button>
+            <button type="button" class="stroke-pill" data-s="3"><span class="en">Exhaust</span><span class="ur">ایگزاسٹ</span></button>
+          </div>
+          <p class="stroke-note" id="strokeNote"></p>
+        </div>
+      <div class="rpm-panel" role="img" id="rpmPanel">
+        <svg class="rpm-dial" viewBox="0 0 240 172" aria-hidden="true" focusable="false">
+          <circle cx="120" cy="118" r="106" fill="#0d2738" stroke="rgba(255,255,255,.35)" stroke-width="3"/>
+          <circle cx="120" cy="118" r="96" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="10"/>
+          <path d="M 40.3 164 A 92 92 0 1 1 199.7 164" fill="none" stroke="#2e5f7d" stroke-width="9" stroke-linecap="round"/>
+          <path d="M 207.5 89.6 A 92 92 0 0 1 199.7 164" fill="none" stroke="#dc2626" stroke-width="9" stroke-linecap="round"/>
+          <g id="rpmTicks"></g>
+          <g class="rpm-needle" id="rpmNeedle">
+            <polygon points="120,30 113.5,118 126.5,118" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
+            <polygon points="120,140 115,118 125,118" fill="#b45309"/>
+          </g>
+          <circle cx="120" cy="118" r="13" fill="#e8f2f7" stroke="#92400e" stroke-width="3"/>
+          <circle cx="120" cy="118" r="4.5" fill="#0e2a3a"/>
+          <text x="120" y="162" text-anchor="middle" font-family="'IBM Plex Mono',monospace"
+                font-size="13" font-weight="700" letter-spacing="2" fill="#9fc3d4">×1000 RPM</text>
+        </svg>
+        <div class="rpm-readout">
+          <div class="rpm-title" id="rpmTitle"></div>
+          <div class="rpm-digital">
+            <span class="rpm-value" id="rpmValue">0</span>
+            <span class="rpm-unit">RPM</span>
+          </div>
+          <div class="rpm-crank" id="rpmCrank">CRANKSHAFT · 0.0 rev</div>
+          <p class="rpm-note" id="rpmNote"></p>
+        </div>
+      </div>
+      <div class="audio-panel">
+        <h2 id="audioTitle"></h2>
+        <p id="audioDesc"></p>
+        <div class="audio-btns">
+          <button type="button" class="btn btn-amber" id="listenFull"></button>
+          <button type="button" class="btn" id="pauseBtn" disabled></button>
+          <button type="button" class="btn" id="stopBtn" disabled></button>
+        </div>
+        <div class="seek-row">
+          <span class="seek-time" id="seekCur">0:00</span>
+          <input type="range" id="audioSeek" min="0" max="100" value="0" step="0.1" disabled>
+          <span class="seek-time" id="seekDur">0:00</span>
+        </div>
+        <div class="audio-nav">
+          <button type="button" class="btn" id="prevSection"></button>
+          <button type="button" class="btn" id="nextSection"></button>
+          <button type="button" class="btn" id="theoryBtnDock"></button>
+          <button type="button" class="btn" id="examBtnDock"></button>
+          <button type="button" class="btn" id="nextTopicBtn"></button>
+        </div>
+        <p class="audio-status" id="audioStatus" aria-live="polite"></p>
+        <audio id="mp3Player" preload="metadata"></audio>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-below">
+    <div class="intro-main">
+      <span class="sample-badge"><span class="dot"></span><span id="badge"></span></span>
+      <p class="hero-sub" id="heroSub"></p>
+      <div class="stat-row" id="statRow"></div>
+    </div>
+    <div class="guidance" aria-live="polite">
+      <h2 id="guideTitle"></h2>
+      <p id="guideText"></p>
     </div>
   </div>
 
@@ -744,7 +939,7 @@ ur:{
   modeTeacher:"استاد موڈ", modeStudent:"طالب علم موڈ", modeGroup:"موڈ منتخب کریں",
   badge:"سیمپل پروٹوٹائپ — DAE طلبہ کے لیے، سرکاری ویب سائٹ نہیں",
   daeBadges:["DAE · Diploma of Associate Engineer","Auto & Farm Machinery","AD-133 · I.C. Engines"],
-  h1:'انجن کی کہانی:<br><span class="hl">پہیے سے ہائبرڈ تک</span>',
+  h1:'انجن کی کہانی: <span class="hl">پہیے سے ہائبرڈ تک</span>',
   heroAlt:'<span class="en">Topic 1 · History &amp; Development of Automobile</span>',
   heroSub:'آج ہم جانیں گے کہ گاڑی اور اس کا انجن کیسے وجود میں آیا — ایک سادہ گیس انجن سے شروع ہو کر آج کی <span class="en">EFI</span>، ہائبرڈ اور الیکٹرک گاڑیوں تک۔ تاریخ کو رٹنا نہیں، کہانی کی طرح سمجھنا ہے۔',
   stats:[["64 hrs","تھیوری — Theory"],["96 hrs","پریکٹیکل — Practical"],["2 hrs","یہ ٹاپک — Topic 1"],["14","کل ٹاپکس — Topics"]],
@@ -854,7 +1049,8 @@ ur:{
   examSummaryH:"⏱️ 60 سیکنڈ کا خلاصہ", examBoardH:"⭐ سب سے اہم بورڈ / امتحانی نکات",
   examQaH:"❓ ممکنہ امتحانی سوالات — جواب دیکھنے کے لیے ٹیپ کریں",
   examFlash:"🃏 فلیش کارڈز", examQuiz:"✅ فوری کوئز",
-  hintSteps:"آسان طریقہ: ① زبان چنیں (اردو / English) ② ▶ سنیں دبائیں ③ 📖 تھیوری کھول کر ساتھ پڑھیں",
+  hintSteps:"آسان طریقہ: ① زبان ② ▶ سنیں ③ 📖 تھیوری · اسٹروک ٹیپ کریں = وہیں جائیں",
+  strokeNow:"ابھی چل رہا ہے:", strokeJumpHint:"اسٹروک ٹیپ کریں = وہیں جائیں",
   hintClose:"سمجھ گیا ✓",
   footer2:'ہر ٹاپک اسی طرح آئے گا: حرکت کرتا خاکہ، آواز، تھیوری اور کوئز — استاد کلاس میں پڑھائے، طالب علم گھر پر دہرائے۔'
 },
@@ -863,7 +1059,7 @@ en:{
   modeTeacher:"Teacher Mode", modeStudent:"Student Mode", modeGroup:"Choose mode",
   badge:"Sample prototype — for DAE students, not an official website",
   daeBadges:["DAE · Diploma of Associate Engineer","Auto & Farm Machinery","AD-133 · I.C. Engines"],
-  h1:'The Story of the Engine:<br><span class="hl">From Wheels to Hybrid</span>',
+  h1:'The Story of the Engine: <span class="hl">From Wheels to Hybrid</span>',
   heroAlt:'<span class="ur-txt">ٹاپک 1 · گاڑی اور انجن کی تاریخ</span>',
   heroSub:"Today we learn how the automobile and its engine came into being — from a simple gas engine to today's EFI, hybrid and electric vehicles. History is not for memorising; it is a story to understand.",
   stats:[["64 hrs","Theory"],["96 hrs","Practical"],["2 hrs","This topic — Topic 1"],["14","Total topics"]],
@@ -973,7 +1169,8 @@ en:{
   examSummaryH:"⏱️ The 60-Second Summary", examBoardH:"⭐ Most important board / exam points",
   examQaH:"❓ Likely exam questions — tap to see the answer",
   examFlash:"🃏 Flashcards", examQuiz:"✅ Quick Quiz",
-  hintSteps:"Easy to use: ① Choose language (اردو / English) ② Press ▶ Listen ③ Open 📖 Theory and read along",
+  hintSteps:"Easy way: ① Language ② ▶ Listen ③ 📖 Theory · Tap a stroke to jump there",
+  strokeNow:"Now showing:", strokeJumpHint:"Tap a stroke to jump there",
   hintClose:"Got it ✓",
   footer2:'Every topic will follow this pattern: a moving diagram, audio, theory and a quiz — the teacher teaches in class, the student revises at home.'
 }};
@@ -1257,6 +1454,8 @@ function renderStatic(){
   $("footer1").innerHTML=t.footer1;
   $("footer2").innerHTML=t.footer2;
   $("hintSteps").textContent=t.hintSteps;
+  $("strokeNowLabel").textContent=t.strokeNow;
+  $("strokeJumpHint").textContent=t.strokeJumpHint;
   $("hintClose").textContent=t.hintClose;
   $("hintBar").hidden=hintDismissed;
   ["theoryBtnTop","theoryBtnDock","theoryBtnNav","nextTheoryBtn"].forEach(function(id){ $(id).textContent=t.theoryBtn; });
@@ -1921,7 +2120,7 @@ $("quizReset").addEventListener("click",function(){
    replace this section and keep updateEngineLabels() + the controls. */
 var canvas=$("engineCanvas"), ctx=canvas.getContext("2d");
 var W=canvas.width, H=canvas.height;
-var angle=0, playing=true, speed=1, lastStroke=-1;
+var angle=0, playing=true, speed=1, lastStroke=-1, jumpSound=false;
 /* RPM is measured from real crankshaft rotation: crankTotalDeg only
    advances when the crankshaft visibly turns, and updateRpm() divides
    the angle turned by elapsed time. Display is scaled x100 (noted in
@@ -2036,11 +2235,19 @@ function combustionThump(){
 }
 function strokeSound(stroke){
   if(!soundOn||!playing||!actx) return;
-  if(stroke===0) whoosh(500,1500,0.42,0.20);        /* intake */
+  if(stroke===0) whoosh(500,1500,0.42,0.22);        /* intake: air rushing in */
+  else if(stroke===1) whoosh(950,340,0.38,0.13);    /* compression: mixture squeezed */
   else if(stroke===2){ sparkTick(); combustionThump(); } /* spark + power */
-  else if(stroke===3) whoosh(1600,420,0.42,0.20);   /* exhaust */
+  else if(stroke===3) whoosh(1600,420,0.42,0.22);   /* exhaust: gases out */
 }
 
+var STROKE_NAMES={ur:["انٹیک — Intake","کمپریشن — Compression","پاور — Power","ایگزاسٹ — Exhaust"],
+  en:["Intake — انٹیک","Compression — کمپریشن","Power — پاور","Exhaust — ایگزاسٹ"]};
+function syncStrokePanel(stroke){
+  $("strokePanel").setAttribute("data-s",String(stroke));
+  $("strokeName").textContent=STROKE_NAMES[lang][stroke];
+  $("strokeNote").textContent=T().strokeNotes[stroke];
+}
 function updateEngineLabels(){
   var t=T();
   $("playBtn").textContent=playing?t.pauseAnim:t.play;
@@ -2051,7 +2258,7 @@ function updateEngineLabels(){
   $("soundBtn").setAttribute("aria-pressed",soundOn?"true":"false");
   $("liteBtn").setAttribute("aria-pressed",lite?"true":"false");
   document.body.classList.toggle("lite",lite);
-  if(lastStroke>=0) $("strokeNote").textContent=t.strokeNotes[lastStroke];
+  syncStrokePanel(lastStroke>=0?lastStroke:0);
 }
 $("playBtn").addEventListener("click",function(){
   playing=!playing;
@@ -2061,10 +2268,18 @@ $("playBtn").addEventListener("click",function(){
 $("speedBtn").addEventListener("click",function(){ speed=speed===1?2.4:1; updateEngineLabels(); });
 $("soundBtn").addEventListener("click",function(){
   soundOn=!soundOn;
-  if(soundOn) ensureAudioCtx();
+  if(soundOn){ if(ensureAudioCtx()&&playing&&lastStroke>=0) strokeSound(lastStroke); }
   else if(actx) actx.suspend();
   updateEngineLabels();
 });
+for(var pi=0;pi<pills.length;pi++)(function(pill){
+  pill.addEventListener("click",function(){
+    angle=(+pill.getAttribute("data-s"))*180+2;
+    jumpSound=true; lastStroke=-1;
+    if(soundOn&&actx&&actx.state==="suspended") actx.resume();
+    draw();
+  });
+})(pills[pi]);
 $("liteBtn").addEventListener("click",function(){
   lite=!lite;
   if(lite) resetTilt();
@@ -2226,9 +2441,13 @@ function draw(){
   if(stroke!==lastStroke){
     var prevStroke=lastStroke;
     lastStroke=stroke;
-    if(prevStroke>=0) strokeSound(stroke);
-    for(var i=0;i<pills.length;i++) pills[i].classList.toggle("active",i===stroke);
-    $("strokeNote").textContent=T().strokeNotes[stroke];
+    if(prevStroke>=0||jumpSound) strokeSound(stroke);
+    jumpSound=false;
+    for(var i=0;i<pills.length;i++){
+      pills[i].classList.toggle("active",i===stroke);
+      pills[i].setAttribute("aria-pressed",i===stroke?"true":"false");
+    }
+    syncStrokePanel(stroke);
   }
 }
 function frame(ts){
