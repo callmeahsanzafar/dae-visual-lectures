@@ -626,6 +626,143 @@ html[dir="ltr"] .stroke-note{line-height:1.55}
 /* Nastaliq title glyphs must not clip at the edge */
 .dash-head{padding-inline:8px}
 .dash-head h1{overflow:visible;text-overflow:clip;padding-inline:4px}
+
+/* ===== Course navigation: Home -> Year -> Subject -> Topic -> Lesson ===== */
+.crumb-bar{position:sticky;top:60px;z-index:55;background:var(--panel2);border-bottom:2px solid var(--line)}
+.crumb-in{display:flex;align-items:center;gap:8px;padding-top:5px;padding-bottom:5px;min-height:44px;overflow-x:auto;scrollbar-width:none}
+.crumb-in::-webkit-scrollbar{display:none}
+.back-btn{flex:none;border:2px solid var(--line);background:var(--amber);color:#1c1206;border-radius:999px;
+  padding:1px 16px;font-weight:700;line-height:1.7;min-height:36px;box-shadow:2px 2px 0 rgba(16,34,46,.85)}
+.crumbs{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:.92rem}
+.crumb{border:0;background:transparent;color:var(--muted);font-weight:700;padding:2px 6px;min-height:36px;line-height:1.7;border-radius:8px}
+.crumb:hover{color:var(--orange)}
+.crumb.cur{color:var(--ink);background:var(--chip)}
+.crumb-sep{color:var(--muted);font-weight:700}
+.hero{height:calc(100vh - 106px);height:calc(100dvh - 106px);min-height:520px}
+.screen{padding:22px 0 10px}
+.home-hero{position:relative;overflow:hidden;background:linear-gradient(130deg,var(--navy) 55%,var(--navy2));
+  color:#eaf4f8;border:2px solid var(--line);border-radius:26px;box-shadow:var(--shadow);
+  padding:30px 30px 26px}
+.home-hero::after{content:"";position:absolute;inset-inline-end:-70px;top:-70px;width:260px;height:260px;border-radius:50%;
+  border:34px dashed rgba(245,158,11,.35);animation:gearspin 40s linear infinite;pointer-events:none}
+body.lite .home-hero::after{animation:none}
+.home-hero h1{margin:6px 0 2px;font-size:clamp(2rem,5.4vw,3.4rem);max-width:14em}
+.home-hero h1 .hl{color:var(--amber)}
+.home-hero p{margin:8px 0 0;max-width:42em;font-size:1.06rem;color:#cfe3ec}
+.home-kicker{display:inline-block;background:var(--amber);color:#1c1206;font-weight:700;border-radius:999px;
+  padding:1px 16px;line-height:1.8;font-size:.92rem}
+.continue-card{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+  background:rgba(255,255,255,.1);border:2px solid rgba(245,158,11,.7);border-radius:18px;padding:12px 18px;position:relative;z-index:1}
+.continue-card b{font-size:1.05rem}
+.screen h2.big{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.8;margin:26px 0 4px}
+.screen .lead{color:var(--muted);margin:0 0 18px;max-width:44em}
+.year-grid{display:grid;gap:16px}
+@media(min-width:820px){.year-grid{grid-template-columns:repeat(3,1fr)}}
+.year-card{text-align:start;border:2px solid var(--line);border-radius:22px;background:var(--panel2);color:var(--ink);
+  padding:20px 22px 22px;box-shadow:var(--shadow);width:100%;position:relative;overflow:hidden}
+.year-card .yc-ic{font-size:2.4rem;line-height:1.3;display:block}
+.year-card h3{margin:4px 0 0;font-size:1.5rem;line-height:1.8}
+.year-card p{margin:4px 0 12px;color:var(--muted)}
+.year-card .yc-tag{display:inline-block;font-weight:700;border-radius:999px;padding:1px 16px;line-height:1.8;
+  border:2px solid var(--line);background:var(--amber);color:#1c1206}
+.year-card.soon{opacity:.72;cursor:default}
+.year-card.soon .yc-tag{background:var(--chip);color:var(--muted)}
+@media(hover:hover){body:not(.lite) .year-card:not(.soon):hover{transform:translateY(-4px)}}
+.year-card{transition:transform .15s ease}
+.how-row{display:grid;gap:12px;margin-top:22px}
+@media(min-width:820px){.how-row{grid-template-columns:repeat(3,1fr)}}
+.how{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:12px 18px 16px}
+.how b{color:var(--orange)}
+.how p{margin:2px 0 0;color:var(--muted);font-size:.96rem}
+.subject-grid{display:grid;gap:16px}
+@media(min-width:900px){.subject-grid{grid-template-columns:1.35fr 1fr 1fr}}
+.subject-card{text-align:start;border:2px solid var(--line);border-radius:22px;padding:20px 22px 22px;width:100%;
+  background:linear-gradient(140deg,var(--navy),var(--navy2));color:#eaf4f8;box-shadow:var(--shadow)}
+.subject-card .sc-code{font-family:"IBM Plex Mono",monospace;direction:ltr;font-weight:700;background:var(--amber);
+  color:#1c1206;border-radius:8px;padding:1px 12px;line-height:1.7;display:inline-block}
+.subject-card h3{margin:8px 0 0;font-size:1.55rem;line-height:1.8}
+.subject-card p{margin:4px 0;color:#b9d2de}
+.subject-card .sc-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.subject-card .sc-meta span{border:2px solid rgba(255,255,255,.4);border-radius:999px;padding:0 14px;line-height:1.9;font-size:.88rem;font-weight:700}
+.subject-card.soon{background:var(--panel);color:var(--muted);box-shadow:none;cursor:default}
+.subject-card.soon h3{color:var(--ink)}
+.subject-card.soon p{color:var(--muted)}
+.topic-grid{display:grid;gap:13px}
+@media(min-width:640px){.topic-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){.topic-grid{grid-template-columns:repeat(3,1fr)}}
+.topic-card{text-align:start;width:100%;border:2px solid var(--line);border-radius:18px;background:var(--panel2);
+  color:var(--ink);padding:14px 18px 16px;box-shadow:4px 4px 0 rgba(16,34,46,.85);display:grid;gap:2px}
+.topic-card .tc-top{display:flex;align-items:center;gap:10px}
+.topic-card .tc-no{font-family:"IBM Plex Mono",monospace;direction:ltr;font-weight:700;background:var(--ink);
+  color:var(--bg);border-radius:9px;padding:0 11px;line-height:1.8;flex:none}
+.topic-card .tc-ic{font-size:1.45rem;line-height:1.4}
+.topic-card .tc-audio{margin-inline-start:auto;font-size:.8rem;font-weight:700;color:var(--teal)}
+.topic-card h3{margin:4px 0 0;font-size:1.12rem;line-height:1.85}
+.topic-card .tc-alt{color:var(--muted);font-weight:600;font-size:.9rem}
+.topic-card .tc-open{margin-top:8px;font-weight:700;color:var(--orange)}
+@media(hover:hover){body:not(.lite) .topic-card:hover{transform:translateY(-3px);border-color:var(--orange)}}
+.topic-card{transition:transform .15s ease,border-color .15s ease}
+.subject-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+  background:linear-gradient(130deg,var(--navy),var(--navy2));color:#eaf4f8;border:2px solid var(--line);
+  border-radius:22px;box-shadow:var(--shadow);padding:18px 24px 20px}
+.subject-head h2{margin:0;font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.8}
+.subject-head p{margin:2px 0 0;color:#b9d2de}
+/* diagram visual (topics without the animated engine) */
+.diagram-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:6px}
+.diagram-wrap svg{width:100%;height:100%;max-height:100%}
+.dg-part{opacity:.38;transition:opacity .3s ease}
+.dg-part.on{opacity:1}
+.dg-flow{stroke-dasharray:7 7;animation:dgflow 1.1s linear infinite}
+body.lite .dg-flow{animation:none}
+@keyframes dgflow{to{stroke-dashoffset:-14}}
+.key-panel{flex:none;background:linear-gradient(160deg,#123a4f,#0a2233);color:#eaf4f8;
+  border:2px solid rgba(245,158,11,.65);border-radius:18px;padding:12px 16px 14px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.14)}
+.key-panel h3{margin:0 0 8px;font-size:1rem;line-height:1.8;color:var(--amber)}
+.key-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.key-fact{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.22);border-radius:14px;
+  padding:6px 10px 9px;text-align:center}
+.key-fact b{display:block;font-family:"IBM Plex Mono",monospace;direction:ltr;font-size:1.25rem;line-height:1.4;color:#fcd34d}
+.key-fact span{font-size:.82rem;line-height:1.7;color:#b9d2de;display:block}
+.step-controls{display:flex;gap:10px;padding:8px 14px 12px;flex:none}
+.step-controls .btn{flex:1 1 0;min-width:0;white-space:nowrap;padding:3px 8px}
+/* generic lesson sections */
+.gen-sec{padding:34px 0 6px;scroll-margin-top:130px}
+.gen-grid{display:grid;gap:16px}
+@media(min-width:900px){.gen-grid{grid-template-columns:1fr 1fr}}
+.gen-card{border:2px solid var(--line);border-radius:20px;background:var(--panel2);box-shadow:var(--shadow);padding:18px 22px 20px}
+.gen-card h3{margin:0 0 4px;font-size:1.25rem;line-height:1.9;color:var(--orange)}
+.gen-card p{margin:6px 0}
+.gen-card ul{margin:8px 0 0;padding-inline-start:1.25em}
+.gen-card li{margin:3px 0}
+.gen-intro{font-size:1.08rem;max-width:48em}
+@media(max-width:759px){
+  .crumb-bar{top:92px}
+  .crumb-in{min-height:40px;padding-top:3px;padding-bottom:3px}
+  .back-btn{min-height:34px;padding:0 12px;font-size:.88rem}
+  .crumbs{font-size:.84rem}
+  .hero{height:calc(100vh - 134px);height:calc(100dvh - 134px);min-height:590px}
+  .screen{padding:14px 0 6px}
+  .home-hero{padding:20px 18px 18px}
+  .key-panel{padding:8px 12px 10px}
+  .key-panel h3{font-size:.9rem;margin-bottom:5px}
+  .key-fact b{font-size:1.02rem}
+  .key-fact span{font-size:.72rem;line-height:1.55}
+  .step-controls{gap:6px;padding:6px 10px 9px}
+  .step-controls .btn{font-size:.84rem;min-height:42px;white-space:normal;line-height:1.5}
+  .gen-sec{scroll-margin-top:150px}
+}
+@media(max-height:720px){.hero{min-height:500px}}
+.engine-controls .btn{font-size:.9rem}
+.audio-nav .btn{font-size:.82rem}
+@media(max-width:759px){
+  .key-panel{display:none}
+  .dash-head{padding-block:3px}
+  .dash-head h1{line-height:1.95}
+  .crumbs .crumb-sep{display:none}
+  .crumbs .crumb:not(.cur):not(:first-child){display:none}
+}
+
 </style>
 </head>
 <body>
@@ -648,8 +785,51 @@ html[dir="ltr"] .stroke-note{line-height:1.55}
     </div>
   </div>
 </header>
+<div class="crumb-bar"><div class="wrap crumb-in">
+  <button type="button" class="back-btn" id="backBtn" hidden></button>
+  <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+</div></div>
 
 <main class="wrap">
+  <section class="screen" id="screenHome">
+    <div class="home-hero">
+      <span class="home-kicker" id="homeKicker"></span>
+      <h1 id="homeH1"></h1>
+      <p id="homeSub"></p>
+      <div class="dae-badges" id="homeBadges" style="margin-top:14px"></div>
+      <div class="continue-card" id="continueCard" hidden>
+        <div><b id="continueTitle"></b><div id="continueText"></div></div>
+        <button type="button" class="btn btn-amber" id="continueBtn"></button>
+      </div>
+    </div>
+    <h2 class="big" id="yearHeading"></h2>
+    <p class="lead" id="yearLead"></p>
+    <div class="year-grid" id="yearGrid"></div>
+    <div class="how-row" id="howRow"></div>
+  </section>
+
+  <section class="screen" id="screenSubjects" hidden>
+    <div class="subject-head">
+      <div><h2 id="subjectsH2"></h2><p id="subjectsLead"></p></div>
+      <span class="course-code" id="subjectsYearTag"></span>
+    </div>
+    <h2 class="big" id="subjectHeading"></h2>
+    <p class="lead" id="subjectLead"></p>
+    <div class="subject-grid" id="subjectGrid"></div>
+  </section>
+
+  <section class="screen" id="screenTopics" hidden>
+    <div class="subject-head">
+      <div><h2 id="topicsH2"></h2><p id="topicsLead"></p></div>
+      <span class="course-code">AD-133</span>
+    </div>
+    <h2 class="big" id="topicHeading"></h2>
+    <p class="lead" id="topicLead"></p>
+    <div class="topic-grid" id="topicGrid"></div>
+  </section>
+
+  <div id="screenLesson" hidden>
+
   <div class="hero" id="dashboard">
     <div class="hint-bar" id="hintBar">
       <span class="hint-steps" id="hintSteps"></span>
@@ -667,16 +847,20 @@ html[dir="ltr"] .stroke-note{line-height:1.55}
         <div class="engine-head">
           <svg class="gear" viewBox="0 0 100 100" aria-hidden="true"><path fill="#f59e0b" d="M50 8l5 12 12-6 3 13 13-1-3 13 12 6-8 10 8 10-12 6 3 13-13-1-3 13-12-6-5 12-5-12-12 6-3-13-13 1 3-13-12-6 8-10-8-10 12-6-3-13 13 1 3-13 12 6z"/><circle cx="50" cy="50" r="17" fill="#0e2a3a"/><circle cx="50" cy="50" r="8" fill="#eaf4f8"/></svg>
           <span class="t" id="engineTitle"></span>
-          <span class="preview-tag">PREVIEW · TOPIC 4</span>
+          <span class="preview-tag" id="previewTag">TOPIC 1 / 14</span>
           <button type="button" class="theory-btn" id="theoryBtnTop"></button>
         </div>
         <p class="drag-hint" id="dragHint"></p>
-        <div class="canvas-wrap"><canvas id="engineCanvas" width="640" height="520" role="img"></canvas></div>
-        <div class="engine-controls">
+        <div class="canvas-wrap"><canvas id="engineCanvas" width="640" height="520" role="img"></canvas><div class="diagram-wrap" id="diagramWrap" hidden></div></div>
+        <div class="engine-controls" id="engineControls">
           <button type="button" class="btn btn-amber" id="playBtn" aria-pressed="true"></button>
           <button type="button" class="btn btn-ghost" id="speedBtn"></button>
           <button type="button" class="btn btn-ghost" id="soundBtn" aria-pressed="false"></button>
           <button type="button" class="btn btn-ghost" id="liteBtn" aria-pressed="false"></button>
+        </div>
+        <div class="step-controls" id="stepControls" hidden>
+          <button type="button" class="btn btn-ghost" id="prevStepBtn"></button>
+          <button type="button" class="btn btn-amber" id="nextStepBtn"></button>
         </div>
       </div>
       <div class="dash-side">
@@ -720,6 +904,7 @@ html[dir="ltr"] .stroke-note{line-height:1.55}
           <p class="rpm-note" id="rpmNote"></p>
         </div>
       </div>
+      <div class="key-panel" id="keyPanel" hidden><h3 id="keyTitle"></h3><div class="key-facts" id="keyFacts"></div></div>
       <div class="audio-panel">
         <h2 id="audioTitle"></h2>
         <p id="audioDesc"></p>
@@ -747,7 +932,7 @@ html[dir="ltr"] .stroke-note{line-height:1.55}
     </div>
   </div>
 
-  <div class="intro-below">
+  <div class="intro-below" id="introBelow">
     <div class="intro-main">
       <span class="sample-badge"><span class="dot"></span><span id="badge"></span></span>
       <p class="hero-sub" id="heroSub"></p>
@@ -767,6 +952,8 @@ html[dir="ltr"] .stroke-note{line-height:1.55}
       <button type="button" class="btn" id="nextTopicBtn2"></button>
     </span>
   </div>
+
+  <div id="genericLesson" hidden></div>
 
   <section id="theory" hidden>
     <div class="theory-panel">
@@ -902,6 +1089,7 @@ html[dir="ltr"] .stroke-note{line-height:1.55}
       </div>
     </div>
   </section>
+  </div>
 </main>
 
 <footer>
@@ -937,7 +1125,7 @@ var UI = {
 ur:{
   courseName:"I.C. Engines — پہلا سال، Auto & Farm Machinery",
   modeTeacher:"استاد موڈ", modeStudent:"طالب علم موڈ", modeGroup:"موڈ منتخب کریں",
-  badge:"سیمپل پروٹوٹائپ — DAE طلبہ کے لیے، سرکاری ویب سائٹ نہیں",
+  badge:"DAE طلبہ کے لیے — سرکاری ویب سائٹ نہیں",
   daeBadges:["DAE · Diploma of Associate Engineer","Auto & Farm Machinery","AD-133 · I.C. Engines"],
   h1:'انجن کی کہانی: <span class="hl">پہیے سے ہائبرڈ تک</span>',
   heroAlt:'<span class="en">Topic 1 · History &amp; Development of Automobile</span>',
@@ -978,7 +1166,7 @@ ur:{
     teacher:{h:"استاد کے نوٹس اور بورڈ پوائنٹس",alt:'<span class="en">Teacher Notes</span>'},
     revision:{h:"گھر پر دہرائی — طالب علم موڈ",alt:'<span class="en">Student Revision</span>',intro:"لیکچر کے بعد صرف پانچ منٹ: پہلے 60 سیکنڈ کا خلاصہ پڑھیں یا سنیں، پھر ہر کارڈ پر ٹیپ کر کے جواب خود سوچنے کے بعد دیکھیں۔"},
     quiz:{h:"اپنی جانچ کریں — کوئز",alt:'<span class="en">5-Question Quiz</span>',intro:"ہر سوال کا جواب چنتے ہی فوراً پتہ چل جائے گا کہ درست ہے یا نہیں، ساتھ وجہ بھی ملے گی۔"},
-    roadmap:{h:"پورا کورس — ٹاپکس کا نقشہ",alt:'<span class="en">AD-133 Course Outline</span>',intro:'یہ <span class="en">AD-133 I.C. Engines</span> کا مکمل خاکہ ہے: تھیوری <span class="mono">64</span> گھنٹے، پریکٹیکل <span class="mono">96</span> گھنٹے۔ اس سیمپل میں صرف ٹاپک 1 کھلا ہے، باقی جلد آ رہے ہیں۔'}
+    roadmap:{h:"پورا کورس — ٹاپکس کا نقشہ",alt:'<span class="en">AD-133 Course Outline</span>',intro:'یہ <span class="en">AD-133 I.C. Engines</span> کا مکمل خاکہ ہے: تھیوری <span class="mono">64</span> گھنٹے، پریکٹیکل <span class="mono">96</span> گھنٹے۔ تمام 14 ٹاپکس کھلے ہیں — کسی بھی ٹاپک پر ٹیپ کر کے لیسن شروع کریں۔'}
   },
   goals:[
     ["🕰️","<b>ترتیب یاد ہوگی:</b> 1860 سے آج تک انجن اور گاڑی کی بڑی تبدیلیاں کس ترتیب سے آئیں۔"],
@@ -1037,7 +1225,7 @@ ur:{
   topicOpen:"📖 تھیوری کھولیں", comingSoon:"جلد آ رہا ہے",
   nextTag:"NEXT · TOPIC 2", nextTitle:"اگلا ٹاپک: گاڑی کے اہم حصے",
   nextText:'<span class="en">Main Components of Vehicle</span> — انجن، گیئر باکس، کلچ، ڈرائیو شافٹ، بریک اور اسٹیئرنگ: ہر حصہ کیا کرتا ہے اور آپس میں کیسے جڑا ہے۔ تاریخ کے بعد اب گاڑی کو کھول کر دیکھیں گے۔',
-  footer1:'<span class="en">DAE Visual Lectures · AD-133 I.C. Engines — Sample Lesson</span> · یہ DAE (Diploma of Associate Engineer) طلبہ اور اساتذہ کے لیے بنایا گیا ایک سیمپل / پروٹوٹائپ ہے، کسی سرکاری ادارے کی ویب سائٹ نہیں۔ مواد اپنی آسان زبان میں لکھا گیا ہے۔',
+  footer1:'<span class="en">DAE Visual Lectures · AD-133 I.C. Engines — First Year</span> · یہ DAE (Diploma of Associate Engineer) طلبہ اور اساتذہ کے لیے بنائی گئی تعلیمی ویب سائٹ ہے، کسی سرکاری ادارے کی ویب سائٹ نہیں۔ مواد اپنی آسان زبان میں لکھا گیا ہے۔',
   soundOff:"🔇 انجن آواز: بند", soundOn:"🔊 انجن آواز: آن",
   theoryBtn:"📖 تھیوری پڑھیں", theoryTitle:"📖 تھیوری — ٹاپک 1: گاڑی اور انجن کی تاریخ",
   theoryClose:"← واپس جائیں", nextTopic:"⏭ اگلا ٹاپک", backTop:"⬆ اوپر جائیں",
@@ -1052,12 +1240,12 @@ ur:{
   hintSteps:"آسان طریقہ: ① زبان ② ▶ سنیں ③ 📖 تھیوری · اسٹروک ٹیپ کریں = وہیں جائیں",
   strokeNow:"ابھی چل رہا ہے:", strokeJumpHint:"اسٹروک ٹیپ کریں = وہیں جائیں",
   hintClose:"سمجھ گیا ✓",
-  footer2:'ہر ٹاپک اسی طرح آئے گا: حرکت کرتا خاکہ، آواز، تھیوری اور کوئز — استاد کلاس میں پڑھائے، طالب علم گھر پر دہرائے۔'
+  footer2:'ہر ٹاپک اسی طرح ہے: حرکت کرتا خاکہ، آواز، تھیوری اور کوئز — استاد کلاس میں پڑھائے، طالب علم گھر پر دہرائے۔'
 },
 en:{
   courseName:"I.C. Engines — First Year, Auto & Farm Machinery",
   modeTeacher:"Teacher Mode", modeStudent:"Student Mode", modeGroup:"Choose mode",
-  badge:"Sample prototype — for DAE students, not an official website",
+  badge:"For DAE students — not an official website",
   daeBadges:["DAE · Diploma of Associate Engineer","Auto & Farm Machinery","AD-133 · I.C. Engines"],
   h1:'The Story of the Engine: <span class="hl">From Wheels to Hybrid</span>',
   heroAlt:'<span class="ur-txt">ٹاپک 1 · گاڑی اور انجن کی تاریخ</span>',
@@ -1098,7 +1286,7 @@ en:{
     teacher:{h:"Teacher Notes & Board Points",alt:'<span class="ur-txt">استاد کے نوٹس</span>'},
     revision:{h:"Home Revision — Student Mode",alt:'<span class="ur-txt">گھر پر دہرائی</span>',intro:"Just five minutes after the lecture: first read or listen to the 60-second summary, then tap each card only after you have thought of the answer yourself."},
     quiz:{h:"Check Yourself — Quiz",alt:'<span class="ur-txt">کوئز</span>',intro:"Choose an answer and you will immediately see whether it is right or wrong, along with the reason."},
-    roadmap:{h:"The Full Course — Topic Map",alt:'<span class="ur-txt">ٹاپکس کا نقشہ</span>',intro:"This is the complete AD-133 I.C. Engines outline: 64 theory hours and 96 practical hours. In this sample only Topic 1 is open; the rest are coming soon."}
+    roadmap:{h:"The Full Course — Topic Map",alt:'<span class="ur-txt">ٹاپکس کا نقشہ</span>',intro:"This is the complete AD-133 I.C. Engines outline: 64 theory hours and 96 practical hours. All 14 topics are open — tap any topic to start its lesson."}
   },
   goals:[
     ["🕰️","<b>The sequence:</b> the order in which the engine and the automobile changed from 1860 to today."],
@@ -1157,7 +1345,7 @@ en:{
   topicOpen:"📖 Open Theory", comingSoon:"Coming soon",
   nextTag:"NEXT · TOPIC 2", nextTitle:"Next topic: Main Components of Vehicle",
   nextText:"Engine, gearbox, clutch, drive shaft, brakes and steering: what each part does and how they are connected. After the history, we open up the vehicle itself.",
-  footer1:'<span class="en">DAE Visual Lectures · AD-133 I.C. Engines — Sample Lesson</span> · This is a sample / prototype made for DAE (Diploma of Associate Engineer) students and teachers, not the website of any official institution. The content is written in our own simple words.',
+  footer1:'<span class="en">DAE Visual Lectures · AD-133 I.C. Engines — First Year</span> · This learning website is made for DAE (Diploma of Associate Engineer) students and teachers; it is not the website of any official institution. The content is written in our own simple words.',
   soundOff:"🔇 Engine sound: Off", soundOn:"🔊 Engine sound: On",
   theoryBtn:"📖 Read Theory", theoryTitle:"📖 Theory — Topic 1: History of Automobile & Engine",
   theoryClose:"← Back", nextTopic:"⏭ Next Topic", backTop:"⬆ Back to top",
@@ -1172,7 +1360,7 @@ en:{
   hintSteps:"Easy way: ① Language ② ▶ Listen ③ 📖 Theory · Tap a stroke to jump there",
   strokeNow:"Now showing:", strokeJumpHint:"Tap a stroke to jump there",
   hintClose:"Got it ✓",
-  footer2:'Every topic will follow this pattern: a moving diagram, audio, theory and a quiz — the teacher teaches in class, the student revises at home.'
+  footer2:'Every topic follows this pattern: a moving diagram, audio, theory and a quiz — the teacher teaches in class, the student revises at home.'
 }};
 
 /* Timeline stops: shared year/name, text per language */
@@ -1477,6 +1665,7 @@ function renderStatic(){
   $("examQuizBtn").textContent=t.examQuiz;
   renderTheory(); renderExam();
   syncNotes(); syncAudioUI(); updateEngineLabels();
+  renderScreens(); applyTopicChrome();
 }
 function syncNotes(){
   var t=T();
@@ -1550,17 +1739,13 @@ function renderLists(){
     this.setAttribute("aria-expanded",flashOpen[idx]?"true":"false");
   });
   $("roadBox").innerHTML=TOPICS.map(function(tp,i){
-    var open=i===0;
+    var num=i+1;
     var primary=lang==="ur"?tp[1]:tp[0], alt=lang==="ur"?tp[0]:tp[1];
-    var tag=open?'<span class="tag">'+esc(t.topicOpen)+'</span>'
-                :'<span class="tag">'+esc(t.comingSoon)+'</span>';
-    var inner='<span class="no">TOPIC '+(i+1)+(open?' · 2 hrs':'')+'</span>'+
-      '<h4>'+esc(primary)+'</h4><span class="alt '+(lang==="ur"?'en':'ur-txt')+'">'+esc(alt)+'</span>'+tag;
-    return open?'<button type="button" class="topic tilt open" data-theory-open="1">'+inner+'</button>'
-               :'<div class="topic tilt soon">'+inner+'</div>';
+    return '<button type="button" class="topic tilt open" data-open-topic="'+num+'">'+
+      '<span class="no">TOPIC '+num+'</span><h4>'+esc(primary)+'</h4>'+
+      '<span class="alt '+(lang==="ur"?'en':'ur-txt')+'">'+esc(alt)+'</span>'+
+      '<span class="tag">'+esc(N().openLesson)+'</span></button>';
   }).join("");
-  var tb=document.querySelector("[data-theory-open]");
-  if(tb) tb.addEventListener("click",openTheory);
 }
 function renderTimeline(){
   var rail=$("tlRail"); rail.innerHTML="";
@@ -1657,6 +1842,7 @@ function fmtTime(sec){
 }
 
 function narrationFor(section){
+  if(section==="generic") return genericNarration();
   var t=T(), parts=[];
   function stopText(s){ var d=s[lang];
     return yearLabel(s)+". "+d.title+". "+d.body+" "+t.whyLabel+d.why; }
@@ -1702,6 +1888,7 @@ function narrationFor(section){
   return parts.join(" ");
 }
 function sectionTitle(section){
+  if(section==="generic") return N().topic+" "+curTopic+" — "+topicTitle(curTopic);
   var t=T();
   if(section==="full") return t.fullLessonTitle;
   if(section==="timeline") return yearLabel(STOPS[tlCur])+" — "+STOPS[tlCur][lang].title;
@@ -1964,6 +2151,7 @@ function speak(section){
   if(synth) synth.cancel();
   try{ mp3.pause(); }catch(e){}
   audioMode=null; mp3PlayedAny=false;
+  if(curTopic>1){ speakTTS("generic",token); return; }
   playlist = section==="full"
     ? ["full"].concat(SECTION_ORDER)   /* full file first, else section playlist */
     : [section];
@@ -2059,6 +2247,7 @@ $("audioSeek").addEventListener("input",function(){
     mp3.currentTime=(parseFloat(this.value)/100)*mp3.duration;
 });
 function playRelativeSection(dir){
+  if(curTopic>1&&curVisual!=="engine"){ setStep((curStep+dir+4)%4); return; }
   var idx=SECTION_ORDER.indexOf(audioSection);
   if(idx<0) idx=dir>0?-1:SECTION_ORDER.length;
   var next=Math.min(SECTION_ORDER.length-1,Math.max(0,idx+dir));
@@ -2074,12 +2263,12 @@ for(var lg=0;lg<langBtns.length;lg++)
     var next=this.getAttribute("data-lang");
     if(next===lang) return;
     stopAudio(true);           /* switching language stops narration */
-    lang=next;                 /* remembered for this session (in-memory) */
-    renderAll();
+    lang=next;
+    renderAll(); saveState();
     setStatus(T().audioReady,false);
   });
-$("modeTeacher").addEventListener("click",function(){ mode="teacher"; notesHidden=false; renderAll(); });
-$("modeStudent").addEventListener("click",function(){ mode="student"; notesHidden=true; renderAll(); });
+$("modeTeacher").addEventListener("click",function(){ mode="teacher"; notesHidden=false; renderAll(); saveState(); });
+$("modeStudent").addEventListener("click",function(){ mode="student"; notesHidden=true; renderAll(); saveState(); });
 $("notesToggle").addEventListener("click",function(){ notesHidden=!notesHidden; syncNotes(); });
 $("tlPrev").addEventListener("click",function(){ if(tlCur>0){ tlCur--; renderTimeline(); } });
 $("tlNext").addEventListener("click",function(){ if(tlCur<STOPS.length-1){ tlCur++; renderTimeline(); } });
@@ -2087,25 +2276,34 @@ $("hintClose").addEventListener("click",function(){
   hintDismissed=true; $("hintBar").hidden=true;
 });
 ["theoryBtnTop","theoryBtnDock","theoryBtnNav","nextTheoryBtn"].forEach(function(id){
-  $(id).addEventListener("click",openTheory);
+  $(id).addEventListener("click",function(){
+    if(curTopic>1) $("genTheory").scrollIntoView({behavior:"smooth",block:"start"});
+    else openTheory();
+  });
 });
 $("theoryClose").addEventListener("click",closeTheory);
-["examBtnDock","examBtnNav"].forEach(function(id){ $(id).addEventListener("click",openExam); });
+["examBtnDock","examBtnNav"].forEach(function(id){
+  $(id).addEventListener("click",function(){
+    if(curTopic>1) $("genExam").scrollIntoView({behavior:"smooth",block:"start"});
+    else openExam();
+  });
+});
 $("examClose").addEventListener("click",function(){
   $("exam").hidden=true;
   window.scrollTo({top:0,behavior:"smooth"});
 });
 $("examListen").addEventListener("click",function(){ speak("revision"); });
 $("examFlashBtn").addEventListener("click",function(){
-  $("revision").scrollIntoView({behavior:"smooth",block:"start"});
+  $(curTopic>1?"genPractice":"revision").scrollIntoView({behavior:"smooth",block:"start"});
 });
 $("examQuizBtn").addEventListener("click",function(){
-  $("quiz").scrollIntoView({behavior:"smooth",block:"start"});
+  $(curTopic>1?"genPractice":"quiz").scrollIntoView({behavior:"smooth",block:"start"});
 });
 $("theoryListen").addEventListener("click",function(){ speak("full"); });
 ["nextTopicBtn","nextTopicBtn2","theoryNextTopic"].forEach(function(id){
   $(id).addEventListener("click",function(){
-    $("next").scrollIntoView({behavior:"smooth",block:"start"});
+    if(curTopic<14) openTopic(curTopic+1);
+    else showScreen("topics");
   });
 });
 $("backTopBtn").addEventListener("click",function(){
@@ -2244,6 +2442,7 @@ function strokeSound(stroke){
 var STROKE_NAMES={ur:["انٹیک — Intake","کمپریشن — Compression","پاور — Power","ایگزاسٹ — Exhaust"],
   en:["Intake — انٹیک","Compression — کمپریشن","Power — پاور","Exhaust — ایگزاسٹ"]};
 function syncStrokePanel(stroke){
+  if(curVisual!=="engine") return;
   $("strokePanel").setAttribute("data-s",String(stroke));
   $("strokeName").textContent=STROKE_NAMES[lang][stroke];
   $("strokeNote").textContent=T().strokeNotes[stroke];
@@ -2274,6 +2473,7 @@ $("soundBtn").addEventListener("click",function(){
 });
 for(var pi=0;pi<pills.length;pi++)(function(pill){
   pill.addEventListener("click",function(){
+    if(curVisual!=="engine"){ setStep(+pill.getAttribute("data-s")); return; }
     angle=(+pill.getAttribute("data-s"))*180+2;
     jumpSound=true; lastStroke=-1;
     if(soundOn&&actx&&actx.state==="suspended") actx.resume();
@@ -2451,6 +2651,10 @@ function draw(){
   }
 }
 function frame(ts){
+  if(screen!=="lesson"||curVisual!=="engine"){
+    if(typeof ts==="number") lastFrameTs=ts;
+    requestAnimationFrame(frame); return;
+  }
   var dt=(lastFrameTs===null||typeof ts!=="number") ? 16.7
          : Math.min(Math.max(ts-lastFrameTs,0),100);
   if(typeof ts==="number") lastFrameTs=ts;
@@ -2462,10 +2666,1084 @@ function frame(ts){
   requestAnimationFrame(frame);
 }
 
+/* ---- Lessons for Topics 2-14 (Topic 1 keeps its full lesson above) ---- */
+var LESSONS = {
+2:{icon:"🚗",visual:"car",
+ ur:{intro:"گاڑی صرف انجن کا نام نہیں — یہ کئی نظاموں کا مجموعہ ہے جو مل کر چلتے ہیں۔ آج ہم پورا نقشہ دیکھیں گے: طاقت کہاں بنتی ہے، پہیوں تک کیسے پہنچتی ہے، اور گاڑی رکتی اور مڑتی کیسے ہے۔",
+  steps:[["انجن — Engine","طاقت یہاں بنتی ہے۔ فیول جلتا ہے، پسٹن حرکت کرتا ہے اور کرینک شافٹ گھومتی ہے۔"],
+   ["ٹرانسمیشن — Transmission","کلچ، گیئر باکس، ڈرائیو شافٹ اور ڈفرینشل طاقت کو انجن سے پہیوں تک پہنچاتے ہیں اور رفتار بدلتے ہیں۔"],
+   ["چیسس، اسٹیئرنگ، سسپنشن","چیسس گاڑی کا ڈھانچہ ہے؛ اسٹیئرنگ سمت بدلتا ہے اور سسپنشن جھٹکے جذب کر کے سفر آرام دہ بناتا ہے۔"],
+   ["بریک اور الیکٹریکل نظام","بریک گاڑی روکتا ہے؛ بیٹری، اسٹارٹر اور لائٹس الیکٹریکل نظام سے چلتے ہیں۔ حفاظت کے لیے بریک سب سے اہم ہے۔"]],
+  facts:[["4","بڑے نظام"],["1","طاقت کا راستہ"],["2","حفاظت: بریک + اسٹیئرنگ"]],
+  theory:[["طاقت کا راستہ — Power Flow","انجن میں بنی طاقت ایک ترتیب سے پہیوں تک جاتی ہے: انجن ← کلچ ← گیئر باکس ← ڈرائیو شافٹ ← ڈفرینشل ← ایکسل ← پہیے۔ کلچ انجن کو گیئر باکس سے جوڑتا اور الگ کرتا ہے، گیئر باکس رفتار اور زور (Torque) بدلتا ہے، اور ڈفرینشل موڑ پر دونوں پہیوں کو الگ الگ رفتار سے گھومنے دیتا ہے۔",
+    ["کلچ: طاقت جوڑنا اور کاٹنا","گیئر باکس: رفتار اور ٹارک بدلنا","ڈفرینشل: موڑ پر پہیوں کی رفتار الگ کرنا"]],
+   ["سہارا اور حفاظت کے نظام","چیسس پورے بوجھ کا ڈھانچہ ہے۔ سسپنشن (اسپرنگ اور شاک ابزربر) سڑک کے جھٹکے جذب کرتا ہے، اسٹیئرنگ اگلے پہیے موڑتا ہے، اور بریک رگڑ سے گاڑی روکتا ہے۔ باڈی مسافروں اور سامان کی حفاظت کرتی ہے، جبکہ الیکٹریکل نظام اسٹارٹ، لائٹ اور ہارن چلاتا ہے۔",
+    ["سسپنشن: آرام اور سڑک سے گرفت","اسٹیئرنگ: سمت کا کنٹرول","بریک: حفاظت کا پہلا نظام"]]],
+  field:["روزانہ جانچ: انجن آئل، کولنٹ، بریک آئل، ٹائر پریشر اور لائٹس۔","جیک لگاتے وقت گاڑی سیدھی جگہ پر رکھیں، ہینڈ بریک لگائیں اور پہیے کے نیچے روک رکھیں — صرف جیک پر بھروسا نہ کریں۔","بریک پیڈل نرم (spongy) لگے یا گاڑی ایک طرف کھنچے تو فوراً چیک کروائیں؛ بریک میں لاپرواہی جان لیوا ہے۔","نیچے تیل یا پانی کے دھبے دیکھیں تو رنگ سے پہچانیں: کالا تیل انجن آئل، سبز/گلابی کولنٹ۔"],
+  board:["طاقت کا راستہ ترتیب سے یاد کریں: Engine → Clutch → Gearbox → Drive Shaft → Differential → Wheels۔","کلچ طاقت جوڑتا/کاٹتا ہے، گیئر باکس رفتار و ٹارک بدلتا ہے۔","ڈفرینشل موڑ پر دونوں پہیوں کو مختلف رفتار دیتا ہے۔","سسپنشن جھٹکے جذب کرتا ہے؛ اسٹیئرنگ سمت، بریک رفتار روکتا ہے۔"],
+  qa:[["گاڑی کے اہم نظام کون سے ہیں؟","انجن، ٹرانسمیشن، چیسس و سسپنشن، اسٹیئرنگ، بریک، الیکٹریکل نظام اور باڈی۔"],
+      ["ڈفرینشل کا کام کیا ہے؟","طاقت پہیوں تک پہنچانا اور موڑ پر اندرونی و بیرونی پہیے کو الگ رفتار سے گھومنے دینا۔"],
+      ["کلچ کیوں ضروری ہے؟","گیئر بدلتے اور گاڑی روکتے وقت انجن کو گیئر باکس سے الگ کرنے کے لیے، ورنہ انجن بند ہو جائے گا۔"]],
+  flash:[["سوال: طاقت کا راستہ ترتیب سے بتائیں۔","Engine → Clutch → Gearbox → Drive Shaft → Differential → Axle → Wheels۔"],
+         ["سوال: سسپنشن کیا کرتا ہے؟","اسپرنگ اور شاک ابزربر سے سڑک کے جھٹکے جذب کرتا ہے اور پہیے کو سڑک سے جوڑے رکھتا ہے۔"],
+         ["سوال: بریک پیڈل نرم لگے تو کیا سمجھیں؟","بریک نظام میں ہوا یا لیک ہو سکتا ہے — گاڑی نہ چلائیں، فوراً چیک کروائیں۔"]],
+  quiz:[["طاقت انجن سے پہیوں تک کس ترتیب سے جاتی ہے؟",["گیئر باکس → کلچ → ڈفرینشل","کلچ → گیئر باکس → ڈرائیو شافٹ → ڈفرینشل","ڈرائیو شافٹ → کلچ → گیئر باکس","ڈفرینشل → گیئر باکس → کلچ"],1,"درست ترتیب: Engine → Clutch → Gearbox → Drive Shaft → Differential → Wheels۔"],
+        ["موڑ پر دونوں پہیوں کو الگ رفتار کون دیتا ہے؟",["کلچ","گیئر باکس","ڈفرینشل","اسٹیئرنگ"],2,"ڈفرینشل اندرونی پہیے کو آہستہ اور بیرونی کو تیز گھومنے دیتا ہے۔"],
+        ["سسپنشن کا بنیادی کام کیا ہے؟",["گاڑی روکنا","جھٹکے جذب کرنا اور گرفت رکھنا","فیول پہنچانا","سمت بدلنا"],1,"سسپنشن جھٹکے جذب کرتا ہے اور پہیے کو سڑک سے جوڑے رکھتا ہے۔"],
+        ["حفاظت کے لیے سب سے اہم نظام کون سا ہے؟",["ہارن","بریک","میوزک سسٹم","اے سی"],1,"بریک گاڑی روکتا ہے — یہ حفاظت کا پہلا نظام ہے۔"]],
+  summary:"گاڑی کئی نظاموں کا مجموعہ ہے: انجن طاقت بناتا ہے، کلچ اور گیئر باکس اسے پہیوں تک پہنچاتے ہیں، ڈفرینشل موڑ آسان کرتا ہے، سسپنشن جھٹکے جذب کرتا ہے، اسٹیئرنگ سمت دیتا ہے اور بریک روکتا ہے۔ طاقت کا راستہ یاد کر لیں تو پوری گاڑی سمجھ آ جاتی ہے۔"},
+ en:{intro:"A vehicle is not just an engine — it is a team of systems working together. Today we see the whole map: where power is made, how it reaches the wheels, and how the vehicle stops and turns.",
+  steps:[["Engine","Power is made here. Fuel burns, the piston moves and the crankshaft turns."],
+   ["Transmission","Clutch, gearbox, drive shaft and differential carry power from the engine to the wheels and change speed."],
+   ["Chassis, Steering, Suspension","The chassis is the frame; steering changes direction and suspension absorbs shocks for a comfortable ride."],
+   ["Brakes & Electrical System","Brakes stop the vehicle; battery, starter and lights run on the electrical system. For safety, brakes come first."]],
+  facts:[["4","Main systems"],["1","Power path"],["2","Safety: brake + steering"]],
+  theory:[["The Power Flow","Power made in the engine travels to the wheels in order: Engine → Clutch → Gearbox → Drive Shaft → Differential → Axle → Wheels. The clutch connects and disconnects the engine from the gearbox, the gearbox changes speed and torque, and the differential lets the two wheels turn at different speeds on a turn.",
+    ["Clutch: connects and disconnects power","Gearbox: changes speed and torque","Differential: different wheel speeds on turns"]],
+   ["Support and Safety Systems","The chassis carries the whole load. Suspension (springs and shock absorbers) absorbs road shocks, steering turns the front wheels, and brakes stop the vehicle by friction. The body protects passengers and luggage, while the electrical system runs the starter, lights and horn.",
+    ["Suspension: comfort and road grip","Steering: direction control","Brakes: the first safety system"]]],
+  field:["Daily checks: engine oil, coolant, brake fluid, tyre pressure and lights.","When jacking up, park on level ground, apply the hand brake and chock a wheel — never trust the jack alone.","If the brake pedal feels spongy or the vehicle pulls to one side, get it checked at once; brake neglect can kill.","Learn leaks by colour: black oil is engine oil, green/pink is coolant."],
+  board:["Learn the power flow in order: Engine → Clutch → Gearbox → Drive Shaft → Differential → Wheels.","Clutch connects/disconnects power; gearbox changes speed and torque.","Differential gives different speeds to the two wheels on a turn.","Suspension absorbs shocks; steering gives direction, brakes stop speed."],
+  qa:[["What are the main systems of a vehicle?","Engine, transmission, chassis and suspension, steering, brakes, electrical system and body."],
+      ["What does the differential do?","It delivers power to the wheels and lets inner and outer wheels turn at different speeds on a turn."],
+      ["Why is the clutch necessary?","To disconnect the engine from the gearbox while changing gear or stopping, otherwise the engine would stall."]],
+  flash:[["Q: State the power flow in order.","Engine → Clutch → Gearbox → Drive Shaft → Differential → Axle → Wheels."],
+         ["Q: What does suspension do?","Springs and shock absorbers absorb road shocks and keep the tyre in contact with the road."],
+         ["Q: Brake pedal feels spongy — what does it mean?","Air or a leak in the brake system — do not drive, get it checked immediately."]],
+  quiz:[["In what order does power travel from engine to wheels?",["Gearbox → Clutch → Differential","Clutch → Gearbox → Drive Shaft → Differential","Drive Shaft → Clutch → Gearbox","Differential → Gearbox → Clutch"],1,"Correct order: Engine → Clutch → Gearbox → Drive Shaft → Differential → Wheels."],
+        ["Which part lets the two wheels turn at different speeds on a turn?",["Clutch","Gearbox","Differential","Steering"],2,"The differential lets the inner wheel turn slower and the outer faster."],
+        ["What is the main job of suspension?",["Stopping the vehicle","Absorbing shocks and keeping grip","Delivering fuel","Changing direction"],1,"Suspension absorbs shocks and keeps the tyre on the road."],
+        ["Which system is most important for safety?",["Horn","Brakes","Music system","Air conditioner"],1,"Brakes stop the vehicle — the first safety system."]],
+  summary:"A vehicle is a team of systems: the engine makes power, clutch and gearbox deliver it to the wheels, the differential makes turns easy, suspension absorbs shocks, steering gives direction and brakes stop it. Learn the power flow and the whole vehicle makes sense."}},
+3:{icon:"⚙️",visual:"engine",
+ ur:{intro:"آج انجن کو کھول کر دیکھتے ہیں: ہر پرزہ کہاں ہے اور کیا کرتا ہے۔ ساتھ چلتا انجن دیکھیں — پسٹن، والو اور کرینک شافٹ حرکت میں نظر آئیں گے۔",
+  facts:[["2","بڑے حصے: ہیڈ + بلاک"],["3","پسٹن رنگز عام طور پر"],["720°","ایک مکمل سائیکل"]],
+  theory:[["سلنڈر ہیڈ اور بلاک","سلنڈر بلاک انجن کا ڈھانچہ ہے جس میں سلنڈر بنے ہوتے ہیں؛ اوپر سلنڈر ہیڈ لگتا ہے جس میں والو، اسپارک پلگ (پیٹرول) یا انجیکٹر (ڈیزل) ہوتے ہیں۔ دونوں کے درمیان ہیڈ گیسکٹ سیل کرتی ہے تاکہ کمپریشن اور کولنٹ/آئل لیک نہ ہو۔ نیچے آئل سمپ (کرینک کیس) آئل جمع کرتا ہے۔",
+    ["بلاک: سلنڈر اور کرینک شافٹ کا گھر","ہیڈ: والو اور کمبشن چیمبر","ہیڈ گیسکٹ: کمپریشن کی سیل"]],
+   ["پسٹن، کنیکٹنگ راڈ اور کرینک شافٹ","پسٹن سلنڈر میں اوپر نیچے چلتا ہے؛ اس کے رنگ کمپریشن سیل کرتے اور آئل کو کمبشن چیمبر میں جانے سے روکتے ہیں۔ کنیکٹنگ راڈ پسٹن کو کرینک شافٹ سے جوڑتی ہے اور سیدھی حرکت کو گھومتی حرکت میں بدلتی ہے۔ فلائی وہیل کرینک شافٹ کی رفتار ہموار رکھتا اور اسٹارٹر کو گھمانے کی جگہ دیتا ہے۔ کیم شافٹ والو کھولنے بند کرنے کا وقت کنٹرول کرتی ہے۔",
+    ["پسٹن رنگ: سیل + آئل کنٹرول","کنیکٹنگ راڈ: سیدھی ← گھومتی حرکت","فلائی وہیل: رفتار ہموار رکھنا"]]],
+  field:["ہیڈ بولٹ ہمیشہ ترتیب اور ٹارک سے کسے جاتے ہیں؛ غلط ترتیب سے ہیڈ ٹیڑھا ہو سکتا ہے۔","پسٹن رنگ کا گیپ اور رخ غلط ہو تو آئل جلے گا اور نیلا دھواں آئے گا۔","انجن کھولتے وقت ہر پرزہ ترتیب سے رکھیں اور نشان لگائیں — واپس جوڑنا آسان ہوگا۔","گرم انجن کا ہیڈ فوراً نہ کھولیں؛ ٹھنڈا ہونے دیں ورنہ ٹیڑھا ہو سکتا ہے۔"],
+  board:["بلاک + ہیڈ + ہیڈ گیسکٹ: کمپریشن سیل کا نظام۔","پسٹن رنگ کمپریشن سیل اور آئل کنٹرول کرتے ہیں۔","کنیکٹنگ راڈ سیدھی حرکت کو گھومتی حرکت میں بدلتی ہے۔","فلائی وہیل رفتار ہموار رکھتا ہے؛ کیم شافٹ والو کا وقت طے کرتی ہے۔"],
+  qa:[["ہیڈ گیسکٹ کا کام کیا ہے؟","ہیڈ اور بلاک کے درمیان سیل کرنا تاکہ کمپریشن، کولنٹ اور آئل لیک نہ ہوں۔"],
+      ["پسٹن رنگ کیوں ہوتے ہیں؟","کمپریشن سیل کرنے اور آئل کو کمبشن چیمبر میں جانے سے روکنے کے لیے۔"],
+      ["فلائی وہیل کیوں لگایا جاتا ہے؟","کرینک شافٹ کی رفتار ہموار رکھنے اور پاور اسٹروک کے درمیان انجن کو گھماتے رہنے کے لیے۔"]],
+  flash:[["سوال: سیدھی حرکت گھومتی حرکت میں کون بدلتا ہے؟","کنیکٹنگ راڈ اور کرینک شافٹ مل کر۔"],
+         ["سوال: نیلا دھواں کس کی نشانی ہے؟","آئل کمبشن چیمبر میں جل رہا ہے — اکثر پسٹن رنگ یا والو سیل کمزور ہوتے ہیں۔"],
+         ["سوال: کیم شافٹ کا کام؟","والو کھولنے اور بند کرنے کا صحیح وقت کنٹرول کرنا۔"]],
+  quiz:[["ہیڈ اور بلاک کے درمیان سیل کون کرتا ہے؟",["آئل سمپ","ہیڈ گیسکٹ","فلائی وہیل","پسٹن رنگ"],1,"ہیڈ گیسکٹ کمپریشن، کولنٹ اور آئل کو سیل کرتی ہے۔"],
+        ["پسٹن کی سیدھی حرکت کو گھومتی حرکت میں کون بدلتا ہے؟",["والو","کنیکٹنگ راڈ + کرینک شافٹ","کیم شافٹ","اسپارک پلگ"],1,"کنیکٹنگ راڈ کرینک پن کو گھماتی ہے، یوں حرکت گھومتی بن جاتی ہے۔"],
+        ["فلائی وہیل کا کام کیا ہے؟",["فیول جلانا","رفتار ہموار رکھنا","ہوا صاف کرنا","آئل ٹھنڈا کرنا"],1,"فلائی وہیل اپنی جڑت (inertia) سے رفتار ہموار رکھتا ہے۔"],
+        ["کمپریشن سیل کرنے میں سب سے اہم کون ہے؟",["پسٹن رنگ","ایئر فلٹر","ریڈی ایٹر","بیٹری"],0,"پسٹن رنگ سلنڈر کی دیوار سے لگ کر کمپریشن سیل کرتے ہیں۔"]],
+  summary:"بلاک اور ہیڈ انجن کا ڈھانچہ ہیں، ہیڈ گیسکٹ سیل کرتی ہے، پسٹن اور رنگ طاقت لیتے اور سیل کرتے ہیں، کنیکٹنگ راڈ اور کرینک شافٹ حرکت کو گھماتے ہیں، فلائی وہیل رفتار ہموار رکھتا ہے اور کیم شافٹ والو کا وقت طے کرتی ہے۔"},
+ en:{intro:"Today we open the engine and look inside: where each part sits and what it does. Watch the running engine beside you — piston, valves and crankshaft in motion.",
+  facts:[["2","Main parts: head + block"],["3","Piston rings, typically"],["720°","One complete cycle"]],
+  theory:[["Cylinder Head and Block","The cylinder block is the engine's frame with the cylinders bored in it; the cylinder head sits on top carrying the valves and spark plug (petrol) or injector (diesel). The head gasket between them seals compression, coolant and oil. Below, the oil sump collects the oil.",
+    ["Block: home of cylinders and crankshaft","Head: valves and combustion chamber","Head gasket: seals compression"]],
+   ["Piston, Connecting Rod and Crankshaft","The piston moves up and down in the cylinder; its rings seal compression and stop oil entering the combustion chamber. The connecting rod joins piston to crankshaft and converts straight motion into rotary motion. The flywheel smooths crankshaft speed and gives the starter a ring to turn. The camshaft controls valve opening and closing timing.",
+    ["Piston rings: sealing + oil control","Connecting rod: straight → rotary motion","Flywheel: smooths speed"]]],
+  field:["Head bolts are always tightened in sequence and to torque; wrong sequence can warp the head.","Wrong piston-ring gap or direction burns oil and gives blue smoke.","When stripping an engine, lay parts in order and mark them — reassembly becomes easy.","Do not remove the head of a hot engine at once; let it cool or it may warp."],
+  board:["Block + head + head gasket: the compression sealing system.","Piston rings seal compression and control oil.","Connecting rod converts straight motion into rotary motion.","Flywheel smooths speed; camshaft sets valve timing."],
+  qa:[["What does the head gasket do?","It seals between head and block so compression, coolant and oil do not leak."],
+      ["Why are piston rings fitted?","To seal compression and stop oil entering the combustion chamber."],
+      ["Why is a flywheel fitted?","To smooth crankshaft speed and keep the engine turning between power strokes."]],
+  flash:[["Q: What converts straight motion into rotary motion?","The connecting rod and crankshaft together."],
+         ["Q: Blue smoke indicates what?","Oil burning in the combustion chamber — usually worn piston rings or valve seals."],
+         ["Q: Job of the camshaft?","To control the correct timing of valve opening and closing."]],
+  quiz:[["What seals between head and block?",["Oil sump","Head gasket","Flywheel","Piston ring"],1,"The head gasket seals compression, coolant and oil."],
+        ["What converts the piston's straight motion into rotary motion?",["Valve","Connecting rod + crankshaft","Camshaft","Spark plug"],1,"The connecting rod turns the crank pin, making the motion rotary."],
+        ["What is the flywheel's job?",["Burning fuel","Smoothing speed","Cleaning air","Cooling oil"],1,"The flywheel's inertia smooths the speed."],
+        ["Most important for sealing compression?",["Piston rings","Air filter","Radiator","Battery"],0,"Piston rings press against the cylinder wall and seal compression."]],
+  summary:"Block and head form the engine's structure, the head gasket seals it, piston and rings take power and seal, connecting rod and crankshaft make rotation, the flywheel smooths speed and the camshaft times the valves."}},
+4:{icon:"🔥",visual:"engine",
+ ur:{intro:"یہ مضمون کا دل ہے: چار اسٹروک کیسے کام کرتا ہے، پیٹرول اور ڈیزل میں فرق، اور TDC، BDC، کمپریشن ریشو اور CC جیسی اصطلاحات۔ ساتھ والا انجن ہر اسٹروک دکھا رہا ہے — اسٹروک کے نام پر ٹیپ کر کے وہیں جائیں۔",
+  facts:[["720°","کرینک: مکمل سائیکل"],["2","چکر فی سائیکل"],["1","پاور اسٹروک"]],
+  theory:[["چار اسٹروک — پیٹرول اور ڈیزل","چار اسٹروک میں پسٹن چار بار چلتا اور کرینک شافٹ دو چکر (720°) لگاتی ہے، مگر طاقت صرف پاور اسٹروک میں ملتی ہے۔ پیٹرول انجن میں ہوا+فیول کا مرکب اندر آتا اور اسپارک پلگ آگ لگاتا ہے۔ ڈیزل میں صرف ہوا اندر آتی، زور سے دب کر گرم ہوتی، پھر انجیکٹر ڈیزل چھڑکتا ہے اور وہ خود جل اٹھتا ہے — اسپارک پلگ نہیں ہوتا۔ دو اسٹروک انجن میں یہی کام دو حرکتوں میں ہوتا ہے؛ چھوٹا اور سادہ مگر فیول اور دھواں زیادہ۔",
+    ["Intake → Compression → Power → Exhaust","پیٹرول: اسپارک سے آگ؛ ڈیزل: کمپریشن کی گرمی سے","دو اسٹروک: سادہ مگر زیادہ فیول/دھواں"]],
+   ["اصطلاحات: TDC, BDC, کمپریشن ریشو, CC","TDC پسٹن کی سب سے اوپر والی جگہ، BDC سب سے نیچے والی؛ دونوں کا فاصلہ اسٹروک کہلاتا ہے۔ سلنڈر کا قطر بور ہے۔ کمپریشن ریشو = (سویپٹ والیوم + کلیئرنس والیوم) ÷ کلیئرنس والیوم؛ پیٹرول میں تقریباً 8–12:1، ڈیزل میں 16–22:1۔ انجن کی CC تمام سلنڈروں کے سویپٹ والیوم کا مجموعہ ہے — CC زیادہ تو عام طور پر طاقت اور فیول بھی زیادہ۔",
+    ["TDC اوپر، BDC نیچے، فاصلہ = اسٹروک","کمپریشن ریشو ڈیزل میں زیادہ","CC = کل سویپٹ والیوم"]]],
+  field:["کمپریشن ٹیسٹ سے انجن کی صحت معلوم ہوتی ہے؛ ایک سلنڈر کم ہو تو رنگ/والو چیک کریں۔","پیٹرول انجن میں ناکنگ (کھٹ کھٹ) اکثر غلط فیول یا زیادہ ایڈوانس ٹائمنگ سے ہوتی ہے۔","ڈیزل میں ہوا آ جائے تو انجن اسٹارٹ نہیں ہوتا — بلیڈنگ کرنا سیکھیں۔","CC دیکھ کر گاڑی نہ خریدیں؛ اصل طاقت ٹارک، گیئر اور حالت پر بھی منحصر ہے۔"],
+  board:["چار اسٹروک: Intake, Compression, Power, Exhaust — کرینک کے 720°۔","طاقت صرف پاور اسٹروک میں ملتی ہے۔","پیٹرول: مرکب + اسپارک؛ ڈیزل: صرف ہوا + کمپریشن + انجیکشن۔","کمپریشن ریشو: پیٹرول 8–12:1، ڈیزل 16–22:1 (تقریباً)۔","CC = تمام سلنڈروں کا سویپٹ والیوم۔"],
+  qa:[["چار اسٹروک کے نام اور کرینک زاویہ بتائیں۔","Intake، Compression، Power، Exhaust؛ کرینک شافٹ 720° یعنی دو چکر لگاتی ہے۔"],
+      ["ڈیزل انجن میں اسپارک پلگ کیوں نہیں؟","ہوا کمپریشن سے اتنی گرم ہو جاتی ہے کہ چھڑکا ہوا ڈیزل خود جل اٹھتا ہے۔"],
+      ["کمپریشن ریشو کی تعریف کریں۔","سلنڈر کے کل والیوم (BDC پر) اور کلیئرنس والیوم (TDC پر) کا تناسب۔"]],
+  flash:[["سوال: طاقت کس اسٹروک میں ملتی ہے؟","صرف Power اسٹروک میں؛ باقی تین اس کی تیاری اور صفائی ہیں۔"],
+         ["سوال: TDC اور BDC کیا ہیں؟","TDC پسٹن کی سب سے اوپر، BDC سب سے نیچے والی پوزیشن؛ فاصلہ اسٹروک ہے۔"],
+         ["سوال: دو اسٹروک کا نقصان؟","فیول زیادہ، دھواں زیادہ اور آئل بھی فیول کے ساتھ جلتا ہے۔"]],
+  quiz:[["چار اسٹروک سائیکل میں کرینک شافٹ کتنے چکر لگاتی ہے؟",["ایک","دو","تین","چار"],1,"چار اسٹروک = 720° = کرینک کے دو چکر۔"],
+        ["ڈیزل انجن کے انٹیک اسٹروک میں اندر کیا آتا ہے؟",["ہوا + ڈیزل","صرف ہوا","صرف ڈیزل","دھواں"],1,"ڈیزل میں صرف ہوا آتی ہے؛ فیول بعد میں انجیکٹ ہوتا ہے۔"],
+        ["کمپریشن ریشو کس میں زیادہ ہوتا ہے؟",["پیٹرول انجن","ڈیزل انجن","دونوں برابر","کسی میں نہیں"],1,"ڈیزل میں تقریباً 16–22:1، پیٹرول میں 8–12:1۔"],
+        ["انجن کی CC سے مراد ہے؟",["فیول ٹینک کا سائز","کل سویپٹ والیوم","ٹائر کا سائز","بیٹری کی طاقت"],1,"CC تمام سلنڈروں کے سویپٹ والیوم کا مجموعہ ہے۔"]],
+  summary:"چار اسٹروک — Intake، Compression، Power، Exhaust — کرینک کے دو چکروں میں مکمل ہوتا ہے اور طاقت صرف پاور اسٹروک دیتا ہے۔ پیٹرول اسپارک سے، ڈیزل کمپریشن کی گرمی سے جلتا ہے۔ TDC، BDC، کمپریشن ریشو اور CC سمجھ لیں تو انجن کی زبان آ گئی۔"},
+ en:{intro:"This is the heart of the subject: how the four strokes work, petrol vs diesel, and terms like TDC, BDC, compression ratio and CC. The engine beside you shows every stroke — tap a stroke name to jump there.",
+  facts:[["720°","Crank: full cycle"],["2","Revolutions per cycle"],["1","Power stroke"]],
+  theory:[["Four Strokes — Petrol and Diesel","In four strokes the piston moves four times and the crankshaft turns twice (720°), but power comes only in the power stroke. In a petrol engine an air-fuel mixture enters and the spark plug ignites it. In a diesel only air enters, is compressed hot, then the injector sprays diesel which ignites by itself — there is no spark plug. A two-stroke does the same work in two movements; small and simple, but uses more fuel and smokes more.",
+    ["Intake → Compression → Power → Exhaust","Petrol: spark ignition; Diesel: heat of compression","Two-stroke: simple but more fuel/smoke"]],
+   ["Terms: TDC, BDC, Compression Ratio, CC","TDC is the piston's topmost position, BDC the lowest; the distance between them is the stroke. Cylinder diameter is the bore. Compression ratio = (swept volume + clearance volume) ÷ clearance volume; about 8–12:1 in petrol, 16–22:1 in diesel. Engine CC is the total swept volume of all cylinders — more CC usually means more power and more fuel.",
+    ["TDC top, BDC bottom, distance = stroke","Compression ratio higher in diesel","CC = total swept volume"]]],
+  field:["A compression test reveals engine health; one low cylinder means check rings/valves.","Knocking in a petrol engine often comes from wrong fuel or over-advanced timing.","Air in a diesel fuel line stops starting — learn bleeding.","Do not buy by CC alone; real power also depends on torque, gearing and condition."],
+  board:["Four strokes: Intake, Compression, Power, Exhaust — 720° of crank.","Power comes only in the power stroke.","Petrol: mixture + spark; Diesel: air only + compression + injection.","Compression ratio: petrol 8–12:1, diesel 16–22:1 (approx.).","CC = swept volume of all cylinders."],
+  qa:[["Name the four strokes and crank angle.","Intake, Compression, Power, Exhaust; the crankshaft turns 720°, two revolutions."],
+      ["Why has a diesel no spark plug?","Compression heats the air so much that injected diesel ignites by itself."],
+      ["Define compression ratio.","Ratio of total cylinder volume (at BDC) to clearance volume (at TDC)."]],
+  flash:[["Q: Which stroke gives power?","Only the Power stroke; the other three prepare and clean up."],
+         ["Q: What are TDC and BDC?","TDC is piston topmost, BDC lowest; distance between them is the stroke."],
+         ["Q: Disadvantage of two-stroke?","More fuel, more smoke, and oil burns with the fuel."]],
+  quiz:[["How many crankshaft revolutions in a four-stroke cycle?",["One","Two","Three","Four"],1,"Four strokes = 720° = two crank revolutions."],
+        ["What enters during a diesel intake stroke?",["Air + diesel","Air only","Diesel only","Smoke"],1,"Only air enters; fuel is injected later."],
+        ["Compression ratio is higher in?",["Petrol engine","Diesel engine","Both equal","Neither"],1,"Diesel about 16–22:1, petrol 8–12:1."],
+        ["Engine CC means?",["Fuel tank size","Total swept volume","Tyre size","Battery power"],1,"CC is the total swept volume of all cylinders."]],
+  summary:"Four strokes — Intake, Compression, Power, Exhaust — complete in two crank revolutions, and only the power stroke gives power. Petrol ignites by spark, diesel by compression heat. Learn TDC, BDC, compression ratio and CC and you speak the engine's language."}},
+5:{icon:"🎚️",visual:"valve",
+ ur:{intro:"والو صحیح وقت پر کھلے اور بند ہو — یہی والو ٹرین کا کام ہے۔ وقت غلط ہو تو انجن کمزور، آواز دار یا اسٹارٹ ہی نہیں ہوگا۔",
+  steps:[["کیم شافٹ — Camshaft","کیم شافٹ کرینک شافٹ سے آدھی رفتار پر گھومتی ہے اور اس کے کیم (ابھار) والو کھولنے کا وقت طے کرتے ہیں۔"],
+   ["ٹیپٹ / پش راڈ","کیم کی حرکت ٹیپٹ اور پش راڈ کے ذریعے اوپر راکر آرم تک پہنچتی ہے (OHV نظام میں)۔"],
+   ["راکر آرم — Rocker Arm","راکر آرم جھولے کی طرح حرکت کر کے والو کو نیچے دباتا اور کھولتا ہے۔"],
+   ["والو اور اسپرنگ","والو کھل کر ہوا/مرکب اندر یا دھواں باہر جانے دیتا ہے؛ اسپرنگ اسے واپس بند کر کے سیل کرتا ہے۔"]],
+  facts:[["½","کیم رفتار = کرینک کی آدھی"],["2","والو فی سلنڈر (عام)"],["0","غلط ٹائمنگ = کمزور انجن"]],
+  theory:[["والو ٹرین کیسے کام کرتا ہے؟","کرینک شافٹ ٹائمنگ بیلٹ/چین/گیئر سے کیم شافٹ کو آدھی رفتار پر گھماتی ہے، کیونکہ چار اسٹروک میں ہر والو دو چکروں میں ایک بار کھلتا ہے۔ کیم کا ابھار ٹیپٹ کو اٹھاتا ہے، پش راڈ راکر آرم کو حرکت دیتی ہے اور راکر والو دبا کر کھولتا ہے؛ کیم گزرتے ہی اسپرنگ والو بند کر دیتا ہے۔ OHC انجن میں کیم شافٹ ہیڈ میں ہوتی ہے اور اکثر سیدھا والو چلاتی ہے — کم پرزے، تیز رفتار کے لیے بہتر۔",
+    ["کیم رفتار = کرینک کی آدھی","OHV: پش راڈ والا؛ OHC: کیم ہیڈ میں","ٹائمنگ بیلٹ/چین وقت ملاتی ہے"]],
+   ["والو کلیئرنس اور ٹائمنگ","والو اور راکر کے درمیان چھوٹا سا گیپ (کلیئرنس) رکھا جاتا ہے تاکہ گرم ہو کر والو پھیلے تو بھی پوری طرح بند ہو۔ کلیئرنس زیادہ ہو تو کھٹ کھٹ آواز اور کم کھلاؤ؛ کم ہو تو والو بند نہیں ہوگا، کمپریشن لیک اور والو جل سکتا ہے۔ ہائیڈرولک ٹیپٹ خود گیپ پورا کر لیتا ہے۔ ٹائمنگ بیلٹ ٹوٹ جائے تو کچھ انجنوں میں پسٹن والو سے ٹکرا کر بڑا نقصان کرتا ہے۔",
+    ["کلیئرنس زیادہ = آواز؛ کم = لیک/جلنا","ہائیڈرولک ٹیپٹ خود ایڈجسٹ","بیلٹ وقت پر بدلیں"]]],
+  field:["ٹائمنگ بیلٹ مقررہ کلومیٹر پر بدلیں؛ ٹوٹنے کا نقصان بیلٹ سے کہیں مہنگا ہے۔","والو کلیئرنس فیلر گیج سے ناپیں، انجن کی حالت (گرم/ٹھنڈا) مینوئل کے مطابق ہو۔","اوپر سے کھٹ کھٹ آواز آئے تو آئل لیول پہلے دیکھیں؛ کم آئل سے ٹیپٹ آواز کرتے ہیں۔","ٹائمنگ نشان ملائے بغیر انجن نہ گھمائیں، خاص کر بیلٹ اتارنے کے بعد۔"],
+  board:["کیم شافٹ کرینک کی آدھی رفتار پر گھومتی ہے۔","ترتیب: Cam → Tappet → Push Rod → Rocker → Valve → Spring بند کرتا ہے۔","OHC میں کیم ہیڈ میں؛ OHV میں پش راڈ استعمال ہوتا ہے۔","کلیئرنس غلط ہو تو آواز، لیک یا والو جلنا ممکن ہے۔"],
+  qa:[["کیم شافٹ آدھی رفتار پر کیوں گھومتی ہے؟","چار اسٹروک میں ہر والو کرینک کے دو چکروں میں ایک بار کھلتا ہے۔"],
+      ["والو کلیئرنس کیوں رکھا جاتا ہے؟","گرمی سے پھیلنے کے باوجود والو پوری طرح بند ہو سکے۔"],
+      ["OHV اور OHC میں فرق؟","OHV میں کیم بلاک میں اور پش راڈ استعمال ہوتا ہے؛ OHC میں کیم ہیڈ میں ہوتی ہے۔"]],
+  flash:[["سوال: والو بند کون کرتا ہے؟","والو اسپرنگ۔"],
+         ["سوال: کلیئرنس بہت کم ہو تو؟","والو پوری طرح بند نہیں ہوگا، کمپریشن لیک اور والو جل سکتا ہے۔"],
+         ["سوال: ٹائمنگ بیلٹ ٹوٹنے کا خطرہ؟","کچھ انجنوں میں پسٹن والو سے ٹکرا کر بڑا نقصان کرتا ہے۔"]],
+  quiz:[["کیم شافٹ کی رفتار کرینک شافٹ کے مقابلے میں؟",["برابر","آدھی","دوگنی","چار گنا"],1,"ہر والو دو چکروں میں ایک بار کھلتا ہے، اس لیے کیم آدھی رفتار پر گھومتی ہے۔"],
+        ["والو کو بند کون کرتا ہے؟",["راکر آرم","اسپرنگ","پش راڈ","کیم"],1,"کیم گزرتے ہی اسپرنگ والو بند کر دیتا ہے۔"],
+        ["OHC کا مطلب ہے؟",["کیم بلاک میں","کیم ہیڈ میں","کوئی کیم نہیں","دو کرینک"],1,"Overhead Camshaft — کیم شافٹ سلنڈر ہیڈ میں ہوتی ہے۔"],
+        ["والو کلیئرنس زیادہ ہونے کی علامت؟",["کھٹ کھٹ آواز","نیلا دھواں","آئل لیک","بریک نرم"],0,"زیادہ گیپ سے ٹیپٹ آواز آتی ہے اور والو کم کھلتا ہے۔"]],
+  summary:"کیم شافٹ آدھی رفتار پر گھوم کر ٹیپٹ، پش راڈ اور راکر کے ذریعے والو صحیح وقت پر کھولتی ہے اور اسپرنگ بند کرتا ہے۔ صحیح کلیئرنس اور ٹائمنگ بیلٹ کی بروقت تبدیلی انجن کو خاموش اور طاقتور رکھتی ہے۔"},
+ en:{intro:"Valves must open and close at exactly the right time — that is the valve train's job. Wrong timing means a weak, noisy engine, or one that will not start.",
+  steps:[["Camshaft","The camshaft turns at half crankshaft speed and its cams decide when each valve opens."],
+   ["Tappet / Push Rod","Cam movement travels through tappet and push rod up to the rocker arm (in OHV layout)."],
+   ["Rocker Arm","The rocker arm rocks like a seesaw and presses the valve down to open it."],
+   ["Valve & Spring","The open valve lets mixture in or exhaust out; the spring closes it again and seals it."]],
+  facts:[["½","Cam speed = half crank"],["2","Valves per cylinder (typical)"],["0","Wrong timing = weak engine"]],
+  theory:[["How the Valve Train Works","The crankshaft drives the camshaft at half speed through a timing belt/chain/gear, because in four strokes each valve opens once in two revolutions. The cam lobe lifts the tappet, the push rod moves the rocker arm and the rocker presses the valve open; as the cam passes, the spring closes the valve. In an OHC engine the camshaft sits in the head and often acts directly — fewer parts, better for high speed.",
+    ["Cam speed = half crank speed","OHV: push rods; OHC: cam in head","Timing belt/chain keeps time"]],
+   ["Valve Clearance and Timing","A small gap (clearance) is kept between valve and rocker so the valve still closes fully when hot and expanded. Too much clearance: tapping noise and less opening. Too little: valve will not close, compression leaks and the valve can burn. Hydraulic tappets adjust themselves. If a timing belt breaks, in some engines the piston hits the valves and causes major damage.",
+    ["Too much = noise; too little = leak/burn","Hydraulic tappets self-adjust","Replace the belt on time"]]],
+  field:["Replace the timing belt at the specified kilometres; breakage costs far more than the belt.","Measure valve clearance with a feeler gauge, engine hot/cold as the manual says.","Top-end tapping? Check oil level first; low oil makes tappets noisy.","Never turn the engine without timing marks aligned, especially after removing the belt."],
+  board:["Camshaft turns at half crankshaft speed.","Order: Cam → Tappet → Push Rod → Rocker → Valve → Spring closes it.","OHC: cam in head; OHV: push rods used.","Wrong clearance causes noise, leakage or burnt valve."],
+  qa:[["Why does the camshaft turn at half speed?","In four strokes each valve opens once in two crank revolutions."],
+      ["Why is valve clearance kept?","So the valve can close fully despite heat expansion."],
+      ["OHV vs OHC difference?","OHV has the cam in the block with push rods; OHC has the cam in the head."]],
+  flash:[["Q: What closes the valve?","The valve spring."],
+         ["Q: Clearance too small?","Valve will not close fully; compression leaks and valve may burn."],
+         ["Q: Danger of a broken timing belt?","In some engines the piston hits the valves, causing major damage."]],
+  quiz:[["Camshaft speed compared with crankshaft?",["Equal","Half","Double","Four times"],1,"Each valve opens once in two revolutions, so the cam turns at half speed."],
+        ["What closes the valve?",["Rocker arm","Spring","Push rod","Cam"],1,"As the cam passes, the spring closes the valve."],
+        ["OHC means?",["Cam in block","Cam in head","No cam","Two cranks"],1,"Overhead Camshaft — the camshaft is in the cylinder head."],
+        ["Sign of excessive valve clearance?",["Tapping noise","Blue smoke","Oil leak","Soft brakes"],0,"Excess gap causes tappet noise and less valve opening."]],
+  summary:"The camshaft turns at half speed and opens valves at the right time through tappet, push rod and rocker; the spring closes them. Correct clearance and timely belt replacement keep the engine quiet and powerful."}},
+6:{icon:"🗂️",visual:"tree",
+ ur:{intro:"انجن کئی طرح کے ہوتے ہیں۔ درجہ بندی یاد ہو تو کسی بھی انجن کو دیکھ کر فوراً سمجھ آ جاتا ہے کہ یہ کیسے چلے گا اور اس کی دیکھ بھال کیا ہوگی۔",
+  steps:[["فیول کے لحاظ سے","پیٹرول (اسپارک اگنیشن) اور ڈیزل (کمپریشن اگنیشن) — سب سے بنیادی تقسیم یہی ہے۔"],
+   ["اسٹروک کے لحاظ سے","چار اسٹروک (گاڑی، ٹریکٹر) اور دو اسٹروک (پرانے چھوٹے انجن، کچھ موٹر سائیکل)۔"],
+   ["سلنڈر کی ترتیب","ان لائن، V، فلیٹ (مقابل) اور ریڈیل — سلنڈر لگانے کے انداز سے انجن کی شکل اور توازن بدلتا ہے۔"],
+   ["کولنگ اور استعمال","ایئر کولڈ (موٹر سائیکل) یا واٹر کولڈ (گاڑی)؛ استعمال کے لحاظ سے گاڑی، ٹریکٹر، جنریٹر، میرین انجن۔"]],
+  facts:[["2","فیول: پیٹرول/ڈیزل"],["2/4","اسٹروک کی اقسام"],["V6/V8","مشہور ترتیبیں"]],
+  theory:[["بنیادی درجہ بندی","انجن کو فیول (پیٹرول/ڈیزل)، اسٹروک (دو/چار)، اگنیشن (اسپارک/کمپریشن)، کولنگ (ہوا/پانی) اور سلنڈر ترتیب (ان لائن، V، فلیٹ) سے تقسیم کیا جاتا ہے۔ گاڑیوں میں عام طور پر چار اسٹروک، واٹر کولڈ، ان لائن یا V انجن ہوتا ہے؛ موٹر سائیکل میں اکثر ایک سلنڈر ایئر کولڈ؛ ٹریکٹر میں ڈیزل انجن کیونکہ ٹارک زیادہ اور فیول کم لگتا ہے۔",
+    ["فیول: پیٹرول / ڈیزل","کولنگ: ایئر / واٹر","ترتیب: ان لائن / V / فلیٹ"]],
+   ["کون سا انجن کہاں؟","چھوٹی گاڑی میں ان لائن 3/4 سلنڈر سستا اور ہموار؛ بڑی گاڑی میں V6/V8 زیادہ طاقت مگر مہنگا۔ ڈیزل بھاری کام اور لمبے سفر کے لیے، پیٹرول ہلکی اور تیز رفتار کے لیے موزوں۔ ہائبرڈ میں انجن کے ساتھ موٹر، اور EV میں انجن ہی نہیں — درجہ بندی وقت کے ساتھ بڑھ رہی ہے، اس لیے بنیاد مضبوط رکھیں۔",
+    ["ٹریکٹر/ٹرک: ڈیزل، زیادہ ٹارک","موٹر سائیکل: ایک سلنڈر، ایئر کولڈ","ہائبرڈ/EV: نیا دور"]]],
+  field:["انجن دیکھ کر پہلے فیول اور کولنگ پہچانیں؛ غلط فیول ڈالنا مہنگا نقصان ہے۔","ڈیزل گاڑی میں پیٹرول چلا جائے تو اسٹارٹ نہ کریں، ٹینک خالی کروائیں۔","ایئر کولڈ انجن کے فنز (fins) پر مٹی جمی ہو تو گرمی بڑھے گی؛ صاف رکھیں۔","V انجن میں دو ہیڈ ہوتے ہیں؛ مرمت اور پرزے ان لائن سے مہنگے پڑتے ہیں۔"],
+  board:["درجہ بندی: فیول، اسٹروک، اگنیشن، کولنگ، سلنڈر ترتیب۔","پیٹرول = اسپارک اگنیشن؛ ڈیزل = کمپریشن اگنیشن۔","ان لائن، V اور فلیٹ سلنڈر ترتیب کی مشہور شکلیں ہیں۔","ٹریکٹر میں ڈیزل: زیادہ ٹارک، کم فیول۔"],
+  qa:[["انجن کی درجہ بندی کن بنیادوں پر ہوتی ہے؟","فیول، اسٹروک، اگنیشن، کولنگ اور سلنڈر ترتیب کی بنیاد پر۔"],
+      ["ٹریکٹر میں ڈیزل انجن کیوں؟","زیادہ ٹارک اور کم فیول خرچ کی وجہ سے بھاری کام کے لیے موزوں ہے۔"],
+      ["ایئر کولڈ اور واٹر کولڈ میں فرق؟","ایئر کولڈ ہوا اور فنز سے، واٹر کولڈ کولنٹ اور ریڈی ایٹر سے ٹھنڈا ہوتا ہے۔"]],
+  flash:[["سوال: V8 کا مطلب؟","آٹھ سلنڈر V شکل میں لگے ہوئے۔"],
+         ["سوال: موٹر سائیکل انجن عام طور پر؟","ایک سلنڈر، چار اسٹروک، ایئر کولڈ۔"],
+         ["سوال: ڈیزل میں پیٹرول پڑ جائے تو؟","اسٹارٹ نہ کریں؛ ٹینک خالی کر کے نظام صاف کروائیں۔"]],
+  quiz:[["پیٹرول انجن کس اگنیشن پر چلتا ہے؟",["کمپریشن","اسپارک","بھاپ","بیٹری گرمی"],1,"پیٹرول انجن اسپارک پلگ کی چنگاری سے جلتا ہے۔"],
+        ["V6 انجن میں سلنڈر کتنے اور کیسے لگے ہیں؟",["6، ایک لائن میں","6، V شکل میں","8، V شکل میں","4، فلیٹ"],1,"V6 یعنی چھ سلنڈر دو قطاروں میں V شکل بناتے ہیں۔"],
+        ["ٹریکٹر کے لیے موزوں انجن؟",["پیٹرول دو اسٹروک","ڈیزل چار اسٹروک","بھاپ انجن","کوئی نہیں"],1,"ڈیزل زیادہ ٹارک اور کم فیول دیتا ہے۔"],
+        ["موٹر سائیکل انجن عام طور پر ہوتا ہے؟",["واٹر کولڈ V8","ایئر کولڈ ایک سلنڈر","ڈیزل چھ سلنڈر","بھاپ"],1,"اکثر موٹر سائیکل ایک سلنڈر ایئر کولڈ ہوتی ہیں۔"]],
+  summary:"انجن فیول، اسٹروک، اگنیشن، کولنگ اور سلنڈر ترتیب سے تقسیم ہوتے ہیں۔ پیٹرول اسپارک سے، ڈیزل کمپریشن سے جلتا ہے؛ گاڑی میں ان لائن/V، ٹریکٹر میں ڈیزل اور موٹر سائیکل میں ایئر کولڈ ایک سلنڈر عام ہے۔"},
+ en:{intro:"Engines come in many kinds. Learn the classification and you can look at any engine and immediately understand how it runs and what care it needs.",
+  steps:[["By Fuel","Petrol (spark ignition) and diesel (compression ignition) — the most basic division."],
+   ["By Strokes","Four-stroke (cars, tractors) and two-stroke (older small engines, some motorcycles)."],
+   ["Cylinder Arrangement","In-line, V, flat (opposed) and radial — arrangement changes engine shape and balance."],
+   ["Cooling & Use","Air-cooled (motorcycle) or water-cooled (car); by use: car, tractor, generator, marine engines."]],
+  facts:[["2","Fuels: petrol/diesel"],["2/4","Stroke types"],["V6/V8","Famous layouts"]],
+  theory:[["Basic Classification","Engines are classified by fuel (petrol/diesel), strokes (two/four), ignition (spark/compression), cooling (air/water) and cylinder arrangement (in-line, V, flat). Cars usually have four-stroke, water-cooled, in-line or V engines; motorcycles often a single-cylinder air-cooled engine; tractors use diesel because torque is high and fuel use low.",
+    ["Fuel: petrol / diesel","Cooling: air / water","Layout: in-line / V / flat"]],
+   ["Which Engine Where?","Small cars use in-line 3/4 cylinders — cheap and smooth; big cars use V6/V8 — more power but costly. Diesel suits heavy work and long journeys, petrol suits light, fast use. Hybrids add a motor to the engine and EVs have no engine — classification keeps growing, so keep the basics strong.",
+    ["Tractor/truck: diesel, high torque","Motorcycle: single cylinder, air-cooled","Hybrid/EV: the new era"]]],
+  field:["Identify fuel and cooling first; wrong fuel is expensive damage.","Petrol in a diesel vehicle? Do not start it; drain the tank.","Dirt on air-cooled fins raises temperature; keep them clean.","A V engine has two heads; repairs and parts cost more than in-line."],
+  board:["Classification: fuel, strokes, ignition, cooling, cylinder layout.","Petrol = spark ignition; diesel = compression ignition.","In-line, V and flat are famous cylinder layouts.","Tractor diesel: high torque, low fuel use."],
+  qa:[["On what bases are engines classified?","Fuel, strokes, ignition, cooling and cylinder arrangement."],
+      ["Why diesel in a tractor?","High torque and low fuel consumption suit heavy work."],
+      ["Air-cooled vs water-cooled?","Air-cooled uses air and fins; water-cooled uses coolant and a radiator."]],
+  flash:[["Q: Meaning of V8?","Eight cylinders arranged in a V shape."],
+         ["Q: Typical motorcycle engine?","Single cylinder, four-stroke, air-cooled."],
+         ["Q: Petrol poured into diesel?","Do not start; drain the tank and clean the system."]],
+  quiz:[["Petrol engine ignition type?",["Compression","Spark","Steam","Battery heat"],1,"Petrol ignites by the spark plug's spark."],
+        ["V6 cylinders: how many and how arranged?",["6, in a line","6, in V shape","8, in V shape","4, flat"],1,"V6 means six cylinders in two banks forming a V."],
+        ["Suitable tractor engine?",["Petrol two-stroke","Diesel four-stroke","Steam engine","None"],1,"Diesel gives high torque and low fuel use."],
+        ["Motorcycle engine usually is?",["Water-cooled V8","Air-cooled single cylinder","Diesel six cylinder","Steam"],1,"Most motorcycles are single-cylinder air-cooled."]],
+  summary:"Engines are classified by fuel, strokes, ignition, cooling and cylinder layout. Petrol ignites by spark, diesel by compression; cars use in-line/V, tractors diesel and motorcycles air-cooled single cylinders."}}
+,7:{icon:"⭕",visual:"bearing",
+ ur:{intro:"کرینک شافٹ ہزاروں چکر فی منٹ گھومتی ہے مگر رگڑ سے جلتی نہیں — یہ بیئرنگ اور آئل کی فلم کا کمال ہے۔ بیئرنگ خراب ہو تو انجن کی سب سے مہنگی آواز آتی ہے: ناکنگ۔",
+  steps:[["مین بیئرنگ — Main Bearing","کرینک شافٹ کو بلاک میں سہارا دیتا ہے؛ آئل کی پتلی فلم پر شافٹ تیرتی ہوئی گھومتی ہے۔"],
+   ["بگ اینڈ بیئرنگ","کنیکٹنگ راڈ کے نچلے سرے میں ہوتا ہے اور پسٹن کا سارا زور کرینک پن پر منتقل کرتا ہے۔"],
+   ["بیئرنگ شیل اور کلیئرنس","دو آدھے شیل لگتے ہیں؛ شافٹ اور شیل کے درمیان معمولی گیپ (آئل کلیئرنس) آئل فلم کے لیے ضروری ہے۔"],
+   ["بال / رولر بیئرنگ","پانی کے پمپ، الٹرنیٹر اور پہیوں میں بال یا رولر بیئرنگ کم رگڑ سے گھومتے ہیں۔"]],
+  facts:[["0","رگڑ آئل فلم پر"],["µm","کلیئرنس کی اکائی"],["⚠","ناکنگ = خطرہ"]],
+  theory:[["پلین بیئرنگ اور آئل فلم","انجن کے مین اور بگ اینڈ بیئرنگ پلین (جرنل) قسم کے ہوتے ہیں: نرم دھات کی تہہ والے شیل اور شافٹ کے درمیان دباؤ والا آئل فلم بناتا ہے، اس لیے دھات دھات سے نہیں رگڑتی۔ کیم شافٹ بیئرنگ بھی اسی اصول پر ہیں۔ تھرسٹ بیئرنگ کرینک شافٹ کو آگے پیچھے حرکت سے روکتا ہے۔",
+    ["مین بیئرنگ: کرینک کو سہارا","بگ اینڈ: راڈ کا زور منتقل","تھرسٹ: آگے پیچھے حرکت روکنا"]],
+   ["خرابی کی وجوہات","آئل کم، گندا یا غلط گریڈ ہو تو فلم ٹوٹتی ہے اور بیئرنگ گھس جاتا ہے؛ کلیئرنس بڑھنے سے ناکنگ آواز اور آئل پریشر کم ہو جاتا ہے۔ زیادہ گرمی، اوور لوڈ اور گندگی بھی بیئرنگ ختم کرتے ہیں۔ پلاسٹی گیج سے کلیئرنس ناپا جاتا ہے اور شیل ہمیشہ جوڑے میں، صحیح سائز کے لگتے ہیں۔",
+    ["گندا/کم آئل = بیئرنگ کی موت","ناکنگ + کم آئل پریشر = کلیئرنس زیادہ","شیل جوڑے میں بدلیں"]]],
+  field:["آئل پریشر وارننگ لائٹ جلے تو انجن فوراً بند کریں؛ چلانا بیئرنگ ختم کر دے گا۔","آئل اور فلٹر وقت پر بدلیں — بیئرنگ کی زندگی اسی پر ہے۔","انجن کھولیں تو شیل پر خراش/رنگ دیکھیں؛ تانبے کا رنگ نظر آئے تو شیل ختم ہے۔","نئے شیل لگاتے وقت صفائی اور ٹارک کا خاص خیال رکھیں؛ ایک ذرہ بھی نقصان کر سکتا ہے۔"],
+  board:["مین، بگ اینڈ، کیم اور تھرسٹ بیئرنگ کے کام الگ الگ یاد کریں۔","آئل فلم دھات کو دھات سے رگڑنے سے بچاتی ہے۔","کلیئرنس زیادہ = ناکنگ + آئل پریشر کم۔","خرابی کی بڑی وجہ: کم/گندا آئل اور زیادہ گرمی۔"],
+  qa:[["آئل فلم کا کام کیا ہے؟","شافٹ اور بیئرنگ کے درمیان تہہ بنا کر رگڑ اور گھساؤ ختم کرنا۔"],
+      ["بگ اینڈ بیئرنگ کہاں ہوتا ہے؟","کنیکٹنگ راڈ کے نچلے سرے اور کرینک پن کے درمیان۔"],
+      ["ناکنگ آواز کی ایک بڑی وجہ؟","بیئرنگ کلیئرنس بڑھ جانا، اکثر آئل کی کمی یا گندگی سے۔"]],
+  flash:[["سوال: تھرسٹ بیئرنگ کیا روکتا ہے؟","کرینک شافٹ کی آگے پیچھے (axial) حرکت۔"],
+         ["سوال: کلیئرنس کس سے ناپتے ہیں؟","پلاسٹی گیج یا مائیکرو میٹر/بور گیج سے۔"],
+         ["سوال: آئل لائٹ جلے تو پہلا کام؟","انجن فوراً بند کریں اور آئل لیول/پریشر چیک کریں۔"]],
+  quiz:[["کرینک شافٹ کو بلاک میں سہارا کون دیتا ہے؟",["بگ اینڈ بیئرنگ","مین بیئرنگ","تھرسٹ واشر","بال بیئرنگ"],1,"مین بیئرنگ کرینک شافٹ کو بلاک میں تھامتے ہیں۔"],
+        ["بیئرنگ اور شافٹ کے درمیان رگڑ کس سے ختم ہوتی ہے؟",["گریس کی موٹی تہہ","دباؤ والے آئل کی فلم","پانی","ہوا"],1,"آئل فلم پر شافٹ تیرتی ہے، دھات نہیں رگڑتی۔"],
+        ["کلیئرنس بڑھنے کی علامت ہے؟",["ناکنگ اور کم آئل پریشر","بریک نرم","نیلا دھواں ہمیشہ","ہارن بند"],0,"زیادہ گیپ سے آواز آتی اور آئل پریشر گرتا ہے۔"],
+        ["بیئرنگ خرابی کی سب سے عام وجہ؟",["زیادہ ہوا","کم یا گندا آئل","نیا فلٹر","ٹھنڈا موسم"],1,"آئل کم/گندا ہو تو فلم ٹوٹ کر بیئرنگ گھس جاتا ہے۔"]],
+  summary:"مین اور بگ اینڈ بیئرنگ آئل فلم پر کرینک شافٹ کو گھماتے ہیں؛ صحیح کلیئرنس اور صاف آئل ہی ان کی زندگی ہے۔ ناکنگ اور کم آئل پریشر خطرے کی گھنٹی ہیں — فوراً چیک کریں۔"},
+ en:{intro:"The crankshaft spins thousands of times a minute yet does not burn from friction — that is the magic of bearings and the oil film. When a bearing fails, you hear the engine's most expensive sound: knocking.",
+  steps:[["Main Bearing","Supports the crankshaft in the block; the shaft floats and spins on a thin oil film."],
+   ["Big-End Bearing","Sits at the lower end of the connecting rod and transfers all piston force to the crank pin."],
+   ["Bearing Shell & Clearance","Two half shells are fitted; a tiny gap (oil clearance) between shaft and shell is essential for the oil film."],
+   ["Ball / Roller Bearing","Water pump, alternator and wheels use ball or roller bearings for low-friction rotation."]],
+  facts:[["0","Friction on oil film"],["µm","Clearance unit"],["⚠","Knocking = danger"]],
+  theory:[["Plain Bearings and the Oil Film","Main and big-end bearings are plain (journal) type: pressurised oil forms a film between the soft-metal shell and the shaft, so metal never rubs metal. Camshaft bearings work the same way. The thrust bearing stops the crankshaft moving forward and backward.",
+    ["Main bearing: supports crank","Big-end: transfers rod force","Thrust: stops axial movement"]],
+   ["Causes of Failure","Low, dirty or wrong-grade oil breaks the film and the bearing wears; growing clearance causes knocking and low oil pressure. Overheating, overload and dirt also destroy bearings. Clearance is measured with plastigauge and shells are always fitted in pairs of the correct size.",
+    ["Dirty/low oil = bearing death","Knocking + low pressure = excess clearance","Replace shells in pairs"]]],
+  field:["Oil pressure warning light on? Stop the engine at once; driving destroys bearings.","Change oil and filter on time — bearing life depends on it.","Inspect shells for scoring/colour; copper showing means the shell is finished.","Cleanliness and torque matter when fitting new shells; one particle can damage."],
+  board:["Learn main, big-end, cam and thrust bearing jobs separately.","Oil film prevents metal-to-metal rubbing.","Excess clearance = knocking + low oil pressure.","Main failure causes: low/dirty oil and overheating."],
+  qa:[["Job of the oil film?","Forms a layer between shaft and bearing, ending friction and wear."],
+      ["Where is the big-end bearing?","Between the connecting rod's lower end and the crank pin."],
+      ["One major cause of knocking?","Increased bearing clearance, often from low or dirty oil."]],
+  flash:[["Q: What does the thrust bearing stop?","Forward-backward (axial) movement of the crankshaft."],
+         ["Q: How is clearance measured?","With plastigauge or micrometer/bore gauge."],
+         ["Q: Oil light on — first action?","Stop the engine immediately and check oil level/pressure."]],
+  quiz:[["What supports the crankshaft in the block?",["Big-end bearing","Main bearing","Thrust washer","Ball bearing"],1,"Main bearings hold the crankshaft in the block."],
+        ["What ends friction between bearing and shaft?",["Thick grease layer","Pressurised oil film","Water","Air"],1,"The shaft floats on the oil film; metal does not rub."],
+        ["Sign of increased clearance?",["Knocking and low oil pressure","Soft brakes","Always blue smoke","Horn stops"],0,"Excess gap makes noise and drops oil pressure."],
+        ["Most common bearing failure cause?",["Too much air","Low or dirty oil","New filter","Cold weather"],1,"Low/dirty oil breaks the film and wears the bearing."]],
+  summary:"Main and big-end bearings spin the crankshaft on an oil film; correct clearance and clean oil are their life. Knocking and low oil pressure are alarm bells — check immediately."}},
+8:{icon:"🌬️",visual:"flow",
+ ur:{intro:"انجن سانس لیتا ہے: صاف ہوا اندر آئے تو طاقت اور فیول کی بچت دونوں بہتر۔ انٹیک سسٹم میں رکاوٹ ہو تو انجن گھٹ کر رہ جاتا ہے۔",
+  steps:[["ایئر فلٹر — Air Filter","ہوا پہلے فلٹر سے گزرتی ہے؛ مٹی اور ذرے رک جاتے ہیں تاکہ سلنڈر اور رنگ محفوظ رہیں۔"],
+   ["تھروٹل / کاربوریٹر","پیٹرول انجن میں تھروٹل والو ہوا کی مقدار کنٹرول کرتا ہے؛ کاربوریٹر میں ہوا کے ساتھ فیول ملتا ہے، EFI میں انجیکٹر بعد میں دیتا ہے۔"],
+   ["انٹیک مینی فولڈ","مینی فولڈ ہوا/مرکب کو تمام سلنڈروں میں برابر تقسیم کرتا ہے۔"],
+   ["انٹیک والو — سلنڈر","انٹیک والو کھلتا ہے اور پسٹن کی نیچے حرکت ہوا کو سلنڈر میں کھینچ لیتی ہے۔"]],
+  facts:[["1","فلٹر = انجن کی حفاظت"],["14.7:1","ہوا:فیول تناسب (پیٹرول)"],["Turbo","زیادہ ہوا = زیادہ طاقت"]],
+  theory:[["انٹیک سسٹم کا راستہ","ہوا ایئر فلٹر سے صاف ہو کر تھروٹل باڈی/کاربوریٹر، پھر انٹیک مینی فولڈ سے ہوتی ہوئی انٹیک والو کے راستے سلنڈر میں جاتی ہے۔ پیٹرول انجن میں ہوا کی مقدار تھروٹل سے کنٹرول ہوتی ہے اور فیول اسی حساب سے ملتا ہے؛ ڈیزل میں ہوا آزاد آتی ہے اور طاقت فیول کی مقدار سے کنٹرول ہوتی ہے۔ ٹربو چارجر ایگزاسٹ کی طاقت سے ہوا دبا کر زیادہ مقدار اندر بھیجتا ہے، اس لیے چھوٹا انجن بڑی طاقت دیتا ہے۔",
+    ["راستہ: فلٹر → تھروٹل → مینی فولڈ → والو","ڈیزل: ہوا آزاد، فیول کنٹرول","ٹربو: دبی ہوئی زیادہ ہوا"]],
+   ["خرابیاں اور اثرات","بند ایئر فلٹر سے طاقت کم، فیول زیادہ اور کالا دھواں آ سکتا ہے۔ انٹیک میں لیک ہو تو EFI انجن کی آئیڈل رفتار بگڑتی ہے۔ فلٹر کے بغیر چلانا سلنڈر اور رنگ جلدی گھسا دیتا ہے، خاص کر گرد آلود علاقوں میں۔ مینی فولڈ گیسکٹ لیک بھی مرکب بگاڑ دیتی ہے۔",
+    ["بند فلٹر = کم طاقت، زیادہ فیول","لیک = آئیڈل بے قابو","بغیر فلٹر = انجن کی تباہی"]]],
+  field:["ایئر فلٹر مقررہ وقفے پر بدلیں؛ گرد والے علاقے میں جلدی چیک کریں۔","فلٹر کو تیز ہوا سے اڑا کر دوبارہ لگانا عارضی ہے؛ خراب ہو تو نیا لگائیں۔","انٹیک پائپ کے کلیمپ اور ربڑ چیک کریں؛ دراڑ سے مٹی اندر جاتی ہے۔","ٹربو انجن میں آئل وقت پر بدلیں؛ ٹربو آئل پر ہی زندہ ہے۔"],
+  board:["راستہ: Air Filter → Throttle/Carburetor → Manifold → Intake Valve → Cylinder۔","پیٹرول میں ہوا تھروٹل سے، ڈیزل میں طاقت فیول سے کنٹرول ہوتی ہے۔","ٹربو چارجر ہوا دبا کر طاقت بڑھاتا ہے۔","بند فلٹر: کم طاقت، زیادہ فیول، کالا دھواں۔"],
+  qa:[["ایئر فلٹر کیوں ضروری ہے؟","مٹی اور ذرے روک کر سلنڈر، رنگ اور والو کو گھساؤ سے بچاتا ہے۔"],
+      ["ٹربو چارجر کیا کرتا ہے؟","ایگزاسٹ گیس کی طاقت سے ہوا دبا کر سلنڈر میں زیادہ ہوا بھیجتا ہے، طاقت بڑھتی ہے۔"],
+      ["انٹیک مینی فولڈ کا کام؟","ہوا/مرکب کو تمام سلنڈروں میں برابر تقسیم کرنا۔"]],
+  flash:[["سوال: بند فلٹر کی علامات؟","طاقت کم، فیول زیادہ، کالا دھواں۔"],
+         ["سوال: ڈیزل میں تھروٹل کیوں نہیں ہوتا عام طور پر؟","ہوا آزاد آتی ہے؛ طاقت فیول کی مقدار سے کنٹرول ہوتی ہے۔"],
+         ["سوال: ہوا:فیول مثالی تناسب پیٹرول میں؟","تقریباً 14.7:1۔"]],
+  quiz:[["ہوا سب سے پہلے کس سے گزرتی ہے؟",["مینی فولڈ","ایئر فلٹر","والو","مفلر"],1,"ایئر فلٹر مٹی روک کر صاف ہوا آگے بھیجتا ہے۔"],
+        ["ٹربو چارجر کس سے چلتا ہے؟",["بیٹری","ایگزاسٹ گیس","پانی","بیلٹ ہمیشہ"],1,"ایگزاسٹ گیس ٹربائن گھماتی ہے جو ہوا دباتی ہے۔"],
+        ["بند ایئر فلٹر کا اثر؟",["طاقت زیادہ","طاقت کم، فیول زیادہ","بریک بہتر","کچھ نہیں"],1,"ہوا کم ملنے سے مرکب بگڑتا اور طاقت گھٹتی ہے۔"],
+        ["مینی فولڈ کا کام ہے؟",["دھواں نکالنا","ہوا سلنڈروں میں تقسیم کرنا","آئل صاف کرنا","اسپارک دینا"],1,"مینی فولڈ ہر سلنڈر تک ہوا/مرکب پہنچاتا ہے۔"]],
+  summary:"صاف ہوا فلٹر، تھروٹل اور مینی فولڈ سے ہو کر سلنڈر میں جاتی ہے۔ فلٹر بند ہو تو انجن گھٹتا ہے؛ ٹربو ہوا دبا کر طاقت بڑھاتا ہے۔ فلٹر کی حفاظت انجن کی حفاظت ہے۔"},
+ en:{intro:"The engine breathes: clean air in means better power and fuel economy. Block the intake and the engine suffocates.",
+  steps:[["Air Filter","Air first passes the filter; dust and particles are stopped to protect cylinder and rings."],
+   ["Throttle / Carburetor","In petrol engines the throttle valve controls air quantity; a carburetor mixes fuel with air, EFI injects it later."],
+   ["Intake Manifold","The manifold distributes air/mixture equally to all cylinders."],
+   ["Intake Valve → Cylinder","The intake valve opens and the piston's downward movement draws air into the cylinder."]],
+  facts:[["1","Filter = engine protection"],["14.7:1","Air:fuel ratio (petrol)"],["Turbo","More air = more power"]],
+  theory:[["The Intake Path","Air is cleaned by the filter, passes the throttle body/carburetor, then the intake manifold, and enters the cylinder through the intake valve. In petrol engines air quantity is controlled by the throttle and fuel follows; in diesel air enters freely and power is controlled by fuel quantity. A turbocharger uses exhaust energy to compress air and push more in, so a small engine makes big power.",
+    ["Path: Filter → Throttle → Manifold → Valve","Diesel: free air, fuel controlled","Turbo: compressed extra air"]],
+   ["Faults and Effects","A clogged air filter reduces power, raises fuel use and can cause black smoke. An intake leak upsets idle speed in EFI engines. Running without a filter wears cylinder and rings quickly, especially in dusty areas. A leaking manifold gasket also disturbs the mixture.",
+    ["Clogged filter = low power, high fuel","Leak = unstable idle","No filter = engine destruction"]]],
+  field:["Replace the air filter at the set interval; check sooner in dusty areas.","Blowing out a filter is temporary; if damaged, fit a new one.","Check intake pipe clamps and rubber; cracks let dust in.","In turbo engines change oil on time; the turbo lives on oil."],
+  board:["Path: Air Filter → Throttle/Carburetor → Manifold → Intake Valve → Cylinder.","Petrol: air by throttle; diesel: power by fuel quantity.","Turbocharger compresses air to raise power.","Clogged filter: low power, high fuel, black smoke."],
+  qa:[["Why is the air filter essential?","It stops dust and particles, protecting cylinder, rings and valves from wear."],
+      ["What does a turbocharger do?","Uses exhaust gas energy to compress air into the cylinder, raising power."],
+      ["Job of the intake manifold?","Distributes air/mixture equally to all cylinders."]],
+  flash:[["Q: Signs of a clogged filter?","Low power, high fuel use, black smoke."],
+         ["Q: Why usually no throttle in diesel?","Air enters freely; power is controlled by fuel quantity."],
+         ["Q: Ideal petrol air:fuel ratio?","About 14.7:1."]],
+  quiz:[["Air first passes through?",["Manifold","Air filter","Valve","Muffler"],1,"The air filter stops dust and sends clean air onward."],
+        ["Turbocharger is driven by?",["Battery","Exhaust gas","Water","Always a belt"],1,"Exhaust gas spins the turbine that compresses air."],
+        ["Effect of a clogged air filter?",["More power","Less power, more fuel","Better brakes","Nothing"],1,"Less air disturbs the mixture and cuts power."],
+        ["Manifold's job is?",["Removing smoke","Distributing air to cylinders","Cleaning oil","Giving spark"],1,"The manifold delivers air/mixture to each cylinder."]],
+  summary:"Clean air travels through filter, throttle and manifold into the cylinder. A clogged filter suffocates the engine; a turbo compresses air for power. Protecting the filter protects the engine."}},
+9:{icon:"💨",visual:"flow",
+ ur:{intro:"جلی ہوئی گیسوں کو خاموشی اور صفائی سے باہر نکالنا ایگزاسٹ سسٹم کا کام ہے۔ رکاوٹ ہو تو انجن کی سانس رکتی اور طاقت گرتی ہے۔",
+  steps:[["ایگزاسٹ مینی فولڈ","ہر سلنڈر کی گرم گیسیں مینی فولڈ میں جمع ہو کر ایک راستے میں آتی ہیں۔"],
+   ["کیٹالیٹک کنورٹر","کنورٹر نقصان دہ گیسوں کو کم نقصان دہ گیسوں میں بدلتا ہے؛ یہ بہت گرم ہوتا ہے۔"],
+   ["مفلر / سائلنسر","مفلر آواز کم کرتا ہے؛ اندر کے خانے گیس کی لہروں کو توڑ کر شور گھٹاتے ہیں۔"],
+   ["ٹیل پائپ","آخری پائپ گیسیں گاڑی کے پیچھے باہر نکالتا ہے؛ دھواں دیکھ کر انجن کی حالت سمجھ آتی ہے۔"]],
+  facts:[["CO","خاموش قاتل گیس"],["3","دھواں رنگ: کالا/نیلا/سفید"],["⚠","بند ایگزاسٹ = کم طاقت"]],
+  theory:[["ایگزاسٹ کا راستہ اور بیک پریشر","گیسیں ایگزاسٹ والو سے مینی فولڈ، ڈاؤن پائپ، کیٹالیٹک کنورٹر اور مفلر سے ہو کر ٹیل پائپ سے نکلتی ہیں۔ راستے میں معمولی بیک پریشر نظام کا حصہ ہے مگر زیادہ رکاوٹ (بند کنورٹر/مفلر) طاقت گھٹا، فیول بڑھا اور انجن گرم کر دیتی ہے۔ اچھا ایگزاسٹ ڈیزائن گیسوں کو تیزی سے نکال کر اگلے انٹیک کے لیے جگہ بناتا ہے (scavenging)۔",
+    ["راستہ: مینی فولڈ → کنورٹر → مفلر → ٹیل پائپ","زیادہ بیک پریشر = کم طاقت","کنورٹر گیس صاف کرتا ہے"]],
+   ["دھویں کے رنگ اور حفاظت","کالا دھواں: فیول زیادہ/ہوا کم۔ نیلا: آئل جل رہا ہے۔ سفید گاڑھا: کولنٹ جل رہا ہے (ہیڈ گیسکٹ شبہ)۔ ایگزاسٹ میں کاربن مونو آکسائیڈ (CO) بے رنگ بے بو اور جان لیوا ہے — بند گیراج میں انجن کبھی نہ چلائیں۔ ایگزاسٹ لیک سے آواز، بو اور زہریلی گیس کیبن میں آ سکتی ہے۔",
+    ["کالا: فیول زیادہ؛ نیلا: آئل؛ سفید: کولنٹ","CO جان لیوا — بند جگہ میں انجن نہ چلائیں","لیک فوراً ٹھیک کروائیں"]]],
+  field:["بند گیراج/کمرے میں انجن ہرگز نہ چلائیں؛ CO خاموشی سے مار دیتی ہے۔","گرم ایگزاسٹ کو ہاتھ نہ لگائیں؛ کنورٹر بہت زیادہ گرم ہوتا ہے۔","گاڑی کے نیچے خشک گھاس/کاغذ پر کھڑی نہ کریں؛ گرم کنورٹر آگ لگا سکتا ہے۔","مفلر میں زنگ اور سوراخ دیکھیں؛ آواز بڑھے تو لیک تلاش کریں۔"],
+  board:["راستہ: Manifold → Catalytic Converter → Muffler → Tail Pipe۔","مفلر آواز کم، کنورٹر گیس صاف کرتا ہے۔","بند ایگزاسٹ: کم طاقت، زیادہ فیول، زیادہ گرمی۔","دھواں: کالا فیول، نیلا آئل، سفید کولنٹ۔"],
+  qa:[["مفلر اور کنورٹر میں فرق؟","مفلر آواز کم کرتا ہے؛ کیٹالیٹک کنورٹر نقصان دہ گیسوں کو صاف کرتا ہے۔"],
+      ["نیلا دھواں کیا بتاتا ہے؟","انجن آئل کمبشن چیمبر میں جل رہا ہے۔"],
+      ["بیک پریشر زیادہ ہو تو؟","طاقت گھٹتی، فیول بڑھتا اور انجن گرم ہوتا ہے۔"]],
+  flash:[["سوال: کالا دھواں کس کی علامت؟","فیول زیادہ یا ہوا کم — مرکب گاڑھا (rich) ہے۔"],
+         ["سوال: CO کیوں خطرناک ہے؟","بے رنگ، بے بو اور جان لیوا گیس ہے۔"],
+         ["سوال: سفید گاڑھا دھواں؟","کولنٹ جل رہا ہے؛ ہیڈ گیسکٹ چیک کریں۔"]],
+  quiz:[["آواز کم کون کرتا ہے؟",["کنورٹر","مفلر","مینی فولڈ","ٹیل پائپ"],1,"مفلر/سائلنسر گیس کی لہریں توڑ کر شور گھٹاتا ہے۔"],
+        ["نیلا دھواں بتاتا ہے؟",["فیول زیادہ","آئل جل رہا ہے","کولنٹ جل رہا ہے","ہوا کم"],1,"نیلا دھواں آئل جلنے کی نشانی ہے۔"],
+        ["کیٹالیٹک کنورٹر کا کام؟",["آواز بڑھانا","نقصان دہ گیس صاف کرنا","فیول دینا","آئل ٹھنڈا کرنا"],1,"کنورٹر زہریلی گیسوں کو کم نقصان دہ بناتا ہے۔"],
+        ["بند ایگزاسٹ کا اثر؟",["طاقت زیادہ","طاقت کم اور گرمی زیادہ","بریک بہتر","کچھ نہیں"],1,"گیس نہ نکلے تو انجن گھٹتا اور گرم ہوتا ہے۔"]],
+  summary:"ایگزاسٹ گیسیں مینی فولڈ، کنورٹر اور مفلر سے ہو کر نکلتی ہیں۔ مفلر خاموشی، کنورٹر صفائی دیتا ہے؛ دھویں کا رنگ خرابی بتاتا ہے اور CO سے حفاظت سب سے پہلے ہے۔"},
+ en:{intro:"Taking burnt gases out quietly and cleanly is the exhaust system's job. Block it and the engine cannot breathe — power falls.",
+  steps:[["Exhaust Manifold","Hot gases from each cylinder collect in the manifold into one path."],
+   ["Catalytic Converter","The converter changes harmful gases into less harmful ones; it runs very hot."],
+   ["Muffler / Silencer","The muffler reduces noise; internal chambers break gas pulses to cut sound."],
+   ["Tail Pipe","The final pipe sends gases out behind the vehicle; smoke colour reveals engine condition."]],
+  facts:[["CO","Silent killer gas"],["3","Smoke colours: black/blue/white"],["⚠","Blocked exhaust = low power"]],
+  theory:[["Exhaust Path and Back Pressure","Gases travel from exhaust valve through manifold, down pipe, catalytic converter and muffler to the tail pipe. Slight back pressure is normal, but excess restriction (blocked converter/muffler) cuts power, raises fuel use and overheats the engine. Good exhaust design removes gases quickly, making room for the next intake (scavenging).",
+    ["Path: Manifold → Converter → Muffler → Tail Pipe","Excess back pressure = low power","Converter cleans gases"]],
+   ["Smoke Colours and Safety","Black smoke: too much fuel/too little air. Blue: oil burning. Thick white: coolant burning (suspect head gasket). Exhaust carbon monoxide (CO) is colourless, odourless and deadly — never run an engine in a closed garage. Exhaust leaks bring noise, smell and poisonous gas into the cabin.",
+    ["Black: fuel; Blue: oil; White: coolant","CO deadly — never run engine indoors","Fix leaks immediately"]]],
+  field:["Never run an engine in a closed garage/room; CO kills silently.","Do not touch a hot exhaust; the converter gets extremely hot.","Do not park over dry grass/paper; a hot converter can start fire.","Check muffler rust and holes; louder noise means find the leak."],
+  board:["Path: Manifold → Catalytic Converter → Muffler → Tail Pipe.","Muffler reduces noise, converter cleans gases.","Blocked exhaust: low power, high fuel, overheating.","Smoke: black fuel, blue oil, white coolant."],
+  qa:[["Muffler vs converter difference?","Muffler reduces noise; catalytic converter cleans harmful gases."],
+      ["What does blue smoke show?","Engine oil is burning in the combustion chamber."],
+      ["Excess back pressure effect?","Power falls, fuel use rises and engine overheats."]],
+  flash:[["Q: Black smoke indicates?","Too much fuel or too little air — rich mixture."],
+         ["Q: Why is CO dangerous?","Colourless, odourless and deadly gas."],
+         ["Q: Thick white smoke?","Coolant burning; check the head gasket."]],
+  quiz:[["What reduces noise?",["Converter","Muffler","Manifold","Tail pipe"],1,"The muffler/silencer breaks gas pulses to cut noise."],
+        ["Blue smoke shows?",["Too much fuel","Oil burning","Coolant burning","Too little air"],1,"Blue smoke is the sign of oil burning."],
+        ["Catalytic converter's job?",["Raise noise","Clean harmful gases","Supply fuel","Cool oil"],1,"The converter makes poisonous gases less harmful."],
+        ["Blocked exhaust effect?",["More power","Less power, more heat","Better brakes","Nothing"],1,"Trapped gases suffocate and overheat the engine."]],
+  summary:"Exhaust gases leave through manifold, converter and muffler. The muffler gives quiet, the converter cleanliness; smoke colour reveals faults and CO safety comes first."}},
+10:{icon:"🌡️",visual:"loop",
+ ur:{intro:"انجن آگ سے چلتا ہے مگر خود پگھلنا نہیں چاہتا۔ کولنگ سسٹم اضافی گرمی نکال کر انجن کو صحیح درجہ حرارت پر رکھتا ہے — نہ زیادہ گرم، نہ زیادہ ٹھنڈا۔",
+  steps:[["واٹر پمپ — Water Pump","پمپ کولنٹ کو انجن اور ریڈی ایٹر کے درمیان گھماتا رہتا ہے۔"],
+   ["تھرموسٹیٹ — Thermostat","ٹھنڈے انجن میں بند رہ کر جلد گرم کرتا ہے؛ درجہ حرارت بڑھے تو کھل کر کولنٹ ریڈی ایٹر بھیجتا ہے۔"],
+   ["ریڈی ایٹر اور پنکھا","ریڈی ایٹر کی باریک نالیوں سے ہوا گزر کر گرمی لے جاتی ہے؛ پنکھا کھڑی گاڑی میں ہوا کھینچتا ہے۔"],
+   ["کولنٹ اور ہوز پائپ","کولنٹ (پانی + اینٹی فریز) زنگ اور ابال سے بچاتا ہے؛ ہوز پائپ سارے حصے جوڑتے ہیں۔"]],
+  facts:[["90°C","عام آپریٹنگ درجہ حرارت"],["50/50","کولنٹ اور پانی کا تناسب"],["⚠","اوور ہیٹ = فوراً روکیں"]],
+  theory:[["کولنگ کا چکر","کولنٹ انجن کے واٹر جیکٹ سے گرمی لے کر تھرموسٹیٹ کھلنے پر ریڈی ایٹر جاتا ہے، وہاں ہوا سے ٹھنڈا ہو کر پمپ کے ذریعے واپس انجن میں آتا ہے۔ پریشر کیپ نظام میں دباؤ رکھ کر ابال کا درجہ بڑھاتی ہے۔ ایئر کولڈ انجن میں سلنڈر کے فنز اور ہوا ہی گرمی نکالتے ہیں۔ انجن زیادہ ٹھنڈا چلے تو فیول زیادہ اور گھساؤ بھی؛ زیادہ گرم ہو تو ہیڈ گیسکٹ اور پسٹن خراب ہو سکتے ہیں۔",
+    ["چکر: انجن → تھرموسٹیٹ → ریڈی ایٹر → پمپ → انجن","پریشر کیپ ابال روکتی ہے","ایئر کولڈ: فنز + ہوا"]],
+   ["اوور ہیٹنگ کی وجوہات","کولنٹ کم/لیک، بند ریڈی ایٹر، خراب تھرموسٹیٹ یا پمپ، پنکھا نہ چلنا اور ڈھیلی بیلٹ عام وجوہات ہیں۔ درجہ حرارت کی سوئی سرخ میں جائے تو گاڑی روک کر انجن بند کریں؛ گرم ریڈی ایٹر کیپ ہرگز نہ کھولیں، بھاپ جلا سکتی ہے۔ صرف سادہ پانی ڈالنے سے زنگ اور ابال جلد آتا ہے؛ کولنٹ استعمال کریں۔",
+    ["وجوہات: لیک، بند ریڈی ایٹر، تھرموسٹیٹ، پنکھا","گرم کیپ نہ کھولیں — بھاپ کا خطرہ","کولنٹ استعمال کریں، صرف پانی نہیں"]]],
+  field:["کولنٹ لیول ٹھنڈے انجن میں ریزرو ٹینک سے چیک کریں۔","گرم انجن کی ریڈی ایٹر کیپ کبھی نہ کھولیں۔","ہوز پائپ نرم/پھٹے ہوں تو بدل دیں؛ لیک کے نشان (سفید/رنگین تہہ) تلاش کریں۔","اوور ہیٹ ہو تو اے سی بند، ہیٹر آن کر کے کنارے روکیں اور ٹھنڈا ہونے دیں۔"],
+  board:["چکر: Pump → Engine → Thermostat → Radiator → واپس۔","تھرموسٹیٹ انجن جلد گرم اور درجہ برقرار رکھتا ہے۔","پریشر کیپ ابال کا درجہ بڑھاتی ہے۔","اوور ہیٹ وجوہات: کولنٹ کم، لیک، بند ریڈی ایٹر، پنکھا خراب۔"],
+  qa:[["تھرموسٹیٹ کا کام کیا ہے؟","انجن کو جلد آپریٹنگ درجہ حرارت پر لانا اور وہیں برقرار رکھنا۔"],
+      ["پریشر کیپ کیوں ہوتی ہے؟","نظام میں دباؤ رکھ کر کولنٹ کے ابال کا درجہ بڑھانے کے لیے۔"],
+      ["اوور ہیٹ ہو تو پہلا کام؟","محفوظ جگہ روک کر انجن بند کریں اور ٹھنڈا ہونے دیں؛ گرم کیپ نہ کھولیں۔"]],
+  flash:[["سوال: عام آپریٹنگ درجہ حرارت؟","تقریباً 85–95°C۔"],
+         ["سوال: صرف پانی کیوں نہ ڈالیں؟","زنگ لگتا اور ابال جلد آتا ہے؛ کولنٹ حفاظت کرتا ہے۔"],
+         ["سوال: پنکھا کب سب سے ضروری؟","کھڑی گاڑی اور ٹریفک میں، جب قدرتی ہوا نہیں آتی۔"]],
+  quiz:[["کولنٹ کو گھماتا کون ہے؟",["تھرموسٹیٹ","واٹر پمپ","ریڈی ایٹر","پنکھا"],1,"واٹر پمپ کولنٹ کو پورے نظام میں گھماتا ہے۔"],
+        ["تھرموسٹیٹ بند رہ جائے تو؟",["انجن ٹھنڈا رہے گا","انجن اوور ہیٹ ہوگا","بریک خراب","کچھ نہیں"],1,"کولنٹ ریڈی ایٹر نہیں جائے گا، انجن گرم ہو جائے گا۔"],
+        ["گرم ریڈی ایٹر کیپ کھولنا کیسا ہے؟",["محفوظ","خطرناک — بھاپ جلا سکتی ہے","ضروری","کوئی فرق نہیں"],1,"دباؤ والی بھاپ اچانک نکل کر جلا سکتی ہے۔"],
+        ["ریڈی ایٹر گرمی کہاں دیتا ہے؟",["آئل کو","ہوا کو","فیول کو","بیٹری کو"],1,"باریک نالیوں سے گزرتی ہوا گرمی لے جاتی ہے۔"]],
+  summary:"پمپ کولنٹ گھماتا، تھرموسٹیٹ درجہ قابو کرتا اور ریڈی ایٹر گرمی ہوا کو دیتا ہے۔ کولنٹ لیول اور لیک پر نظر رکھیں؛ اوور ہیٹ ہو تو روکیں اور گرم کیپ کبھی نہ کھولیں۔"},
+ en:{intro:"The engine runs on fire but must not melt itself. The cooling system removes extra heat and keeps the engine at the right temperature — neither too hot nor too cold.",
+  steps:[["Water Pump","The pump keeps coolant circulating between engine and radiator."],
+   ["Thermostat","Stays closed in a cold engine for quick warm-up; opens as temperature rises to send coolant to the radiator."],
+   ["Radiator & Fan","Air through the radiator's fine tubes carries heat away; the fan pulls air when stationary."],
+   ["Coolant & Hoses","Coolant (water + antifreeze) prevents rust and boiling; hoses join all parts."]],
+  facts:[["90°C","Normal operating temp"],["50/50","Coolant-water mix"],["⚠","Overheat = stop at once"]],
+  theory:[["The Cooling Cycle","Coolant takes heat from the engine water jacket, passes the open thermostat to the radiator, cools in airflow, and returns via the pump. The pressure cap keeps system pressure and raises boiling point. In air-cooled engines cylinder fins and air remove heat. Running too cold wastes fuel and wears parts; too hot damages head gasket and pistons.",
+    ["Cycle: Engine → Thermostat → Radiator → Pump → Engine","Pressure cap prevents boiling","Air-cooled: fins + air"]],
+   ["Causes of Overheating","Low/leaking coolant, blocked radiator, faulty thermostat or pump, fan not running and loose belt are common causes. If the gauge enters red, stop and switch off; never open a hot radiator cap — steam can scald. Plain water alone causes rust and early boiling; use coolant.",
+    ["Causes: leak, blocked radiator, thermostat, fan","Never open hot cap — steam danger","Use coolant, not plain water"]]],
+  field:["Check coolant level in the reservoir with a cold engine.","Never open the radiator cap of a hot engine.","Replace soft/cracked hoses; look for leak stains.","Overheating: AC off, heater on, pull over and let it cool."],
+  board:["Cycle: Pump → Engine → Thermostat → Radiator → back.","Thermostat warms engine quickly and holds temperature.","Pressure cap raises boiling point.","Overheat causes: low coolant, leak, blocked radiator, faulty fan."],
+  qa:[["Thermostat's job?","Bring the engine quickly to operating temperature and hold it there."],
+      ["Why a pressure cap?","To keep system pressure and raise coolant boiling point."],
+      ["First action on overheating?","Stop safely, switch off, let it cool; do not open the hot cap."]],
+  flash:[["Q: Normal operating temperature?","About 85–95°C."],
+         ["Q: Why not plain water?","Rust and early boiling; coolant protects."],
+         ["Q: Fan most essential when?","Stationary and in traffic, when natural airflow stops."]],
+  quiz:[["What circulates coolant?",["Thermostat","Water pump","Radiator","Fan"],1,"The water pump circulates coolant through the system."],
+        ["Thermostat stuck closed?",["Engine stays cold","Engine overheats","Brakes fail","Nothing"],1,"Coolant cannot reach the radiator, engine overheats."],
+        ["Opening a hot radiator cap is?",["Safe","Dangerous — steam can scald","Necessary","No difference"],1,"Pressurised steam can burst out and burn."],
+        ["Radiator gives heat to?",["Oil","Air","Fuel","Battery"],1,"Air through fine tubes carries heat away."]],
+  summary:"The pump circulates coolant, thermostat controls temperature and radiator gives heat to air. Watch coolant level and leaks; on overheating stop and never open a hot cap."}}
+,11:{icon:"🛢️",visual:"loop",
+ ur:{intro:"آئل انجن کا خون ہے: رگڑ کم کرتا، ٹھنڈا کرتا، صاف کرتا اور سیل میں مدد دیتا ہے۔ آئل رک جائے تو انجن چند منٹ میں ختم ہو سکتا ہے۔",
+  steps:[["آئل سمپ اور اسٹرینر","آئل نیچے سمپ میں جمع ہوتا ہے؛ اسٹرینر بڑی گندگی روک کر پمپ کو صاف آئل دیتا ہے۔"],
+   ["آئل پمپ — Oil Pump","پمپ دباؤ سے آئل پورے انجن میں بھیجتا ہے؛ ریلیف والو زیادہ دباؤ قابو کرتا ہے۔"],
+   ["آئل فلٹر — Oil Filter","فلٹر باریک ذرے روکتا ہے تاکہ بیئرنگ اور جرنل محفوظ رہیں۔"],
+   ["آئل گیلریاں اور بیئرنگ","گیلریوں سے آئل مین/بگ اینڈ بیئرنگ، کیم اور راکر تک پہنچ کر فلم بناتا ہے، پھر واپس سمپ میں گرتا ہے۔"]],
+  facts:[["4","آئل کے کام"],["5W-30","آئل گریڈ کی مثال"],["⚠","آئل لائٹ = انجن بند"]],
+  theory:[["لبریکیشن کا چکر","آئل سمپ سے اسٹرینر، پمپ اور فلٹر سے گزر کر مین گیلری میں جاتا ہے، وہاں سے بیئرنگ، کیم شافٹ اور والو ٹرین تک پہنچتا ہے اور کشش سے واپس سمپ میں آ جاتا ہے۔ آئل کے کام: رگڑ و گھساؤ کم کرنا، گرمی لے جانا، گندگی فلٹر تک لانا، زنگ سے حفاظت اور رنگ سیل میں مدد۔ آئل گریڈ (مثلاً 5W-30) اس کی گاڑھاپن (viscosity) بتاتا ہے؛ مینوئل والا گریڈ استعمال کریں۔",
+    ["چکر: سمپ → پمپ → فلٹر → گیلری → بیئرنگ → سمپ","آئل: رگڑ، گرمی، صفائی، حفاظت","گریڈ مینوئل کے مطابق"]],
+   ["آئل پریشر اور تبدیلی","آئل پریشر کم ہو تو وارننگ لائٹ جلتی ہے: لیول کم، پمپ کمزور، بیئرنگ گھسا یا فلٹر بند ہو سکتا ہے۔ آئل اور فلٹر مقررہ وقفے پر بدلیں؛ پرانا آئل کالا اور پتلا ہو کر حفاظت کھو دیتا ہے۔ ڈپ اسٹک سے لیول ہمیشہ دو نشانوں کے درمیان رکھیں؛ زیادہ آئل بھی نقصان دہ ہے۔",
+    ["کم پریشر: لیول، پمپ، بیئرنگ، فلٹر","آئل+فلٹر وقت پر بدلیں","لیول نشانوں کے درمیان"]]],
+  field:["ڈپ اسٹک ہفتے میں ایک بار، سیدھی جگہ پر چیک کریں۔","آئل لائٹ جلے تو فوراً انجن بند کریں؛ چلانا انجن ختم کر سکتا ہے۔","آئل بدلتے وقت فلٹر بھی بدلیں اور پرانا آئل محفوظ طریقے سے ٹھکانے لگائیں۔","مختلف گریڈ کے آئل ملانے سے بچیں؛ مینوئل کا گریڈ استعمال کریں۔"],
+  board:["چکر: Sump → Strainer → Pump → Filter → Gallery → Bearings۔","آئل کے کام: رگڑ کم، ٹھنڈا، صفائی، زنگ سے حفاظت، سیل۔","ریلیف والو زیادہ دباؤ قابو کرتا ہے۔","آئل لائٹ = فوراً انجن بند کریں۔"],
+  qa:[["آئل کے چار کام بتائیں۔","رگڑ کم کرنا، گرمی لے جانا، گندگی صاف کرنا اور زنگ سے حفاظت (ساتھ سیل میں مدد)۔"],
+      ["آئل فلٹر کیوں ضروری ہے؟","باریک ذرے روک کر بیئرنگ اور جرنل کو گھساؤ سے بچاتا ہے۔"],
+      ["آئل گریڈ 5W-30 کا مطلب؟","آئل کی viscosity: سردی میں 5W جیسا پتلا، گرم میں 30 جیسا گاڑھا رویہ۔"]],
+  flash:[["سوال: آئل لیول کہاں ہونا چاہیے؟","ڈپ اسٹک کے دو نشانوں کے درمیان۔"],
+         ["سوال: ریلیف والو کیا کرتا ہے؟","آئل کا زیادہ دباؤ قابو کر کے نظام محفوظ رکھتا ہے۔"],
+         ["سوال: پرانا کالا آئل کیوں بدلیں؟","حفاظت کھو دیتا ہے؛ گندگی اور تیزابیت بڑھ جاتی ہے۔"]],
+  quiz:[["آئل کو دباؤ سے کون بھیجتا ہے؟",["فلٹر","آئل پمپ","سمپ","ڈپ اسٹک"],1,"آئل پمپ پورے انجن میں دباؤ سے آئل بھیجتا ہے۔"],
+        ["آئل کا کام نہیں ہے؟",["رگڑ کم کرنا","ٹھنڈا کرنا","اسپارک دینا","صفائی"],2,"اسپارک اگنیشن سسٹم دیتا ہے، آئل نہیں۔"],
+        ["آئل وارننگ لائٹ جلے تو؟",["تیز چلائیں","فوراً انجن بند کریں","نظر انداز کریں","ہارن بجائیں"],1,"کم پریشر پر چلانا بیئرنگ ختم کر سکتا ہے۔"],
+        ["آئل لیول چیک کرنے کا آلہ؟",["فیلر گیج","ڈپ اسٹک","ملٹی میٹر","ٹارک رینچ"],1,"ڈپ اسٹک سے لیول اور حالت معلوم ہوتی ہے۔"]],
+  summary:"آئل سمپ سے پمپ اور فلٹر ہو کر بیئرنگ تک جاتا اور رگڑ، گرمی اور گندگی سنبھالتا ہے۔ صحیح گریڈ، صحیح لیول اور وقت پر تبدیلی — یہی انجن کی لمبی زندگی کا راز ہے۔"},
+ en:{intro:"Oil is the engine's blood: it reduces friction, cools, cleans and helps sealing. Stop the oil and an engine can be destroyed in minutes.",
+  steps:[["Oil Sump & Strainer","Oil collects in the sump below; the strainer stops large dirt and feeds the pump clean oil."],
+   ["Oil Pump","The pump sends oil under pressure through the engine; the relief valve controls excess pressure."],
+   ["Oil Filter","The filter stops fine particles so bearings and journals stay protected."],
+   ["Oil Galleries & Bearings","Galleries carry oil to main/big-end bearings, cam and rockers to form a film, then it drains back to the sump."]],
+  facts:[["4","Jobs of oil"],["5W-30","Example oil grade"],["⚠","Oil light = stop engine"]],
+  theory:[["The Lubrication Cycle","Oil goes from sump through strainer, pump and filter to the main gallery, then to bearings, camshaft and valve train, and drains back to the sump. Oil's jobs: reduce friction and wear, carry heat, bring dirt to the filter, protect from rust and help ring sealing. Oil grade (e.g. 5W-30) shows viscosity; use the manual's grade.",
+    ["Cycle: Sump → Pump → Filter → Gallery → Bearings → Sump","Oil: friction, heat, cleaning, protection","Grade as per manual"]],
+   ["Oil Pressure and Changes","Low oil pressure lights the warning lamp: low level, weak pump, worn bearings or blocked filter. Change oil and filter at the set interval; old oil turns black and thin and loses protection. Keep dipstick level between the two marks; too much oil also harms.",
+    ["Low pressure: level, pump, bearings, filter","Change oil+filter on time","Level between marks"]]],
+  field:["Check the dipstick weekly, on level ground.","Oil light on? Stop the engine at once; driving can destroy it.","Change the filter with the oil and dispose of old oil safely.","Avoid mixing grades; use the manual's grade."],
+  board:["Cycle: Sump → Strainer → Pump → Filter → Gallery → Bearings.","Oil jobs: less friction, cooling, cleaning, rust protection, sealing.","Relief valve controls excess pressure.","Oil light = stop engine immediately."],
+  qa:[["Name four jobs of oil.","Reduce friction, carry heat, clean dirt and protect from rust (plus help sealing)."],
+      ["Why is the oil filter essential?","It stops fine particles, protecting bearings and journals from wear."],
+      ["Meaning of grade 5W-30?","Viscosity: behaves like 5W when cold, like 30 when hot."]],
+  flash:[["Q: Where should oil level be?","Between the two dipstick marks."],
+         ["Q: Relief valve does what?","Controls excess oil pressure and protects the system."],
+         ["Q: Why change old black oil?","It loses protection; dirt and acidity increase."]],
+  quiz:[["What sends oil under pressure?",["Filter","Oil pump","Sump","Dipstick"],1,"The oil pump sends oil under pressure through the engine."],
+        ["Which is NOT oil's job?",["Reduce friction","Cooling","Giving spark","Cleaning"],2,"Spark comes from ignition, not oil."],
+        ["Oil warning light on?",["Drive faster","Stop engine at once","Ignore it","Sound horn"],1,"Driving with low pressure can destroy bearings."],
+        ["Tool to check oil level?",["Feeler gauge","Dipstick","Multimeter","Torque wrench"],1,"The dipstick shows level and condition."]],
+  summary:"Oil travels from sump through pump and filter to the bearings, handling friction, heat and dirt. Correct grade, correct level and timely changes are the secret of long engine life."}},
+12:{icon:"⛽",visual:"flow",
+ ur:{intro:"پیٹرول انجن کو صحیح مقدار میں صاف فیول صحیح وقت پر چاہیے۔ کاربوریٹر ہو یا EFI، اصول ایک ہے: ہوا اور فیول کا صحیح تناسب۔",
+  steps:[["فیول ٹینک اور پمپ","ٹینک سے فیول پمپ (اکثر ٹینک کے اندر) دباؤ سے آگے بھیجتا ہے۔"],
+   ["فیول فلٹر","فلٹر مٹی اور زنگ روکتا ہے؛ بند فلٹر سے انجن جھٹکے کھاتا اور طاقت گھٹتی ہے۔"],
+   ["کاربوریٹر / انجیکٹر","کاربوریٹر ہوا کے بہاؤ سے فیول کھینچ کر ملاتا ہے؛ EFI میں انجیکٹر کمپیوٹر کے حکم سے ناپ کر چھڑکتا ہے۔"],
+   ["مرکب سلنڈر میں","صحیح تناسب کا مرکب سلنڈر میں جل کر طاقت دیتا ہے؛ زیادہ فیول کالا دھواں، کم فیول کمزوری اور گرمی۔"]],
+  facts:[["14.7:1","مثالی ہوا:فیول"],["EFI","کمپیوٹر کنٹرول"],["⚠","فیول = آگ کا خطرہ"]],
+  theory:[["کاربوریٹر سے EFI تک","کاربوریٹر وینچوری کے اصول پر کام کرتا ہے: تیز ہوا دباؤ گھٹاتی اور فیول کھینچ کر ملاتی ہے؛ سادہ مگر ہر حالت میں درست تناسب مشکل۔ EFI میں ECU سینسروں (ہوا، درجہ حرارت، تھروٹل) کی معلومات سے انجیکٹر کا وقت طے کرتا ہے، اس لیے فیول کی بچت، اسٹارٹ اور طاقت بہتر اور دھواں کم ہوتا ہے۔ فیول پمپ دباؤ برقرار رکھتا اور فلٹر نظام بچاتا ہے۔",
+    ["کاربوریٹر: وینچوری اصول","EFI: ECU + سینسر + انجیکٹر","فلٹر اور پمپ نظام کی حفاظت"]],
+   ["گاڑھا اور پتلا مرکب","فیول زیادہ (rich) ہو تو کالا دھواں، پلگ کالے اور فیول ضائع؛ فیول کم (lean) ہو تو انجن کمزور، گرم اور مس فائر کر سکتا ہے۔ بند فلٹر، کمزور پمپ یا بند انجیکٹر عام وجوہات ہیں۔ فیول کے کام میں آگ کا خطرہ ہمیشہ یاد رکھیں: بیٹری الگ کریں، چنگاری سے دور رہیں اور لیک فوراً ٹھیک کریں۔",
+    ["Rich: کالا دھواں؛ Lean: کمزوری/گرمی","وجوہات: فلٹر، پمپ، انجیکٹر","حفاظت: آگ سے دور"]]],
+  field:["فیول لیک کی بو آئے تو گاڑی نہ چلائیں؛ پہلے لیک ٹھیک کریں۔","فیول فلٹر وقت پر بدلیں؛ سستا پرزہ مہنگے انجیکٹر بچاتا ہے۔","ٹینک تقریباً خالی چلانے سے پمپ گرم اور گندگی اوپر آتی ہے؛ فیول رکھیں۔","فیول لائن کھولنے سے پہلے دباؤ ختم کریں اور بیٹری الگ کریں۔"],
+  board:["راستہ: Tank → Pump → Filter → Carburetor/Injector → Cylinder۔","کاربوریٹر وینچوری سے، EFI ECU اور انجیکٹر سے فیول دیتا ہے۔","Rich مرکب: کالا دھواں؛ Lean: کمزوری اور گرمی۔","فیول کام میں آگ کی حفاظت سب سے پہلے۔"],
+  qa:[["EFI کاربوریٹر سے بہتر کیوں ہے؟","ECU سینسروں سے ناپ کر فیول دیتا ہے؛ بچت، طاقت اور اسٹارٹ بہتر، دھواں کم۔"],
+      ["Rich اور Lean مرکب کیا ہیں؟","Rich میں فیول زیادہ، Lean میں فیول کم ہوتا ہے مثالی تناسب سے۔"],
+      ["بند فیول فلٹر کی علامت؟","جھٹکے، طاقت کم اور تیز رفتاری پر انجن کا گھٹنا۔"]],
+  flash:[["سوال: وینچوری اصول کہاں استعمال ہوتا ہے؟","کاربوریٹر میں فیول کھینچنے کے لیے۔"],
+         ["سوال: انجیکٹر کو حکم کون دیتا ہے؟","ECU (انجن کمپیوٹر) سینسروں کی معلومات سے۔"],
+         ["سوال: کالا دھواں اور کالے پلگ؟","مرکب rich ہے — فیول زیادہ جا رہا ہے۔"]],
+  quiz:[["فیول سب سے پہلے کہاں سے آتا ہے؟",["انجیکٹر","ٹینک","فلٹر","مینی فولڈ"],1,"فیول ٹینک سے پمپ کے ذریعے آگے جاتا ہے۔"],
+        ["EFI میں فیول ناپ کر کون چھڑکتا ہے؟",["کاربوریٹر","انجیکٹر","تھروٹل","فلٹر"],1,"انجیکٹر ECU کے حکم سے ناپ کر فیول چھڑکتا ہے۔"],
+        ["Lean مرکب کا اثر؟",["کالا دھواں","کمزوری اور زیادہ گرمی","طاقت زیادہ","کچھ نہیں"],1,"فیول کم ہو تو انجن کمزور اور گرم چلتا ہے۔"],
+        ["بند فیول فلٹر سے ہوتا ہے؟",["جھٹکے اور کم طاقت","بریک نرم","نیلا دھواں ہمیشہ","آواز بند"],0,"فیول کم پہنچنے سے انجن جھٹکے کھاتا ہے۔"]],
+  summary:"فیول ٹینک، پمپ اور فلٹر سے ہو کر کاربوریٹر یا انجیکٹر تک جاتا ہے۔ EFI ناپ کر فیول دے کر بچت اور طاقت بڑھاتا ہے؛ صحیح تناسب ہی صحیح انجن ہے، اور آگ سے حفاظت ہمیشہ پہلے۔"},
+ en:{intro:"A petrol engine needs the right amount of clean fuel at the right time. Carburetor or EFI, the principle is one: the correct air-fuel ratio.",
+  steps:[["Fuel Tank & Pump","The pump (often inside the tank) sends fuel forward under pressure."],
+   ["Fuel Filter","The filter stops dirt and rust; a blocked filter causes jerking and low power."],
+   ["Carburetor / Injector","A carburetor draws and mixes fuel with airflow; in EFI the injector sprays a measured amount on ECU command."],
+   ["Mixture into Cylinder","Correct-ratio mixture burns in the cylinder for power; too much fuel gives black smoke, too little weakness and heat."]],
+  facts:[["14.7:1","Ideal air:fuel"],["EFI","Computer control"],["⚠","Fuel = fire risk"]],
+  theory:[["From Carburetor to EFI","A carburetor works on the venturi principle: fast air drops pressure and draws fuel in; simple, but exact ratio in all conditions is hard. In EFI the ECU uses sensors (air, temperature, throttle) to set injector timing, so economy, starting and power improve and smoke falls. The fuel pump holds pressure and the filter protects the system.",
+    ["Carburetor: venturi principle","EFI: ECU + sensors + injector","Filter and pump protect system"]],
+   ["Rich and Lean Mixture","Too much fuel (rich): black smoke, black plugs, wasted fuel. Too little (lean): weak, hot engine with misfire. Blocked filter, weak pump or clogged injector are common causes. Always remember fire risk in fuel work: disconnect battery, keep sparks away and fix leaks at once.",
+    ["Rich: black smoke; Lean: weak/hot","Causes: filter, pump, injector","Safety: away from fire"]]],
+  field:["Smell fuel leak? Do not drive; fix the leak first.","Replace fuel filter on time; a cheap part saves costly injectors.","Running near-empty overheats the pump and lifts dirt; keep fuel in.","Release pressure and disconnect battery before opening fuel lines."],
+  board:["Path: Tank → Pump → Filter → Carburetor/Injector → Cylinder.","Carburetor by venturi, EFI by ECU and injector.","Rich mixture: black smoke; Lean: weakness and heat.","Fire safety first in fuel work."],
+  qa:[["Why is EFI better than carburetor?","ECU meters fuel from sensors; better economy, power, starting, less smoke."],
+      ["What are rich and lean mixtures?","Rich has excess fuel, lean has too little, versus ideal ratio."],
+      ["Sign of blocked fuel filter?","Jerking, low power and suffocating at speed."]],
+  flash:[["Q: Venturi principle used where?","In the carburetor to draw fuel."],
+         ["Q: Who commands the injector?","The ECU (engine computer) from sensor data."],
+         ["Q: Black smoke and black plugs?","Mixture is rich — too much fuel."]],
+  quiz:[["Fuel first comes from?",["Injector","Tank","Filter","Manifold"],1,"Fuel travels from tank via the pump."],
+        ["In EFI, measured fuel is sprayed by?",["Carburetor","Injector","Throttle","Filter"],1,"The injector sprays measured fuel on ECU command."],
+        ["Lean mixture effect?",["Black smoke","Weakness and extra heat","More power","Nothing"],1,"Too little fuel makes the engine weak and hot."],
+        ["Blocked fuel filter causes?",["Jerking and low power","Soft brakes","Always blue smoke","No sound"],0,"Starved fuel makes the engine jerk."]],
+  summary:"Fuel travels tank, pump and filter to carburetor or injector. EFI meters fuel for economy and power; correct ratio means a correct engine, and fire safety always comes first."}},
+13:{icon:"⚡",visual:"flow",
+ ur:{intro:"پیٹرول انجن کی جان چنگاری ہے: صحیح وقت پر زوردار اسپارک ملے تو انجن ہموار اور طاقتور؛ کمزور یا غلط وقت کا اسپارک مس فائر اور فیول ضائع کرتا ہے۔",
+  steps:[["بیٹری اور اگنیشن سوئچ","بیٹری 12V بجلی دیتی ہے؛ سوئچ آن ہونے سے اگنیشن نظام زندہ ہوتا ہے۔"],
+   ["اگنیشن کوائل — Ignition Coil","کوائل 12V کو ہزاروں وولٹ میں بدلتی ہے تاکہ پلگ پر زوردار چنگاری بنے۔"],
+   ["ڈسٹری بیوٹر / ECU","پرانے نظام میں ڈسٹری بیوٹر اور پوائنٹ، نئے میں ECU اور سینسر ہر سلنڈر کو صحیح وقت پر اسپارک بھیجتے ہیں۔"],
+   ["اسپارک پلگ — Spark Plug","پلگ کے گیپ پر چنگاری مرکب کو آگ لگاتی ہے؛ گیپ اور حالت درست ہونا ضروری ہے۔"]],
+  facts:[["12V","بیٹری وولٹیج"],["20kV+","کوائل آؤٹ پٹ"],["TDC","سے پہلے اسپارک"]],
+  theory:[["اگنیشن نظام کیسے کام کرتا ہے؟","بیٹری کا کرنٹ کوائل کی پرائمری وائنڈنگ میں مقناطیسی میدان بناتا ہے؛ کرنٹ اچانک بند ہو (پوائنٹ کھلے یا ECU سگنل دے) تو سیکنڈری میں ہزاروں وولٹ بنتے ہیں۔ یہ ہائی وولٹیج ڈسٹری بیوٹر/کوائل آن پلگ سے اسپارک پلگ تک جا کر گیپ پر چنگاری بناتی ہے۔ اسپارک پسٹن کے TDC سے کچھ پہلے دیا جاتا ہے (ایڈوانس) تاکہ دھماکے کا زور صحیح لمحے ملے؛ رفتار بڑھنے پر ایڈوانس بھی بڑھتا ہے۔",
+    ["کوائل: 12V → ہزاروں وولٹ","اسپارک TDC سے پہلے (ایڈوانس)","ECU/ڈسٹری بیوٹر وقت طے کرتا ہے"]],
+   ["خرابیاں اور جانچ","مس فائر، مشکل اسٹارٹ اور کم طاقت اکثر پلگ، لیڈ یا کوائل سے ہوتے ہیں۔ پلگ کا رنگ حالت بتاتا ہے: ہلکا بھورا درست، کالا rich/آئل، سفید زیادہ گرمی۔ پلگ گیپ فیلر گیج سے ناپیں۔ ہائی وولٹیج سے احتیاط کریں؛ چلتے انجن میں لیڈ نہ پکڑیں۔ ڈیزل میں یہ نظام نہیں ہوتا کیونکہ آگ کمپریشن سے لگتی ہے۔",
+    ["پلگ رنگ = انجن کی رپورٹ","گیپ فیلر گیج سے ناپیں","ہائی وولٹیج سے احتیاط"]]],
+  field:["چلتے انجن میں پلگ لیڈ ہاتھ سے نہ کھینچیں؛ جھٹکا لگ سکتا ہے۔","پلگ بدلتے وقت صحیح نمبر/ہیٹ رینج اور گیپ رکھیں۔","گیلے موسم میں مس فائر ہو تو لیڈ اور ڈسٹری بیوٹر کیپ میں نمی دیکھیں۔","بیٹری ٹرمینل صاف اور کسے رکھیں؛ کمزور کنکشن اسٹارٹ خراب کرتا ہے۔"],
+  board:["راستہ: Battery → Coil → Distributor/ECU → Spark Plug۔","کوائل 12V کو ہزاروں وولٹ بناتی ہے۔","اسپارک TDC سے پہلے دیا جاتا ہے — ایڈوانس۔","پلگ رنگ: بھورا درست، کالا rich، سفید گرم۔"],
+  qa:[["اگنیشن کوائل کا کام کیا ہے؟","بیٹری کے 12V کو ہزاروں وولٹ میں بدلنا تاکہ پلگ پر چنگاری بنے۔"],
+      ["اسپارک TDC سے پہلے کیوں؟","مرکب کو جلنے میں وقت لگتا ہے؛ زور صحیح لمحے پر ملے اس لیے ایڈوانس دیا جاتا ہے۔"],
+      ["ڈیزل میں اگنیشن سسٹم کیوں نہیں؟","فیول کمپریشن کی گرمی سے خود جلتا ہے، چنگاری درکار نہیں۔"]],
+  flash:[["سوال: مس فائر کی عام وجہ؟","خراب پلگ، لیڈ یا کوائل۔"],
+         ["سوال: پلگ کالا ہو تو؟","مرکب rich ہے یا آئل جل رہا ہے۔"],
+         ["سوال: پلگ گیپ کس سے ناپیں؟","فیلر گیج سے۔"]],
+  quiz:[["12V کو ہزاروں وولٹ کون بناتا ہے؟",["بیٹری","اگنیشن کوائل","اسپارک پلگ","الٹرنیٹر"],1,"کوائل وولٹیج بڑھا کر چنگاری ممکن بناتی ہے۔"],
+        ["اسپارک کب دیا جاتا ہے؟",["BDC پر","TDC سے کچھ پہلے","ایگزاسٹ میں","انٹیک کے آخر میں ہمیشہ"],1,"ایڈوانس سے دھماکے کا زور صحیح لمحے ملتا ہے۔"],
+        ["ہلکا بھورا پلگ بتاتا ہے؟",["انجن درست ہے","فیول زیادہ","آئل جل رہا","گرمی زیادہ"],0,"ہلکا بھورا رنگ صحیح مرکب اور حالت کی نشانی ہے۔"],
+        ["ڈیزل میں اسپارک پلگ کیوں نہیں؟",["بیٹری نہیں ہوتی","آگ کمپریشن سے لگتی ہے","فیول نہیں جلتا","والو نہیں ہوتے"],1,"ڈیزل کمپریشن کی گرمی سے خود جلتا ہے۔"]],
+  summary:"بیٹری، کوائل اور ECU/ڈسٹری بیوٹر مل کر پلگ پر صحیح وقت پر زوردار چنگاری دیتے ہیں۔ پلگ کی حالت اور گیپ درست رکھیں تو اسٹارٹ آسان، طاقت پوری اور فیول کی بچت ہوگی۔"},
+ en:{intro:"The spark is the petrol engine's life: a strong spark at the right time means smooth power; a weak or mistimed spark means misfire and wasted fuel.",
+  steps:[["Battery & Ignition Switch","The battery supplies 12V; switching on brings the ignition system alive."],
+   ["Ignition Coil","The coil converts 12V into thousands of volts for a strong plug spark."],
+   ["Distributor / ECU","Older systems use distributor and points; new ones use ECU and sensors to send each cylinder its spark on time."],
+   ["Spark Plug","The spark across the plug gap ignites the mixture; gap and condition must be correct."]],
+  facts:[["12V","Battery voltage"],["20kV+","Coil output"],["TDC","Spark before it"]],
+  theory:[["How Ignition Works","Battery current builds a magnetic field in the coil primary winding; when current suddenly stops (points open or ECU signals), thousands of volts appear in the secondary. This high voltage travels via distributor/coil-on-plug to the spark plug and jumps the gap. Spark is given slightly before TDC (advance) so explosion force arrives at the right moment; advance increases with speed.",
+    ["Coil: 12V → thousands of volts","Spark before TDC (advance)","ECU/distributor sets timing"]],
+   ["Faults and Checking","Misfire, hard starting and low power often come from plugs, leads or coil. Plug colour reports condition: light brown correct, black rich/oil, white overheating. Measure plug gap with a feeler gauge. Respect high voltage; do not hold leads on a running engine. Diesel has no such system because ignition is by compression.",
+    ["Plug colour = engine report","Measure gap with feeler gauge","Respect high voltage"]]],
+  field:["Do not pull plug leads by hand on a running engine; shock risk.","Use correct plug number/heat range and gap when replacing.","Misfire in wet weather? Check leads and distributor cap moisture.","Keep battery terminals clean and tight; weak connection ruins starting."],
+  board:["Path: Battery → Coil → Distributor/ECU → Spark Plug.","Coil turns 12V into thousands of volts.","Spark is given before TDC — advance.","Plug colour: brown correct, black rich, white hot."],
+  qa:[["Ignition coil's job?","Convert battery 12V into thousands of volts so the plug can spark."],
+      ["Why spark before TDC?","Mixture needs time to burn; advance makes force arrive at the right moment."],
+      ["Why no ignition system in diesel?","Fuel ignites by compression heat; no spark needed."]],
+  flash:[["Q: Common misfire cause?","Faulty plug, lead or coil."],
+         ["Q: Black plug means?","Rich mixture or oil burning."],
+         ["Q: Measure plug gap with?","A feeler gauge."]],
+  quiz:[["What turns 12V into thousands of volts?",["Battery","Ignition coil","Spark plug","Alternator"],1,"The coil raises voltage to make the spark possible."],
+        ["When is spark given?",["At BDC","Slightly before TDC","During exhaust","Always at intake end"],1,"Advance makes explosion force arrive at the right moment."],
+        ["Light brown plug shows?",["Engine correct","Too much fuel","Oil burning","Overheating"],0,"Light brown means correct mixture and condition."],
+        ["Why no spark plug in diesel?",["No battery","Ignition by compression","Fuel does not burn","No valves"],1,"Diesel ignites by compression heat itself."]],
+  summary:"Battery, coil and ECU/distributor together give a strong plug spark at the right time. Keep plug condition and gap correct for easy starting, full power and fuel economy."}},
+14:{icon:"🏍️",visual:"engine",
+ ur:{intro:"موٹر سائیکل کا چار اسٹروک انجن چھوٹا مگر مکمل انجن ہے — وہی اصول جو گاڑی میں پڑھے، یہاں ایک سلنڈر میں سمٹے ہوئے۔ ساتھ والا انجن اسی کا خاکہ ہے۔",
+  facts:[["1","سلنڈر عام طور پر"],["Air","کولنگ اکثر ہوا سے"],["Wet","کلچ آئل میں"]],
+  theory:[["موٹر سائیکل انجن کی بناوٹ","عام موٹر سائیکل انجن ایک سلنڈر، چار اسٹروک، ایئر کولڈ ہوتا ہے؛ سلنڈر پر فنز ہوا سے گرمی نکالتے ہیں۔ گیئر باکس اور کلچ انجن کے ساتھ ہی ایک ہی کیس میں ہوتے ہیں اور اکثر ایک ہی آئل استعمال کرتے ہیں۔ ویٹ کلچ آئل میں ڈوبا رہتا ہے، اس لیے ہموار اور ٹھنڈا رہتا ہے۔ طاقت چین کے ذریعے پچھلے پہیے تک جاتی ہے۔ اسٹارٹ کک یا الیکٹرک اسٹارٹر سے ہوتا ہے اور اگنیشن CDI/ECU سے کنٹرول ہوتی ہے۔",
+    ["ایک سلنڈر، ایئر کولڈ، فنز","گیئر+کلچ انجن کے ساتھ، ایک آئل","چین ڈرائیو پچھلے پہیے تک"]],
+   ["گاڑی کے انجن سے فرق اور دیکھ بھال","موٹر سائیکل انجن ہلکا، تیز رفتار (زیادہ RPM) اور سادہ ہوتا ہے؛ کاربوریٹر یا FI سے فیول ملتا ہے۔ آئل وقت پر بدلنا یہاں اور بھی اہم ہے کیونکہ وہی آئل انجن، گیئر اور کلچ تینوں کو سنبھالتا ہے — غلط آئل سے کلچ پھسل سکتا ہے۔ چین کی صفائی، لبریکیشن اور ایڈجسٹمنٹ، ایئر فلٹر اور پلگ کی جانچ باقاعدہ کریں۔",
+    ["زیادہ RPM، ہلکا اور سادہ","ایک آئل: انجن+گیئر+کلچ","چین اور فلٹر کی دیکھ بھال"]]],
+  field:["موٹر سائیکل آئل مقررہ گریڈ کا ڈالیں؛ کار کا آئل کلچ پھسلا سکتا ہے۔","چین نہ زیادہ ڈھیلی ہو نہ کسی ہوئی؛ صفائی اور آئل باقاعدہ کریں۔","ایئر فلٹر گندا ہو تو طاقت اور اوسط دونوں گرتے ہیں۔","گرم انجن کے فنز اور ایگزاسٹ سے ٹانگ بچائیں؛ جلنے کا خطرہ ہوتا ہے۔"],
+  board:["ایک سلنڈر، چار اسٹروک، ایئر کولڈ — عام موٹر سائیکل انجن۔","گیئر باکس اور ویٹ کلچ انجن کیس میں، ایک ہی آئل۔","طاقت چین سے پچھلے پہیے تک جاتی ہے۔","CDI/ECU اگنیشن، کک/الیکٹرک اسٹارٹ۔"],
+  qa:[["ویٹ کلچ کیا ہے؟","آئل میں ڈوبا کلچ جو ہموار چلتا اور ٹھنڈا رہتا ہے۔"],
+      ["موٹر سائیکل میں ایک ہی آئل کیوں اہم ہے؟","وہی آئل انجن، گیئر اور کلچ تینوں کو لبریکیشن دیتا ہے۔"],
+      ["ایئر کولڈ انجن گرمی کیسے نکالتا ہے؟","سلنڈر کے فنز سطح بڑھاتے ہیں اور ہوا گرمی لے جاتی ہے۔"]],
+  flash:[["سوال: طاقت پچھلے پہیے تک کیسے؟","چین ڈرائیو کے ذریعے۔"],
+         ["سوال: غلط آئل سے کلچ کیوں پھسلتا ہے؟","ویٹ کلچ کی پلیٹوں کی گرفت آئل کی قسم سے بدل جاتی ہے۔"],
+         ["سوال: CDI کا کام؟","صحیح وقت پر زوردار اسپارک دینا۔"]],
+  quiz:[["عام موٹر سائیکل انجن ہوتا ہے؟",["چار سلنڈر واٹر کولڈ","ایک سلنڈر ایئر کولڈ چار اسٹروک","ڈیزل V6","بھاپ انجن"],1,"اکثر موٹر سائیکل ایک سلنڈر ایئر کولڈ چار اسٹروک ہوتی ہیں۔"],
+        ["ویٹ کلچ کہاں چلتا ہے؟",["پانی میں","آئل میں","ہوا میں خشک","فیول میں"],1,"ویٹ کلچ آئل میں ڈوبا رہ کر ہموار چلتا ہے۔"],
+        ["طاقت پچھلے پہیے تک جاتی ہے؟",["ڈرائیو شافٹ ہمیشہ","چین سے","بیلٹ ہمیشہ","ہوا سے"],1,"عام موٹر سائیکل میں چین ڈرائیو ہوتی ہے۔"],
+        ["موٹر سائیکل آئل وقت پر بدلنا کیوں اہم ہے؟",["صرف رنگ کے لیے","انجن، گیئر، کلچ تینوں اسی پر ہیں","ہارن کے لیے","ٹائر کے لیے"],1,"ایک ہی آئل تین نظام سنبھالتا ہے۔"]],
+  summary:"موٹر سائیکل کا ایک سلنڈر ایئر کولڈ چار اسٹروک انجن گیئر اور ویٹ کلچ کے ساتھ ایک کیس اور ایک آئل میں چلتا ہے، طاقت چین سے پہیے تک جاتی ہے۔ صحیح آئل اور چین کی دیکھ بھال اس کی جان ہے۔"},
+ en:{intro:"The motorcycle four-stroke engine is small but complete — the same principles as a car, packed into one cylinder. The engine beside you is its diagram.",
+  facts:[["1","Cylinder, typically"],["Air","Cooling often by air"],["Wet","Clutch in oil"]],
+  theory:[["Motorcycle Engine Construction","The typical motorcycle engine is single-cylinder, four-stroke and air-cooled; cylinder fins shed heat to air. Gearbox and clutch share the engine case and often the same oil. The wet clutch runs in oil, staying smooth and cool. Power reaches the rear wheel by chain. Starting is by kick or electric starter and ignition is controlled by CDI/ECU.",
+    ["Single cylinder, air-cooled, fins","Gear+clutch with engine, one oil","Chain drive to rear wheel"]],
+   ["Difference from Car Engine and Care","Motorcycle engines are light, high-revving and simple; fuel by carburetor or FI. Timely oil change matters even more because the same oil serves engine, gearbox and clutch — wrong oil can make the clutch slip. Clean, lubricate and adjust the chain, and check air filter and plug regularly.",
+    ["High RPM, light and simple","One oil: engine+gear+clutch","Chain and filter care"]]],
+  field:["Use specified motorcycle oil grade; car oil can slip the clutch.","Chain neither too loose nor tight; clean and oil regularly.","Dirty air filter drops both power and average.","Keep legs from hot fins and exhaust; burn risk."],
+  board:["Single cylinder, four-stroke, air-cooled — typical motorcycle engine.","Gearbox and wet clutch in engine case, one oil.","Power by chain to rear wheel.","CDI/ECU ignition, kick/electric start."],
+  qa:[["What is a wet clutch?","A clutch running in oil, staying smooth and cool."],
+      ["Why is one oil so important in a motorcycle?","The same oil lubricates engine, gearbox and clutch."],
+      ["How does an air-cooled engine shed heat?","Cylinder fins increase surface and air carries heat away."]],
+  flash:[["Q: Power to rear wheel how?","Through chain drive."],
+         ["Q: Why does wrong oil slip the clutch?","Wet clutch plate grip changes with oil type."],
+         ["Q: CDI's job?","Give a strong spark at the right time."]],
+  quiz:[["Typical motorcycle engine is?",["Four-cylinder water-cooled","Single-cylinder air-cooled four-stroke","Diesel V6","Steam engine"],1,"Most motorcycles are single-cylinder air-cooled four-stroke."],
+        ["Wet clutch runs in?",["Water","Oil","Dry air","Fuel"],1,"The wet clutch runs immersed in oil for smoothness."],
+        ["Power reaches rear wheel by?",["Always drive shaft","Chain","Always belt","Air"],1,"Typical motorcycles use chain drive."],
+        ["Why change motorcycle oil on time?",["Only for colour","Engine, gear, clutch all depend on it","For horn","For tyres"],1,"One oil serves three systems."]],
+  summary:"The motorcycle's single-cylinder air-cooled four-stroke engine runs with gearbox and wet clutch in one case and one oil, power going by chain to the wheel. Correct oil and chain care are its life."}}
+};
+
+/* ---- Course navigation + generic lesson engine (Topics 2-14) ---- */
+var NAV = {
+ur:{home:"🏠 ہوم",back:"← واپس",firstYear:"پہلا سال",secondYear:"دوسرا سال",thirdYear:"تیسرا سال",
+ subject:"AD-133 · I.C. Engines",topics:"ٹاپکس",topic:"ٹاپک",
+ homeKicker:"DAE · Diploma of Associate Engineer",
+ homeH1:'دیکھ کر سیکھیں، <span class="hl">سمجھ کر آگے بڑھیں</span>',
+ homeSub:"استاد کلاس میں خاکے اور آواز کے ساتھ پڑھائے، طالب علم گھر پر موبائل سے دہرائے۔ شروع کرنے کے لیے اپنا سال منتخب کریں — بس تین قدم: سال، مضمون، ٹاپک۔",
+ continueT:"▶ وہیں سے جاری رکھیں جہاں چھوڑا تھا",continueBtn:"جاری رکھیں ←",
+ yearHeading:"① اپنا سال منتخب کریں",yearLead:"آپ کس سال میں ہیں؟ اس پر ٹیپ کریں، پھر مضمون اور ٹاپک منتخب کریں۔",
+ year1Desc:"Auto & Farm Machinery — I.C. Engines سمیت پہلے سال کے مضامین۔",
+ yearSoonDesc:"اس سال کے مضامین جلد شامل کیے جائیں گے۔",
+ openYear:"کھولیں ←",comingSoon:"جلد آ رہا ہے",
+ how:[["① سال منتخب کریں","پہلا، دوسرا یا تیسرا سال — بڑے بٹن، آسان انتخاب۔"],
+      ["② مضمون منتخب کریں","مثال کے طور پر AD-133 I.C. Engines کھولیں۔"],
+      ["③ ٹاپک پڑھیں اور سنیں","خاکہ دیکھیں، آواز سنیں، تھیوری پڑھیں، کوئز حل کریں۔"]],
+ subjectsH2:"پہلا سال — First Year",subjectsLead:"Auto & Farm Machinery Technology",
+ subjectHeading:"② اپنا مضمون منتخب کریں",subjectLead:"جو مضمون پڑھنا ہے اس پر ٹیپ کریں۔",
+ subjDesc:"انجن کی تاریخ سے موٹر سائیکل انجن تک — تمام 14 ٹاپکس، خاکے، آواز، تھیوری اور کوئز کے ساتھ۔",
+ subjMeta:["14 ٹاپکس","تھیوری 64 گھنٹے","پریکٹیکل 96 گھنٹے"],openSubject:"مضمون کھولیں ←",
+ subjSoonT:"اگلا مضمون",subjSoonDesc:"پہلے سال کا اگلا مضمون جلد شامل کیا جائے گا۔",
+ topicsH2:"I.C. Engines — آئی سی انجن",topicsLead:"AD-133 · پہلا سال · تھیوری 64 گھنٹے · پریکٹیکل 96 گھنٹے",
+ topicHeading:"③ ٹاپک منتخب کریں",topicLead:"جس ٹاپک سے شروع کرنا ہے اس پر ٹیپ کریں۔ ہر ٹاپک میں خاکہ، مختصر وضاحت، تھیوری، فیلڈ معلومات اور کوئز ہے۔",
+ openLesson:"لیسن کھولیں ←",audioBadge:"🔊 آواز",
+ diagramTitle:"خاکہ — حصے پر ٹیپ کریں",stepNow:"ابھی دیکھ رہے ہیں:",stepTap:"حصہ ٹیپ کریں = وضاحت دیکھیں",
+ prevStep:"← پچھلا حصہ",nextStep:"اگلا حصہ →",
+ keyTitle:"⭐ یاد رکھنے کی باتیں",
+ audioTitleTopic:"🔊 سنیں — اس ٹاپک کا لیکچر",
+ audioDescGeneric:"یہ ٹاپک ابھی ڈیوائس کی آواز سے سنایا جائے گا؛ ریکارڈ شدہ آواز جلد شامل ہوگی۔ اگر آواز نہ چلے تو متن نیچے مکمل موجود ہے۔",
+ nowStudying:"ابھی پڑھ رہے ہیں: ",allTopics:"📚 تمام ٹاپکس",prevTopic:"← پچھلا ٹاپک",
+ genSummary:"⏱️ 60 سیکنڈ کا خلاصہ",genTheory:"📖 تھیوری — کتاب کے مطابق آسان زبان میں",
+ genField:"🧰 فیلڈ معلومات — ورکشاپ کی بنیادی باتیں",genBoard:"⭐ بورڈ / امتحانی نکات",
+ genQa:"❓ ممکنہ امتحانی سوالات — جواب کے لیے ٹیپ کریں",
+ genFlash:"🃏 فلیش کارڈز — خود کو جانچیں",genQuiz:"✅ فوری کوئز",
+ genIntro:"آج کا ٹاپک",scoreOf:"اسکور"},
+en:{home:"🏠 Home",back:"← Back",firstYear:"First Year",secondYear:"Second Year",thirdYear:"Third Year",
+ subject:"AD-133 · I.C. Engines",topics:"Topics",topic:"Topic",
+ homeKicker:"DAE · Diploma of Associate Engineer",
+ homeH1:'Learn by seeing, <span class="hl">move ahead by understanding</span>',
+ homeSub:"The teacher teaches in class with diagrams and audio; the student revises at home on a phone. To start, select your year — just three steps: Year, Subject, Topic.",
+ continueT:"▶ Continue where you left off",continueBtn:"Continue →",
+ yearHeading:"① Select your year",yearLead:"Which year are you in? Tap it, then select subject and topic.",
+ year1Desc:"Auto & Farm Machinery — first-year subjects including I.C. Engines.",
+ yearSoonDesc:"Subjects for this year will be added soon.",
+ openYear:"Open →",comingSoon:"Coming soon",
+ how:[["① Select year","First, second or third year — big buttons, easy choice."],
+      ["② Select subject","For example, open AD-133 I.C. Engines."],
+      ["③ Read & listen to topic","See the diagram, listen to audio, read theory, take the quiz."]],
+ subjectsH2:"First Year",subjectsLead:"Auto & Farm Machinery Technology",
+ subjectHeading:"② Select your subject",subjectLead:"Tap the subject you want to study.",
+ subjDesc:"From engine history to the motorcycle engine — all 14 topics with diagrams, audio, theory and quizzes.",
+ subjMeta:["14 Topics","Theory 64 hrs","Practical 96 hrs"],openSubject:"Open subject →",
+ subjSoonT:"Next subject",subjSoonDesc:"The next first-year subject will be added soon.",
+ topicsH2:"I.C. Engines",topicsLead:"AD-133 · First Year · Theory 64 hrs · Practical 96 hrs",
+ topicHeading:"③ Select a topic",topicLead:"Tap the topic you want to start. Every topic has a diagram, short explanation, theory, field knowledge and a quiz.",
+ openLesson:"Open lesson →",audioBadge:"🔊 Audio",
+ diagramTitle:"Diagram — tap a part",stepNow:"Now showing:",stepTap:"Tap a part = see explanation",
+ prevStep:"← Previous part",nextStep:"Next part →",
+ keyTitle:"⭐ Things to remember",
+ audioTitleTopic:"🔊 Listen — this topic's lecture",
+ audioDescGeneric:"This topic is narrated by your device voice for now; recorded audio will be added soon. If the voice does not play, the full text is below.",
+ nowStudying:"You are studying: ",allTopics:"📚 All Topics",prevTopic:"← Previous Topic",
+ genSummary:"⏱️ The 60-Second Summary",genTheory:"📖 Theory — book-based, in easy words",
+ genField:"🧰 Field Knowledge — workshop basics",genBoard:"⭐ Board / Exam Points",
+ genQa:"❓ Likely exam questions — tap for the answer",
+ genFlash:"🃏 Flashcards — test yourself",genQuiz:"✅ Quick Quiz",
+ genIntro:"Today's topic",scoreOf:"Score"}
+};
+function N(){ return NAV[lang]; }
+var screen="home", curTopic=1, curStep=0, curVisual="engine";
+var genAnswers=[], genFlashOpen={}, savedTopic=0;
+var STORE_KEY="daeVisualLectures.v1";
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY,JSON.stringify(
+    {lang:lang,mode:mode,screen:screen,topic:curTopic})); }catch(e){}
+}
+function loadState(){
+  try{
+    var s=JSON.parse(localStorage.getItem(STORE_KEY)||"null");
+    if(!s) return null;
+    if(s.lang==="ur"||s.lang==="en") lang=s.lang;
+    if(s.mode==="teacher"||s.mode==="student"){ mode=s.mode; notesHidden=(mode==="student"); }
+    if(s.topic>=1&&s.topic<=14){ curTopic=s.topic; savedTopic=s.topic; }
+    return s;
+  }catch(e){ return null; }
+}
+function topicTitle(n){ return lang==="ur"?TOPICS[n-1][1]:TOPICS[n-1][0]; }
+function topicAlt(n){ return lang==="ur"?TOPICS[n-1][0]:TOPICS[n-1][1]; }
+function topicIcon(n){ return n===1?"🕰️":LESSONS[n].icon; }
+
+function renderScreens(){
+  var n=N(), t=T();
+  $("homeKicker").textContent=n.homeKicker;
+  $("homeH1").innerHTML=n.homeH1;
+  $("homeSub").textContent=n.homeSub;
+  $("homeBadges").innerHTML=t.daeBadges.map(function(b){
+    return '<span class="dae-badge">'+esc(b)+'</span>';}).join("");
+  var showContinue=savedTopic>=1&&screen==="home";
+  $("continueCard").hidden=!showContinue;
+  if(showContinue){
+    $("continueTitle").textContent=n.continueT;
+    $("continueText").textContent=n.topic+" "+savedTopic+" — "+topicTitle(savedTopic);
+    $("continueBtn").textContent=n.continueBtn;
+  }
+  $("yearHeading").textContent=n.yearHeading;
+  $("yearLead").textContent=n.yearLead;
+  var years=[[n.firstYear,"1️⃣",n.year1Desc,true],[n.secondYear,"2️⃣",n.yearSoonDesc,false],
+             [n.thirdYear,"3️⃣",n.yearSoonDesc,false]];
+  $("yearGrid").innerHTML=years.map(function(y,i){
+    var inner='<span class="yc-ic">'+y[1]+'</span><h3>'+esc(y[0])+'</h3><p>'+esc(y[2])+
+      '</p><span class="yc-tag">'+esc(y[3]?n.openYear:n.comingSoon)+'</span>';
+    return y[3]?'<button type="button" class="year-card" data-year="'+(i+1)+'">'+inner+'</button>'
+               :'<div class="year-card soon" aria-disabled="true">'+inner+'</div>';
+  }).join("");
+  $("howRow").innerHTML=n.how.map(function(h){
+    return '<div class="how"><b>'+esc(h[0])+'</b><p>'+esc(h[1])+'</p></div>';}).join("");
+  $("subjectsH2").textContent=n.subjectsH2;
+  $("subjectsLead").textContent=n.subjectsLead;
+  $("subjectsYearTag").textContent=n.firstYear;
+  $("subjectHeading").textContent=n.subjectHeading;
+  $("subjectLead").textContent=n.subjectLead;
+  var subj='<button type="button" class="subject-card" data-subject="ad133">'+
+    '<span class="sc-code">AD-133</span><h3>'+esc(lang==="ur"?"I.C. Engines — آئی سی انجن":"I.C. Engines")+'</h3>'+
+    '<p>'+esc(n.subjDesc)+'</p><div class="sc-meta">'+
+    n.subjMeta.map(function(m){return "<span>"+esc(m)+"</span>";}).join("")+
+    '</div><p style="margin-top:14px;font-weight:700;color:#fcd34d">'+esc(n.openSubject)+'</p></button>';
+  for(var i=0;i<2;i++)
+    subj+='<div class="subject-card soon" aria-disabled="true"><span class="sc-code">—</span><h3>'+
+      esc(n.subjSoonT)+'</h3><p>'+esc(n.subjSoonDesc)+'</p><div class="sc-meta"><span>'+
+      esc(n.comingSoon)+'</span></div></div>';
+  $("subjectGrid").innerHTML=subj;
+  $("topicsH2").textContent=n.topicsH2;
+  $("topicsLead").textContent=n.topicsLead;
+  $("topicHeading").textContent=n.topicHeading;
+  $("topicLead").textContent=n.topicLead;
+  $("topicGrid").innerHTML=TOPICS.map(function(tp,i){
+    var num=i+1;
+    return '<button type="button" class="topic-card" data-open-topic="'+num+'">'+
+      '<span class="tc-top"><span class="tc-no">'+num+'</span><span class="tc-ic">'+topicIcon(num)+'</span>'+
+      '<span class="tc-audio">'+esc(n.audioBadge)+'</span></span>'+
+      '<h3>'+esc(topicTitle(num))+'</h3>'+
+      '<span class="tc-alt '+(lang==="ur"?"en":"ur-txt")+'">'+esc(topicAlt(num))+'</span>'+
+      '<span class="tc-open">'+esc(n.openLesson)+'</span></button>';
+  }).join("");
+  renderCrumbs();
+}
+function renderCrumbs(){
+  var n=N(), items=[["home",n.home]];
+  if(screen!=="home") items.push(["subjects",n.firstYear]);
+  if(screen==="topics"||screen==="lesson") items.push(["topics",n.subject]);
+  if(screen==="lesson") items.push(["lesson",n.topic+" "+curTopic]);
+  $("crumbs").innerHTML=items.map(function(it,i){
+    var cur=i===items.length-1;
+    return (i?'<span class="crumb-sep" aria-hidden="true">›</span>':"")+
+      '<button type="button" class="crumb'+(cur?" cur":"")+'" data-crumb="'+it[0]+'"'+
+      (cur?' aria-current="page"':"")+'>'+esc(it[1])+'</button>';
+  }).join("");
+  $("backBtn").textContent=n.back;
+  $("backBtn").hidden=(screen==="home");
+}
+function showScreen(name){
+  screen=name;
+  $("screenHome").hidden=name!=="home";
+  $("screenSubjects").hidden=name!=="subjects";
+  $("screenTopics").hidden=name!=="topics";
+  $("screenLesson").hidden=name!=="lesson";
+  renderScreens();
+  saveState();
+  try{ window.scrollTo({top:0,left:0,behavior:"instant"}); }
+  catch(e){ window.scrollTo(0,0); }
+}
+function openTopic(num){
+  curTopic=Math.min(14,Math.max(1,num));
+  savedTopic=curTopic; curStep=0; genAnswers=[]; genFlashOpen={};
+  stopAudio(true);
+  showScreen("lesson");
+  renderAll();
+  try{ window.scrollTo({top:0,left:0,behavior:"instant"}); }
+  catch(e){ window.scrollTo(0,0); }
+  setStatus(T().audioReady,false);
+  saveState();
+}
+function goBack(){
+  if(screen==="lesson") showScreen("topics");
+  else if(screen==="topics") showScreen("subjects");
+  else if(screen==="subjects") showScreen("home");
+}
+
+/* ---- labelled SVG diagrams (highlight follows the step pills) ---- */
+var DIAG_LABELS={
+ 2:["ENGINE","TRANSMISSION","CHASSIS · STEERING","BRAKES"],
+ 5:["CAMSHAFT","TAPPET · PUSH ROD","ROCKER ARM","VALVE · SPRING"],
+ 6:["BY FUEL","BY STROKES","CYLINDER LAYOUT","COOLING · USE"],
+ 7:["MAIN BEARING","BIG-END BEARING","SHELL · CLEARANCE","BALL · ROLLER"],
+ 8:["AIR FILTER","THROTTLE","MANIFOLD","INTAKE VALVE"],
+ 9:["MANIFOLD","CATALYTIC CONVERTER","MUFFLER","TAIL PIPE"],
+ 10:["WATER PUMP","THERMOSTAT","RADIATOR · FAN","COOLANT"],
+ 11:["SUMP · STRAINER","OIL PUMP","OIL FILTER","GALLERIES"],
+ 12:["TANK · PUMP","FUEL FILTER","CARBURETOR / INJECTOR","CYLINDER"],
+ 13:["BATTERY","IGNITION COIL","DISTRIBUTOR / ECU","SPARK PLUG"]};
+function dgText(x,y,s,size,fill,weight){
+  return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" '+
+    'font-size="'+(size||17)+'" font-weight="'+(weight||700)+'" fill="'+(fill||"#eaf4f8")+'">'+esc(s)+"</text>";
+}
+function dgBox(i,x,y,w,h,label,icon){
+  return '<g class="dg-part" data-p="'+i+'">'+
+    '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="18" fill="#123a4f" stroke="#f59e0b" stroke-width="3"/>'+
+    '<circle cx="'+(x+30)+'" cy="'+(y+30)+'" r="17" fill="#f59e0b"/>'+
+    dgText(x+30,y+37,String(i+1),17,"#1c1206")+
+    '<text x="'+(x+w/2)+'" y="'+(y+h/2+2)+'" text-anchor="middle" font-size="34">'+icon+"</text>"+
+    dgText(x+w/2,y+h-18,label,label.length>18?16:19)+"</g>";
+}
+function dgArrow(x1,y1,x2,y2){
+  return '<line class="dg-flow" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+
+    '" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>'+
+    '<circle cx="'+x2+'" cy="'+y2+'" r="7" fill="#38bdf8"/>';
+}
+function diagramSVG(topic){
+  var L=DIAG_LABELS[topic]||["1","2","3","4"], icon=LESSONS[topic].icon;
+  var head='<svg viewBox="0 0 640 520" role="img" aria-label="'+esc(topicAlt(topic))+'">';
+  if(LESSONS[topic].visual==="car"){
+    return head+
+    '<path d="M70 330 L95 255 Q105 225 160 218 L235 150 Q255 132 300 132 L405 132 Q445 132 480 175 L545 215 Q580 228 582 262 L582 330 Z" fill="#1d4258" stroke="rgba(255,255,255,.4)" stroke-width="3"/>'+
+    '<path d="M255 205 L305 155 L390 155 L435 205 Z" fill="#7dd3fc" opacity=".55"/>'+
+    '<g class="dg-part" data-p="2"><path d="M70 330 L95 255 Q105 225 160 218 L235 150 Q255 132 300 132 L405 132 Q445 132 480 175 L545 215 Q580 228 582 262 L582 330" fill="none" stroke="#2dd4bf" stroke-width="7"/><circle cx="300" cy="235" r="26" fill="none" stroke="#2dd4bf" stroke-width="7"/></g>'+
+    '<g class="dg-part" data-p="0"><rect x="462" y="238" width="96" height="66" rx="10" fill="#f59e0b"/><text x="510" y="280" text-anchor="middle" font-size="30">⚙️</text></g>'+
+    '<g class="dg-part" data-p="1"><rect x="330" y="292" width="120" height="34" rx="9" fill="#a78bfa"/><line x1="150" y1="392" x2="500" y2="392" stroke="#a78bfa" stroke-width="10" stroke-linecap="round"/></g>'+
+    '<g class="dg-part" data-p="3"><circle cx="150" cy="392" r="34" fill="none" stroke="#f87171" stroke-width="10"/><circle cx="500" cy="392" r="34" fill="none" stroke="#f87171" stroke-width="10"/></g>'+
+    '<circle cx="150" cy="392" r="52" fill="#0d2738" stroke="#eaf4f8" stroke-width="5"/><circle cx="500" cy="392" r="52" fill="#0d2738" stroke="#eaf4f8" stroke-width="5"/>'+
+    '<circle cx="150" cy="392" r="16" fill="#f59e0b"/><circle cx="500" cy="392" r="16" fill="#f59e0b"/>'+
+    dgText(510,470,L[0],16,"#fcd34d")+dgText(390,470,L[1],16,"#c4b5fd")+
+    dgText(180,105,L[2],16,"#5eead4")+dgText(150,470,L[3],16,"#fca5a5")+"</svg>";
+  }
+  if(LESSONS[topic].visual==="valve"){
+    return head+
+    '<g class="dg-part" data-p="0"><circle cx="320" cy="92" r="52" fill="#123a4f" stroke="#f59e0b" stroke-width="5"/><path d="M320 40 Q352 78 338 104 Q320 122 302 104 Q288 78 320 40" fill="#f59e0b"/><circle cx="320" cy="92" r="13" fill="#eaf4f8"/></g>'+
+    dgText(320,168,L[0],16,"#fcd34d")+
+    '<g class="dg-part" data-p="1"><rect x="298" y="182" width="44" height="26" rx="7" fill="#38bdf8"/><rect x="312" y="208" width="16" height="78" rx="7" fill="#7dd3fc"/></g>'+
+    dgText(430,235,L[1],15,"#7dd3fc")+
+    '<g class="dg-part" data-p="2"><rect x="205" y="282" width="235" height="24" rx="12" fill="#a78bfa" transform="rotate(4 320 294)"/><circle cx="320" cy="294" r="15" fill="#eaf4f8"/></g>'+
+    dgText(320,338,L[2],16,"#c4b5fd")+
+    '<g class="dg-part" data-p="3"><rect x="404" y="300" width="13" height="92" fill="#eaf4f8"/><path d="M378 392 L443 392 L428 420 L393 420 Z" fill="#fb923c"/><path d="M386 318 l48 12 l-48 12 l48 12 l-48 12" fill="none" stroke="#2dd4bf" stroke-width="6"/></g>'+
+    dgText(410,462,L[3],16,"#fdba74")+
+    '<rect x="150" y="428" width="340" height="14" rx="7" fill="#33586e"/></svg>';
+  }
+  if(LESSONS[topic].visual==="tree"){
+    var s=head.replace('viewBox="0 0 640 520"','viewBox="0 0 640 435"')+'<rect x="215" y="25" width="210" height="66" rx="16" fill="#f59e0b"/>'+
+      dgText(320,67,"I.C. ENGINE",22,"#1c1206");
+    var pos=[[45,150],[350,150],[45,292],[350,292]], icons=["⛽","🔁","🧩","🌡️"];
+    for(var i=0;i<4;i++){
+      s+='<line class="dg-flow" x1="320" y1="91" x2="'+(pos[i][0]+122)+'" y2="'+pos[i][1]+
+        '" stroke="#38bdf8" stroke-width="4"/>';
+      s+=dgBox(i,pos[i][0],pos[i][1],245,118,L[i],icons[i]);
+    }
+    return s+"</svg>";
+  }
+  if(LESSONS[topic].visual==="bearing"){
+    var balls="";
+    for(var b=0;b<8;b++){
+      var a=b*Math.PI/4;
+      balls+='<circle cx="'+(465+72*Math.cos(a)).toFixed(0)+'" cy="'+(235+72*Math.sin(a)).toFixed(0)+
+        '" r="21" fill="#eaf4f8" stroke="#5b7a8d" stroke-width="3"/>';
+    }
+    return head+
+    '<g class="dg-part" data-p="0"><circle cx="175" cy="235" r="118" fill="#123a4f" stroke="#f59e0b" stroke-width="10"/></g>'+
+    '<g class="dg-part" data-p="2"><circle cx="175" cy="235" r="88" fill="none" stroke="#2dd4bf" stroke-width="16"/><path d="M87 235 A88 88 0 0 1 263 235" fill="none" stroke="#f59e0b" stroke-width="16"/></g>'+
+    '<g class="dg-part" data-p="1"><circle cx="175" cy="235" r="58" fill="#a78bfa"/><circle cx="175" cy="235" r="20" fill="#0d2738"/></g>'+
+    '<g class="dg-part" data-p="3"><circle cx="465" cy="235" r="118" fill="none" stroke="#38bdf8" stroke-width="12"/>'+balls+
+    '<circle cx="465" cy="235" r="42" fill="#123a4f" stroke="#38bdf8" stroke-width="8"/></g>'+
+    dgText(175,392,L[0],15,"#fcd34d")+dgText(175,420,L[1],15,"#c4b5fd")+
+    dgText(175,448,L[2],15,"#5eead4")+dgText(465,392,L[3],15,"#7dd3fc")+"</svg>";
+  }
+  /* flow / loop: 2x2 snake */
+  var p2=[[45,35],[350,35],[350,245],[45,245]];
+  var icons2=[icon,"➡️","⚙️","✅"];
+  var out=head.replace('viewBox="0 0 640 520"','viewBox="0 0 640 410"')+
+    dgArrow(292,100,346,100)+dgArrow(472,168,472,240)+dgArrow(346,310,296,310);
+  if(LESSONS[topic].visual==="loop") out+=dgArrow(168,240,168,170);
+  for(var j=0;j<4;j++) out+=dgBox(j,p2[j][0],p2[j][1],245,130,L[j],icons2[j]);
+  return out+"</svg>";
+}
+function setStep(i){
+  var d=LESSONS[curTopic][lang];
+  curStep=Math.min(3,Math.max(0,i));
+  var step=d.steps[curStep];
+  $("strokePanel").setAttribute("data-s",String(curStep));
+  $("strokeName").textContent=step[0];
+  $("strokeNote").textContent=step[1];
+  for(var k=0;k<pills.length;k++){
+    pills[k].classList.toggle("active",k===curStep);
+    pills[k].setAttribute("aria-pressed",k===curStep?"true":"false");
+  }
+  var parts=document.querySelectorAll("#diagramWrap .dg-part");
+  for(var m=0;m<parts.length;m++)
+    parts[m].classList.toggle("on",+parts[m].getAttribute("data-p")===curStep);
+}
+function restoreStrokePills(){
+  var names=[["Intake","انٹیک"],["Compression","کمپریشن"],["Power","پاور"],["Exhaust","ایگزاسٹ"]];
+  for(var i=0;i<pills.length;i++){
+    pills[i].querySelector(".en").textContent=names[i][0];
+    pills[i].querySelector(".ur").textContent=names[i][1];
+  }
+}
+function setStepPills(){
+  var d=LESSONS[curTopic][lang];
+  for(var i=0;i<pills.length;i++){
+    var parts=d.steps[i][0].split(" — ");
+    pills[i].querySelector(".en").textContent=parts[0].split(/ \/ | → /)[0];
+    pills[i].querySelector(".ur").textContent=parts[1]||"";
+  }
+}
+
+/* ---- generic lesson body (Topics 2-14) ---- */
+function renderGeneric(){
+  var n=N(), t=T(), d=LESSONS[curTopic][lang];
+  var html='<section class="gen-sec" id="genIntro"><div class="sec-head"><span class="sec-num">'+
+    curTopic+'</span><h2>'+esc(topicTitle(curTopic))+'</h2><span class="alt '+
+    (lang==="ur"?"en":"ur-txt")+'">'+esc(topicAlt(curTopic))+'</span></div>'+
+    '<p class="gen-intro">'+esc(d.intro)+'</p>'+
+    '<div class="revision-summary"><h4>'+esc(n.genSummary)+'</h4><p>'+esc(d.summary)+'</p></div></section>';
+  html+='<section class="gen-sec" id="genTheory"><div class="sec-head"><span class="sec-num">📖</span><h2>'+
+    esc(n.genTheory)+'</h2></div><div class="gen-grid">'+
+    d.theory.map(function(b){
+      return '<article class="gen-card"><h3>'+esc(b[0])+'</h3><p>'+esc(b[1])+'</p><ul>'+
+        b[2].map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul></article>";
+    }).join("")+"</div></section>";
+  html+='<section class="gen-sec" id="genExam"><div class="gen-grid">'+
+    '<div class="gen-card"><h3>'+esc(n.genBoard)+'</h3><ol style="margin:6px 0;padding-inline-start:1.3em">'+
+      d.board.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ol></div>"+
+    '<div class="field-box" style="margin:0"><h3>'+esc(n.genField)+'</h3><ul>'+
+      d.field.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul></div></div>"+
+    '<h3 style="margin:22px 0 4px;color:var(--orange)">'+esc(n.genQa)+'</h3><div class="exam-qa">'+
+      d.qa.map(function(qa){
+        return "<details><summary>"+esc(qa[0])+"</summary><p>"+esc(qa[1])+"</p></details>";
+      }).join("")+"</div></section>";
+  html+='<section class="gen-sec" id="genPractice"><div class="sec-head"><span class="sec-num">🃏</span><h2>'+
+    esc(n.genFlash)+'</h2></div><div class="cards">'+
+    d.flash.map(function(f,i){
+      var open=!!genFlashOpen[i];
+      return '<button type="button" class="flash tilt'+(open?" open":"")+'" data-gen-flash="'+i+
+        '" aria-expanded="'+open+'"><span class="q">'+esc(f[0])+'</span><span class="hint">'+
+        esc(t.flashHint)+'</span><span class="a">'+esc(f[1])+"</span></button>";
+    }).join("")+"</div>"+
+    '<div class="sec-head" style="margin-top:30px"><span class="sec-num">✅</span><h2>'+esc(n.genQuiz)+
+    '</h2></div><div id="genQuizBox">'+
+    d.quiz.map(function(q,qi){
+      var chosen=genAnswers[qi];
+      var opts=q[1].map(function(o,oi){
+        var cls="opt";
+        if(chosen!==null&&chosen!==undefined){
+          if(oi===q[2]) cls+=" correct"; else if(oi===chosen) cls+=" wrong";
+        }
+        return '<button type="button" class="'+cls+'" data-gen-opt="'+qi+":"+oi+'"'+
+          (chosen!==null&&chosen!==undefined?" disabled":"")+">"+esc(o)+"</button>";
+      }).join("");
+      var fb="";
+      if(chosen!==null&&chosen!==undefined){
+        var ok=chosen===q[2];
+        fb='<p class="feedback show '+(ok?"ok":"no")+'" aria-live="polite">'+
+          (ok?"✓ ":"✗ ")+esc(q[3])+"</p>";
+      }
+      return '<div class="quiz-q"><h4><span class="mono">Q'+(qi+1)+'.</span> '+esc(q[0])+
+        '</h4><div class="opts">'+opts+"</div>"+fb+"</div>";
+    }).join("")+"</div>";
+  var done=0,score=0;
+  d.quiz.forEach(function(q,qi){
+    if(genAnswers[qi]!==null&&genAnswers[qi]!==undefined){
+      done++; if(genAnswers[qi]===q[2]) score++;
+    }
+  });
+  html+='<div class="score-bar"><div><span class="big">'+score+" / "+d.quiz.length+"</span><p>"+
+    esc(done===0?t.scoreNone:done<d.quiz.length?t.scoreSome(done,d.quiz.length-done):
+        score===d.quiz.length?t.scoreFull:score>=3?t.scoreGood:t.scoreLow)+
+    '</p></div><button type="button" class="btn btn-amber" data-gen-reset="1">'+
+    esc(t.quizReset)+"</button></div></section>";
+  html+='<div class="topic-nav"><button type="button" class="btn" data-open-topic="'+
+    (curTopic-1)+'">'+esc(n.prevTopic)+'</button><span class="tn-cur">'+esc(n.topic+" "+curTopic+
+    " / 14")+'</span>'+(curTopic<14
+      ?'<button type="button" class="btn btn-amber" data-open-topic="'+(curTopic+1)+'">'+
+        esc(t.nextTopic)+"</button>"
+      :'<button type="button" class="btn btn-amber" data-crumb="topics">'+esc(n.allTopics)+
+        "</button>")+"</div>";
+  $("genericLesson").innerHTML=html;
+}
+
+/* ---- dashboard chrome per topic ---- */
+var T1_IDS=["introBelow","theory","exam","goals","subtopics","timeline","terms","teacher",
+            "revision","quiz","roadmap","next"];
+function applyTopicChrome(){
+  var n=N(), t=T(), generic=curTopic>1;
+  curVisual=generic?LESSONS[curTopic].visual:"engine";
+  var isEngine=curVisual==="engine";
+  T1_IDS.forEach(function(id){ var el=$(id); if(el) el.hidden=generic; });
+  $("genericLesson").hidden=!generic;
+  $("engineCanvas").hidden=!isEngine;
+  $("diagramWrap").hidden=isEngine;
+  $("engineControls").hidden=!isEngine;
+  $("stepControls").hidden=isEngine;
+  $("rpmPanel").hidden=!isEngine;
+  $("keyPanel").hidden=isEngine;
+  $("previewTag").textContent=(lang==="ur"?"ٹاپک ":"TOPIC ")+curTopic+" / 14";
+  if(!generic){
+    restoreStrokePills();
+    $("strokeNowLabel").textContent=t.strokeNow;
+    $("strokeJumpHint").textContent=t.strokeJumpHint;
+    syncStrokePanel(lastStroke>=0?lastStroke:0);
+    return;
+  }
+  var d=LESSONS[curTopic][lang];
+  document.title="DAE Visual Lectures — AD-133 I.C. Engines · "+topicTitle(curTopic);
+  $("h1").textContent=topicIcon(curTopic)+" "+topicTitle(curTopic);
+  $("heroAlt").innerHTML='<span class="'+(lang==="ur"?"en":"ur-txt")+'">'+esc(topicAlt(curTopic))+"</span>";
+  $("engineTitle").textContent=isEngine?t.engineTitle:n.diagramTitle;
+  $("audioTitle").textContent=n.audioTitleTopic;
+  $("audioDesc").textContent=n.audioDescGeneric;
+  $("tnCurrent").textContent=n.nowStudying+n.topic+" "+curTopic+" — "+topicTitle(curTopic);
+  ["nextTopicBtn","nextTopicBtn2"].forEach(function(id){
+    $(id).textContent=curTopic<14?t.nextTopic:n.allTopics;
+  });
+  $("prevStepBtn").textContent=n.prevStep;
+  $("nextStepBtn").textContent=n.nextStep;
+  if(isEngine){
+    restoreStrokePills();
+    $("strokeNowLabel").textContent=t.strokeNow;
+    $("strokeJumpHint").textContent=t.strokeJumpHint;
+    lastStroke=-1; draw();
+  } else {
+    $("diagramWrap").innerHTML=diagramSVG(curTopic);
+    $("keyTitle").textContent=n.keyTitle;
+    $("keyFacts").innerHTML=d.facts.map(function(f){
+      return '<div class="key-fact"><b>'+esc(f[0])+"</b><span>"+esc(f[1])+"</span></div>";
+    }).join("");
+    $("strokeNowLabel").textContent=n.stepNow;
+    $("strokeJumpHint").textContent=n.stepTap;
+    setStepPills();
+    setStep(curStep);
+  }
+  renderGeneric();
+}
+function genericNarration(){
+  var d=LESSONS[curTopic][lang], parts=[topicTitle(curTopic)+". "+d.intro];
+  if(d.steps) d.steps.forEach(function(s){ parts.push(s[0]+". "+s[1]); });
+  d.theory.forEach(function(b){ parts.push(b[0]+". "+b[1]); });
+  parts.push(d.summary);
+  return parts.join(" ");
+}
+
+/* navigation events (delegated for dynamically rendered cards) */
+document.addEventListener("click",function(e){
+  var el=e.target.closest?e.target.closest("[data-open-topic],[data-crumb],[data-year],[data-subject]"):null;
+  if(el){
+    if(el.hasAttribute("data-open-topic")){ openTopic(+el.getAttribute("data-open-topic")); return; }
+    if(el.hasAttribute("data-crumb")){ showScreen(el.getAttribute("data-crumb")); return; }
+    if(el.hasAttribute("data-year")){ showScreen("subjects"); return; }
+    if(el.hasAttribute("data-subject")){ showScreen("topics"); return; }
+  }
+  var g=e.target.closest?e.target.closest("[data-gen-flash],[data-gen-opt],[data-gen-reset]"):null;
+  if(g){
+    if(g.hasAttribute("data-gen-flash")){
+      var fi=+g.getAttribute("data-gen-flash");
+      genFlashOpen[fi]=!genFlashOpen[fi]; renderGeneric();
+    } else if(g.hasAttribute("data-gen-opt")){
+      var pq=g.getAttribute("data-gen-opt").split(":");
+      if(genAnswers[+pq[0]]===null||genAnswers[+pq[0]]===undefined){
+        genAnswers[+pq[0]]=+pq[1]; renderGeneric();
+      }
+    } else if(g.hasAttribute("data-gen-reset")){
+      genAnswers=[]; renderGeneric();
+    }
+  }
+});
+$("backBtn").addEventListener("click",goBack);
+$("continueBtn").addEventListener("click",function(){ openTopic(savedTopic||1); });
+$("prevStepBtn").addEventListener("click",function(){ setStep((curStep+3)%4); });
+$("nextStepBtn").addEventListener("click",function(){ setStep((curStep+1)%4); });
+
 /* init */
+var savedState=loadState();
 buildRpmDial();
 renderAll();
 setStatus(T().audioReady,false);
+if(savedState&&savedState.screen==="lesson"&&savedTopic>=1){
+  showScreen("lesson"); renderAll();
+} else if(savedState&&(savedState.screen==="subjects"||savedState.screen==="topics")){
+  showScreen(savedState.screen);
+} else {
+  showScreen("home");
+}
 requestAnimationFrame(frame);
 })();
 </script>
