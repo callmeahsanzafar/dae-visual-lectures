@@ -1161,22 +1161,34 @@ body.topic-history #carHistBtn{display:block}
 /* ===== Floating DAE.AI Assistant button + popup (ask + feedback) ===== */
 .dae-fab{position:fixed;z-index:80;inset-inline-end:16px;
   bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  width:66px;height:66px;border-radius:50%;cursor:pointer;padding:0;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
-  background:linear-gradient(150deg,var(--mode,#7c3aed),var(--mode2,#5b21b6));
+  min-height:66px;border-radius:999px;cursor:pointer;
+  padding:6px;padding-inline:6px 20px;
+  display:flex;flex-direction:row;align-items:center;gap:11px;text-align:start;
+  background:linear-gradient(135deg,#8b5cf6 0%,var(--mode,#7c3aed) 45%,var(--mode2,#5b21b6) 100%);
   border:3px solid var(--amber);color:#fff;font:inherit;
-  box-shadow:0 10px 26px rgba(0,0,0,.42)}
-.dae-fab:hover,.dae-fab:focus-visible{transform:translateY(-2px)}
-.dae-fab .fab-logo{direction:ltr;font-weight:700;font-size:.92rem;line-height:1.15;letter-spacing:.01em}
-.dae-fab .fab-logo b{color:#fcd34d}
-.dae-fab .fab-logo i{font-style:normal;color:#fff}
-.dae-fab .fab-sub{font-size:.58rem;font-weight:700;line-height:1.5;color:#e9e2ff}
-.dae-fab::after{content:"";position:absolute;inset:-9px;border-radius:50%;
+  box-shadow:0 12px 30px rgba(76,29,149,.55),0 0 0 4px rgba(245,158,11,.18),0 0 26px rgba(139,92,246,.55);
+  transition:transform .18s ease,box-shadow .18s ease}
+.dae-fab:hover,.dae-fab:focus-visible{transform:translateY(-2px);
+  box-shadow:0 16px 34px rgba(76,29,149,.6),0 0 0 4px rgba(245,158,11,.25),0 0 34px rgba(139,92,246,.7)}
+.dae-fab:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.fab-avatar{position:relative;flex:none;width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffffff,#dbeafe 72%,#bfdbfe);
+  border:2px solid #fcd34d;box-shadow:inset 0 -4px 8px rgba(59,130,246,.25),0 4px 10px rgba(0,0,0,.3)}
+.fab-avatar svg{width:44px;height:44px;display:block}
+.fab-avatar::after{content:"";position:absolute;inset-inline-end:1px;bottom:2px;
+  width:12px;height:12px;border-radius:50%;background:#22c55e;border:2.5px solid #fff;
+  box-shadow:0 0 0 2px rgba(34,197,94,.35)}
+.fab-text{display:flex;flex-direction:column;align-items:flex-start;gap:0;direction:ltr}
+.fab-name{font-weight:800;font-size:1.08rem;line-height:1.15;letter-spacing:.01em;color:#fff;white-space:nowrap}
+.fab-name .fab-dae{color:#fcd34d}
+.fab-sub{font-size:.86rem;font-weight:700;line-height:1.25;letter-spacing:.14em;
+  text-transform:uppercase;color:#e9e2ff;white-space:nowrap}
+.dae-fab::after{content:"";position:absolute;inset:-8px;border-radius:999px;
   border:2px solid rgba(245,158,11,.55);animation:fabPulse 2.6s ease-out infinite;pointer-events:none}
-@keyframes fabPulse{0%{transform:scale(.86);opacity:.9}70%{transform:scale(1.08);opacity:0}100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.dae-fab::after{animation:none}}
+@keyframes fabPulse{0%{transform:scale(.97);opacity:.9}70%{transform:scale(1.05);opacity:0}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.dae-fab::after{animation:none}.dae-fab{transition:none}}
 .dae-popup{position:fixed;z-index:85;inset-inline-end:16px;
-  bottom:calc(94px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   width:min(384px,calc(100vw - 24px));max-height:min(640px,calc(100dvh - 124px));
   overflow:auto;background:var(--panel);color:var(--ink);
   border:2px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
@@ -1184,9 +1196,16 @@ body.topic-history #carHistBtn{display:block}
 .dae-popup-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;
   background:linear-gradient(90deg,var(--mode2,#5b21b6),var(--mode,#7c3aed));color:#fff;
   padding:10px 16px}
-.dae-popup-head .fab-logo{direction:ltr;font-weight:700;font-size:1.02rem;line-height:1.3}
+.dae-popup-head .fab-avatar{width:46px;height:46px}
+.dae-popup-head .fab-avatar svg{width:39px;height:39px}
+.dae-popup-titles{flex:1;min-width:0}
+.dae-popup-head .fab-logo{direction:ltr;font-weight:800;font-size:1.12rem;line-height:1.25;color:#fff}
 .dae-popup-head .fab-logo b{color:#fcd34d}
-.dae-popup-head h2{margin:0;font-size:1.02rem;line-height:1.7;flex:1;min-width:0}
+.dae-popup-head h2{margin:0;font-size:.84rem;font-weight:600;line-height:1.6;color:#e9e2ff}
+.assistant-logo-inline{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  vertical-align:-9px;margin-inline-end:6px;background:radial-gradient(circle at 35% 30%,#ffffff,#dbeafe 75%);
+  border:2px solid #fcd34d}
+.assistant-logo-inline svg{width:25px;height:25px;display:block}
 .dae-popup-close{flex:none;width:38px;height:38px;border-radius:50%;cursor:pointer;
   border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.16);color:#fff;
   font-size:1.05rem;font-weight:700;line-height:1}
@@ -1210,11 +1229,18 @@ html[dir="ltr"] .fb-sec textarea{line-height:1.55}
 .fb-wa{background:#22c55e;color:#06280f}
 .fb-mail{background:var(--amber);color:#1c1206}
 @media(max-width:759px){
-  .dae-fab{width:60px;height:60px;inset-inline-end:12px;
+  .dae-fab{min-height:60px;inset-inline-end:12px;gap:9px;padding-inline:5px 16px;
     bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .fab-avatar{width:47px;height:47px}
+  .fab-avatar svg{width:40px;height:40px}
+  .fab-name{font-size:1rem}
+  .fab-sub{font-size:.78rem}
   .dae-popup{inset-inline-end:12px;
-    bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     max-height:calc(100dvh - 112px)}
+}
+@media(max-width:400px){
+  .fab-name .fab-dae,.fab-name .fab-dotsep{display:none}
 }
 
 </style>
@@ -1622,15 +1648,43 @@ html[dir="ltr"] .fb-sec textarea{line-height:1.55}
   </div>
 </div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="daeRobot" viewBox="0 0 64 64">
+      <line x1="32" y1="7" x2="32" y2="16" stroke="#4c1d95" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="32" cy="6" r="4.5" fill="#f59e0b" stroke="#4c1d95" stroke-width="2.5"/>
+      <path d="M13 34a19 17 0 0 1 38 0" fill="none" stroke="#7c3aed" stroke-width="4.5" stroke-linecap="round"/>
+      <rect x="12" y="20" width="40" height="32" rx="13" fill="#ffffff" stroke="#4c1d95" stroke-width="3"/>
+      <rect x="6" y="30" width="9" height="15" rx="4.5" fill="#f59e0b" stroke="#4c1d95" stroke-width="2.5"/>
+      <rect x="49" y="30" width="9" height="15" rx="4.5" fill="#f59e0b" stroke="#4c1d95" stroke-width="2.5"/>
+      <circle cx="24" cy="34" r="4" fill="#2563eb"/>
+      <circle cx="40" cy="34" r="4" fill="#2563eb"/>
+      <circle cx="25.4" cy="32.6" r="1.4" fill="#ffffff"/>
+      <circle cx="41.4" cy="32.6" r="1.4" fill="#ffffff"/>
+      <circle cx="18.5" cy="42" r="3" fill="#fda4af" opacity=".85"/>
+      <circle cx="45.5" cy="42" r="3" fill="#fda4af" opacity=".85"/>
+      <path d="M26 43.5q6 5 12 0" fill="none" stroke="#4c1d95" stroke-width="3" stroke-linecap="round"/>
+      <path d="M53.5 44q0 8-9 9" fill="none" stroke="#4c1d95" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="43" cy="53.5" r="3.2" fill="#22c55e" stroke="#4c1d95" stroke-width="2"/>
+    </symbol>
+  </defs>
+</svg>
+
 <button type="button" class="dae-fab" id="daeFab" aria-haspopup="dialog"
   aria-expanded="false" aria-controls="daePopup">
-  <span class="fab-logo"><b>DAE</b><i>.AI</i></span>
-  <span class="fab-sub" id="fabSub"></span>
+  <span class="fab-avatar" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#daeRobot"></use></svg></span>
+  <span class="fab-text" aria-hidden="true">
+    <span class="fab-name"><span class="fab-dae">DAE</span><span class="fab-dotsep">.</span>AI</span>
+    <span class="fab-sub" id="fabSub">Assistant</span>
+  </span>
 </button>
 <div class="dae-popup" id="daePopup" hidden role="dialog" aria-labelledby="daePopupTitle">
   <div class="dae-popup-head">
-    <span class="fab-logo"><b>DAE</b>.AI</span>
-    <h2 id="daePopupTitle"></h2>
+    <span class="fab-avatar" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#daeRobot"></use></svg></span>
+    <div class="dae-popup-titles">
+      <div class="fab-logo"><b>DAE</b>.AI Assistant</div>
+      <h2 id="daePopupTitle"></h2>
+    </div>
     <button type="button" class="dae-popup-close" id="daePopupClose" aria-label="Close">✕</button>
   </div>
   <div class="dae-popup-body">
@@ -4820,7 +4874,7 @@ function closeAssistant(){
    Mode answers from the course only. Feedback opens WhatsApp or the mail
    app with the message, current topic and mode prefilled. */
 var FAB_UI={
- ur:{sub:"اسسٹنٹ",title:"Assistant — سوال اور فیڈبیک",fabLabel:"DAE.AI Assistant کھولیں — سوال پوچھیں یا فیڈبیک بھیجیں",
+ ur:{sub:"Assistant",title:"Assistant — سوال اور فیڈبیک",fabLabel:"DAE.AI Assistant کھولیں — سوال پوچھیں یا فیڈبیک بھیجیں",
   close:"بند کریں",
   fbTitle:"💬 فیڈبیک بھیجیں",fbText:"کوئی مسئلہ نظر آیا یا بہتری کا خیال ہے؟ یہاں لکھیں اور WhatsApp یا Email سے بھیج دیں — جواب اسی نمبر سے ملے گا۔",
   fbPh:"مثلاً: ٹاپک 1 میں گاڑی کی آواز نہیں آ رہی…",
@@ -5036,7 +5090,7 @@ function syncModeUI(){
   $("modeBadge").textContent=teacher?m.badgeTeacher:m.badgeStudent;
   $("searchInput").placeholder=m.searchPh;
   $("searchInput").setAttribute("aria-label",m.searchPh);
-  $("assistantBtn").textContent=m.assistant;
+  $("assistantBtn").innerHTML='<span class="assistant-logo-inline" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#daeRobot"></use></svg></span>DAE.AI Assistant';
   var q=$("searchInput").value.trim()||
     (topicAlt(curTopic)+" AD-133 I.C. Engines DAE");
   var google='<a class="mode-btn mode-google" target="_blank" rel="noopener" href="https://www.google.com/search?q='+
@@ -5052,7 +5106,7 @@ function syncModeUI(){
   if(curTopic===1) $("teacher").hidden=!teacher;
   if(!teacher&&!$("teacherDrawer").hidden) closeTeacherDrawer();
   if(teacher&&!$("teacherDrawer").hidden) renderTeacherDrawer(false);
-  $("assistantTitle").textContent=m.assistantTitle;
+  $("assistantTitle").innerHTML='<span class="assistant-logo-inline" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#daeRobot"></use></svg></span>DAE.AI Assistant';
   $("assistantNote").textContent=teacher?m.assistantNoteTeacher:m.assistantNoteStudent;
   $("assistantClose").textContent=m.close;
   $("askInput").placeholder=m.askPh;
