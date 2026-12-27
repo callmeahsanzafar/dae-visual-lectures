@@ -773,6 +773,21 @@ body.lite .dg-flow{animation:none}
 .topic-visual svg{width:100%;height:auto;display:block;border-radius:12px;background:linear-gradient(180deg,#bfe3f2 0%,#e8f6fb 62%,#d9c9a3 62.2%,#c9b183 100%)}
 .topic-visual .tv-cap{margin:10px 2px 0;line-height:1.9;font-size:.98rem}
 .topic-visual .tv-cap b{color:#fcd34d}
+/* car evolution timeline (Topic 1) */
+.tv-evo{margin-top:16px}
+.tv-evo-title{font-weight:800;font-size:1.02rem;margin-bottom:4px}
+.tv-evo-sub{opacity:.85;font-size:.92rem;line-height:1.8;margin-bottom:10px}
+.tv-evo-road{display:flex;gap:0;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x mandatory}
+.tv-evo-card{flex:0 0 228px;scroll-snap-align:start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;overflow:hidden;animation:tvWave 2.6s ease-in-out infinite}
+.tv-evo-arrow{flex:0 0 34px;align-self:center;text-align:center;font-size:1.5rem;color:#fcd34d;font-weight:800}
+.tv-evo-imgwrap{position:relative;background:#e8f6fb}
+.tv-evo-imgwrap img{width:100%;height:150px;object-fit:cover;display:block}
+.tv-evo-imgwrap svg{border-radius:0}
+.tv-evo-badge{position:absolute;inset-inline-start:8px;top:8px;background:rgba(9,32,46,.88);color:#fcd34d;font-weight:800;border-radius:999px;padding:3px 12px;font-size:.9rem}
+.tv-evo-body{padding:9px 11px 11px}
+.tv-evo-name{font-weight:800;line-height:1.6}
+.tv-evo-note{font-size:.9rem;line-height:1.75;opacity:.92}
+.tv-evo-credit{font-size:.72rem;line-height:1.6;opacity:.65;margin-top:6px;direction:ltr;text-align:left}
 @keyframes tvSpin{to{transform:rotate(360deg)}}
 @keyframes tvGround{to{transform:translateX(-120px)}}
 @keyframes tvBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
@@ -3822,6 +3837,84 @@ function tvScene(n){
  tvWheel(170,268,46)+tvWheel(478,268,46)+tvGround(322)+
  tvLabel(320,58,"Four-Stroke Motorcycle Engine","چار اسٹروک موٹر سائیکل انجن")+'</svg>';
 }
+/* Car evolution: original photos (Wikimedia Commons, licence verified) -> modern drawn SVG */
+var TV_EVO=[
+ {year:"1886",makerEn:"Karl Benz",makerUr:"کارل بینز",
+  nameEn:"Benz Patent-Motorwagen",nameUr:"بینز پیٹنٹ موٹر ویگن",
+  noteEn:"The first practical automobile — three wheels, one cylinder, tiller steering.",
+  noteUr:"دنیا کی پہلی عملی گاڑی — تین پہیے، ایک سلنڈر، لیور سے اسٹیئرنگ۔",
+  img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Patent-Motorwagen_Nr.1_Benz_2.jpg/640px-Patent-Motorwagen_Nr.1_Benz_2.jpg",
+  alt:"Benz Patent-Motorwagen Nr.1, 1886, three-wheeled first automobile",
+  credit:"Photo: DaimlerChrysler AG, CC BY-SA 3.0, via Wikimedia Commons"},
+ {year:"1886",makerEn:"Gottlieb Daimler & Wilhelm Maybach",makerUr:"گوٹلیب ڈیملر اور ولہیلم مےباخ",
+  nameEn:"Daimler Motorkutsche",nameUr:"ڈیملر موٹر کوچے",
+  noteEn:"First four-wheeled motor carriage — an engine fitted into a horse carriage (model shown).",
+  noteUr:"پہلی چار پہیوں والی موٹر گاڑی — گھوڑا گاڑی میں انجن لگایا گیا (ماڈل دکھایا گیا ہے)۔",
+  img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Stuttgart-cannstatt-daimler-kutsche-1886.jpg/600px-Stuttgart-cannstatt-daimler-kutsche-1886.jpg",
+  alt:"Model of the 1886 Daimler Motorkutsche, first four-wheeled motor carriage",
+  credit:"Photo: Enslin, CC BY-SA 3.0, via Wikimedia Commons"},
+ {year:"1888",makerEn:"Karl & Bertha Benz",makerUr:"کارل اور برتھا بینز",
+  nameEn:"Bertha Benz's Long Journey",nameUr:"برتھا بینز کا لمبا سفر",
+  noteEn:"Original 1888 newspaper illustration: Carl and Bertha Benz driving in Munich — the car proved reliable.",
+  noteUr:"1888 کے اخبار کی اصل تصویر: کارل اور برتھا بینز میونخ میں گاڑی چلاتے ہوئے — گاڑی قابلِ بھروسا ثابت ہوئی۔",
+  img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Benz-Patent-Motorwagen_-_Illustrirte_Zeitung_1888.jpg/640px-Benz-Patent-Motorwagen_-_Illustrirte_Zeitung_1888.jpg",
+  alt:"1888 illustration of Carl and Bertha Benz driving the Patent-Motorwagen in Munich",
+  credit:"Illustration: G. Franz, Illustrirte Zeitung 1888, Public domain, via Wikimedia Commons"},
+ {year:"1894",makerEn:"Karl Benz (Benz & Cie.)",makerUr:"کارل بینز (بینز اینڈ کمپنی)",
+  nameEn:"Benz Velo",nameUr:"بینز ویلو",
+  noteEn:"Four wheels now — the first standardized series-production car; over 1,200 built.",
+  noteUr:"اب چار پہیے — پہلی باقاعدہ سیریز پروڈکشن گاڑی؛ 1,200 سے زیادہ بنیں۔",
+  img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Benz_Velo_1894.jpg/640px-Benz_Velo_1894.jpg",
+  alt:"1894 Benz Velo four-wheeled car at the Toyota Automobile Museum",
+  credit:"Photo: Chris 73, CC BY-SA 3.0, via Wikimedia Commons"},
+ {year:"1908",makerEn:"Henry Ford (Ford Motor Company)",makerUr:"ہنری فورڈ (فورڈ موٹر کمپنی)",
+  nameEn:"Ford Model T",nameUr:"فورڈ ماڈل ٹی",
+  noteEn:"The affordable car for everyone — 1913 assembly line made it fast and cheap. Photo: 1913 Model T Runabout.",
+  noteUr:"ہر کسی کے لیے سستی گاڑی — 1913 کی اسمبلی لائن نے پیداوار تیز اور سستی کر دی۔ تصویر: 1913 ماڈل ٹی۔",
+  img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Ford_Model_T_Roadster.jpg/640px-Ford_Model_T_Roadster.jpg",
+  alt:"1913 Ford Model T Runabout, the affordable mass-produced car",
+  credit:"Photo: Sicnag, CC BY (attribution), via Wikimedia Commons"},
+ {year:"1924",makerEn:"Henry Ford",makerUr:"ہنری فورڈ",
+  nameEn:"Ten Million Model Ts",nameUr:"ایک کروڑ ماڈل ٹی",
+  noteEn:"Original 1924 photo: Henry Ford between the ten-millionth Model T and his first Quadricycle.",
+  noteUr:"1924 کی اصل تصویر: ہنری فورڈ ایک کروڑویں ماڈل ٹی اور اپنی پہلی گاڑی کے درمیان۔",
+  img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/First_and_Ten_Millionth_Ford.jpg/640px-First_and_Ten_Millionth_Ford.jpg",
+  alt:"1924 photograph of Henry Ford between the ten millionth Model T and a Ford Quadricycle",
+  credit:"Photo: Detroit Publishing Co., 1924, Public domain, via Wikimedia Commons"},
+ {year:"2026",makerEn:"Today's makers",makerUr:"آج کی کمپنیاں",
+  nameEn:"Modern Car — EFI, Hybrid & EV",nameUr:"جدید گاڑی — ای ایف آئی، ہائبرڈ اور ای وی",
+  noteEn:"First it was like that — finally it became like this: closed body, four doors, computer-controlled engine, hybrid and electric.",
+  noteUr:"پہلے اس طرح کی گاڑی تھی، آخر میں اس طرح کی ہو گئی: بند باڈی، چار دروازے، کمپیوٹر کنٹرول انجن، ہائبرڈ اور الیکٹرک۔",
+  img:null,alt:"Modern car drawing",credit:"Drawn diagram"}
+];
+function tvModernCar(){
+ return '<svg viewBox="0 0 640 360" role="img" aria-label="modern car">'+
+ '<circle cx="556" cy="54" r="30" fill="#fbbf24" class="tv-glow"/>'+
+ '<g class="tv-bob"><path d="M70 252 q6-44 66-52 l58-52 q16-14 46-14 h150 q34 0 58 22 l42 40 q72 8 80 40 l4 16z" fill="#2563eb"/>'+
+ '<path d="M206 196 l44-42 q10-8 28-8 h52 v50z M344 146 h44 q24 0 42 16 l34 34z" fill="#bfdbfe"/>'+
+ '<rect x="70" y="232" width="504" height="14" rx="7" fill="#1d4ed8"/>'+
+ '<circle cx="556" cy="222" r="11" fill="#fde68a"/><circle cx="86" cy="222" r="9" fill="#fca5a5"/></g>'+
+ tvWheel(168,268,44)+tvWheel(472,268,44)+tvGround(320)+
+ tvLabel(320,52,"Modern Car · 2026","جدید گاڑی · 2026")+'</svg>';
+}
+function tvEvolution(){
+ var ur=lang==="ur";
+ var title=ur?"🚗 گاڑی کا ارتقا — پہلے ایسی تھی، اب ایسی ہو گئی":"🚗 Evolution of the Car — first like this, now like this";
+ var sub=ur?"اصل تاریخی تصویریں ترتیب سے دیکھیں — ہر گاڑی پر سال اور بنانے والے کا نام لکھا ہے۔ دائیں طرف اسکرول کریں۔":
+             "Original historical photos in sequence — year and maker are written on each car. Scroll sideways.";
+ var arrow='<div class="tv-evo-arrow" aria-hidden="true">'+(ur?"◀":"▶")+"</div>";
+ var cards=TV_EVO.map(function(c,i){
+  var media=c.img?'<img src="'+c.img+'" alt="'+c.alt+'" loading="lazy">':tvModernCar();
+  return '<article class="tv-evo-card" style="animation-delay:'+(i*0.3)+'s">'+
+   '<div class="tv-evo-imgwrap">'+media+
+   '<span class="tv-evo-badge">'+c.year+" · "+(ur?c.makerUr:c.makerEn)+"</span></div>"+
+   '<div class="tv-evo-body"><div class="tv-evo-name">'+(ur?c.nameUr:c.nameEn)+"</div>"+
+   '<div class="tv-evo-note">'+(ur?c.noteUr:c.noteEn)+"</div>"+
+   '<div class="tv-evo-credit">'+c.credit+"</div></div></article>";
+ }).join(arrow);
+ return '<div class="tv-evo"><div class="tv-evo-title">'+title+'</div><div class="tv-evo-sub">'+sub+
+  '</div><div class="tv-evo-road">'+cards+"</div></div>";
+}
 var tvSoundOn=false, tvAudio=null, tvTimer=null;
 function tvPutt(){ if(!tvAudio) tvAudio=new (window.AudioContext||window.webkitAudioContext)();
  var t=tvAudio.currentTime, o=tvAudio.createOscillator(), g=tvAudio.createGain();
@@ -3836,7 +3929,7 @@ function renderTopicVisual(){
  var btn=curTopic===1?'<button type="button" class="tv-sound" id="tvSoundBtn" aria-pressed="'+tvSoundOn+'">'+
    (tvSoundOn?(lang==="ur"?"🔇 آواز بند کریں":"🔇 Sound Off"):(lang==="ur"?"🔊 آواز آن کریں":"🔊 Sound On"))+"</button>":"";
  el.innerHTML='<div class="tv-head"><span class="tv-title">'+head+"</span>"+btn+"</div>"+
-   tvScene(curTopic)+'<p class="tv-cap">'+cap+"</p>";
+   tvScene(curTopic)+'<p class="tv-cap">'+cap+"</p>"+(curTopic===1?tvEvolution():"");
  var b=$("tvSoundBtn");
  if(b) b.addEventListener("click",function(){
    if(tvSoundOn){ tvStopSound(); }
