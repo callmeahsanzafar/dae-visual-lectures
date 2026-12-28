@@ -2,6 +2,8 @@
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="utf-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://dae-ai-assistant.muhammadahsanzafar9211.workers.dev https://en.wikipedia.org https://ur.wikipedia.org https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#0e2a3a" />
@@ -1439,7 +1441,7 @@ main.wrap{padding-bottom:118px}
       <span class="mode-badge" id="modeBadge"></span>
       <div class="search-wrap">
         <div class="search-box">
-          <input type="search" id="searchInput" autocomplete="off">
+          <input type="search" id="searchInput" autocomplete="off" maxlength="200">
           <button type="button" class="mode-btn solid" id="assistantBtn"></button>
         </div>
         <div class="search-results" id="searchResults" hidden></div>
@@ -1767,7 +1769,7 @@ main.wrap{padding-bottom:118px}
     </div>
     <p class="assistant-note" id="assistantNote"></p>
     <div class="ask-row">
-      <input type="text" id="askInput" autocomplete="off">
+      <input type="text" id="askInput" autocomplete="off" maxlength="500">
       <button type="button" class="btn btn-amber" id="askBtn"></button>
     </div>
     <div class="chip-row" id="askChips"></div>
@@ -1817,17 +1819,17 @@ main.wrap{padding-bottom:118px}
   <div class="dae-popup-body">
     <p class="assistant-note" id="fabNote"></p>
     <div class="ask-row">
-      <input type="text" id="fabAskInput" autocomplete="off">
+      <input type="text" id="fabAskInput" autocomplete="off" maxlength="500">
       <button type="button" class="btn btn-amber" id="fabAskBtn"></button>
     </div>
     <div id="fabAnswer"></div>
     <div class="fb-sec">
       <h3 id="fbTitle"></h3>
       <p id="fbText"></p>
-      <textarea id="fbInput" rows="3"></textarea>
+      <textarea id="fbInput" rows="3" maxlength="1000"></textarea>
       <p class="fb-context" id="fbContext"></p>
       <div class="fb-btns">
-        <a class="fb-wa" id="fbWhats" target="_blank" rel="noopener" href="https://wa.me/923061710940"></a>
+        <a class="fb-wa" id="fbWhats" target="_blank" rel="noopener noreferrer" href="https://wa.me/923061710940"></a>
         <a class="fb-mail" id="fbEmail" href="mailto:muhammadahsanzafar9211@gmail.com"></a>
       </div>
     </div>
@@ -1871,7 +1873,7 @@ main.wrap{padding-bottom:118px}
 (function(){
 "use strict";
 var $ = function(id){ return document.getElementById(id); };
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
 
 /* ---------------- 1) CONTENT ---------------- */
 var UI = {
@@ -4652,14 +4654,16 @@ function renderEvoStrip(){
     return '<div class="evo-card'+(active?" active":"")+'">'+
       '<button type="button" class="evo-main" data-car-show="'+i+'" aria-pressed="'+active+
       '" aria-label="'+esc(c.year+" "+c.name[lang])+'">'+
-      '<img src="'+c.img+'" alt="'+esc(c.year+" "+c.name[lang])+'" loading="lazy" '+
-      'onerror="this.style.visibility=\'hidden\'">'+
+      '<img src="'+c.img+'" alt="'+esc(c.year+" "+c.name[lang])+'" loading="lazy">'+
       '<span class="evo-year">'+c.year+'</span>'+
       (active?'<span class="evo-now">'+esc(h.nowShowing)+'</span>':"")+
       '<span class="evo-name">'+esc(c.short||c.name[lang])+'</span></button>'+
       '<button type="button" class="evo-info" data-car-info="'+i+'" aria-label="'+
       esc(h.histBtn+": "+c.year+" "+c.name[lang])+'">ⓘ</button></div>';
   }).join("");
+  var evoImgs=$("evoGrid").querySelectorAll("img");
+  for(var ei=0;ei<evoImgs.length;ei++)
+    evoImgs[ei].addEventListener("error",function(){ this.style.visibility="hidden"; });
   $("hsDots").innerHTML=CARS.map(function(c,i){
     return '<button type="button" data-car-show="'+i+'" class="'+(i===carIndex?"on":"")+
       '" aria-label="'+esc(c.year+" "+c.name[lang])+'" aria-pressed="'+(i===carIndex)+'">'+(i+1)+'</button>';
@@ -5000,9 +5004,9 @@ function sourceLinks(query){
     "/w/index.php?search="+q;
   return '<div class="sr-sources"><span style="align-self:center;font-weight:700">'+
     esc(MU().sources)+'</span>'+
-    '<a href="https://www.google.com/search?q='+q+'" target="_blank" rel="noopener">Google ↗</a>'+
-    '<a href="https://www.youtube.com/results?search_query='+q+'" target="_blank" rel="noopener">YouTube ↗</a>'+
-    '<a href="'+wiki+'" target="_blank" rel="noopener">Wikipedia ↗</a></div>';
+    '<a href="https://www.google.com/search?q='+q+'" target="_blank" rel="noopener noreferrer">Google ↗</a>'+
+    '<a href="https://www.youtube.com/results?search_query='+q+'" target="_blank" rel="noopener noreferrer">YouTube ↗</a>'+
+    '<a href="'+wiki+'" target="_blank" rel="noopener noreferrer">Wikipedia ↗</a></div>';
 }
 function jumpToResult(topic,section){
   $("searchResults").hidden=true;
@@ -5062,7 +5066,7 @@ function fetchWikiSummary(query,el){
     var url="https://"+langCode+".wikipedia.org/w/api.php?action=query&format=json&origin=*"+
       "&generator=search&gsrlimit=1&gsrsearch="+encodeURIComponent(query)+
       "&prop=extracts|info&exintro=1&explaintext=1&exsentences=3&inprop=url";
-    return fetch(url).then(function(r){ return r.json(); }).then(function(data){
+    return fetch(url,{credentials:"omit",referrerPolicy:"no-referrer"}).then(function(r){ return r.json(); }).then(function(data){
       var pages=data&&data.query&&data.query.pages;
       if(!pages) return null;
       var first=Object.keys(pages).map(function(k){return pages[k];})
@@ -5076,8 +5080,10 @@ function fetchWikiSummary(query,el){
   .then(function(pg){
     if(!document.body.contains(el)) return;
     if(pg){
-      el.innerHTML='<b>'+esc(m.wikiFrom)+' — '+esc(pg.title)+':</b> '+esc(pg.extract)+
-        ' <a href="'+esc(pg.fullurl)+'" target="_blank" rel="noopener">'+esc(m.readMore)+'</a>';
+      var wikiUrl=/^https:\/\/(en|ur)\.wikipedia\.org\//.test(pg.fullurl||"")?pg.fullurl:
+        "https://"+(lang==="ur"?"ur":"en")+".wikipedia.org/w/index.php?search="+encodeURIComponent(query);
+      el.innerHTML='<b>'+esc(m.wikiFrom)+' — '+esc(pg.title)+':</b> '+esc(String(pg.extract).slice(0,2000))+
+        ' <a href="'+esc(wikiUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(m.readMore)+'</a>';
     }else{
       el.innerHTML='<b>'+esc(m.wikiFrom)+':</b> '+esc(m.wikiFail);
     }
@@ -5086,7 +5092,7 @@ function fetchWikiSummary(query,el){
 
 /* ---- Assistant panel ---- */
 function askAssistant(query,ui){
-  query=(query||"").trim(); if(!query) return;
+  query=(query||"").trim().slice(0,500); if(!query) return;
   var askInputEl=ui&&ui.input?ui.input:$("askInput");
   var answerEl=ui&&ui.answer?ui.answer:$("assistantAnswer");
   askInputEl.value=query;
@@ -5136,7 +5142,7 @@ function askAssistant(query,ui){
   var ctrl=("AbortController" in window)?new AbortController():null;
   var timer=ctrl?setTimeout(function(){ ctrl.abort(); },25000):null;
   fetch(ASSISTANT.apiEndpoint,{
-    method:"POST",
+    method:"POST",credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store",
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify({question:query,context:context,lang:lang,
       subject:"AD-133 I.C. Engines",topic:curTopic,
@@ -5156,7 +5162,7 @@ function askAssistant(query,ui){
     if(!answer||!answer.trim()) throw new Error("empty");
     if(!document.body.contains(daeEl)) return;
     daeEl.innerHTML="<b>DAE.AI Assistant:</b> "+
-      esc(answer.trim()).replace(/\n/g,"<br>");
+      esc(answer.trim().slice(0,8000)).replace(/\n/g,"<br>");
   }).catch(function(){
     if(timer) clearTimeout(timer);
     if(!document.body.contains(daeEl)) return;
@@ -5206,7 +5212,7 @@ function fabContextText(){
 }
 function updateFeedbackLinks(){
   var f=FAB_UI[lang];
-  var text=$("fbInput").value.trim();
+  var text=$("fbInput").value.trim().slice(0,1000);
   var msg=f.greet+"\n\n"+text+"\n\n"+fabContextText();
   $("fbWhats").href="https://wa.me/923061710940?text="+encodeURIComponent(msg);
   $("fbEmail").href="mailto:muhammadahsanzafar9211@gmail.com?subject="+
@@ -5398,7 +5404,7 @@ function syncModeUI(){
   $("assistantBtn").innerHTML='<span class="assistant-logo-inline" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#daeRobot"></use></svg></span>DAE.AI Assistant';
   var q=$("searchInput").value.trim()||
     (topicAlt(curTopic)+" AD-133 I.C. Engines DAE");
-  var google='<a class="mode-btn mode-google" target="_blank" rel="noopener" href="https://www.google.com/search?q='+
+  var google='<a class="mode-btn mode-google" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q='+
     encodeURIComponent(q)+'">'+esc(m.google)+'</a>';
   $("modeActions").innerHTML=teacher
     ? '<button type="button" class="mode-btn" data-mode-action="plan">'+esc(m.plan)+'</button>'+
