@@ -5668,8 +5668,19 @@ requestAnimationFrame(frame);
 var stage=document.getElementById("historyStage");
 var canvas=document.getElementById("benz3d");
 if(!stage||!canvas||!window.THREE) return;
+/* software WebGL (SwiftShader/llvmpipe: weak devices, some browsers) gets a
+   light path — no MSAA, no shadows, simple materials, capped frame rate —
+   so the first frame paints at once instead of a blank stage */
+var softGL=false;
+try{ var _tc=document.createElement("canvas");
+  var _tg=_tc.getContext("webgl2")||_tc.getContext("webgl");
+  if(_tg){ var _dbg=_tg.getExtension("WEBGL_debug_renderer_info");
+    var _rn=_dbg?String(_tg.getParameter(_dbg.UNMASKED_RENDERER_WEBGL)):"";
+    softGL=/swiftshader|llvmpipe|software rasterizer/i.test(_rn);
+    var _lose=_tg.getExtension("WEBGL_lose_context");
+    if(_lose) _lose.loseContext(); } }catch(e){}
 var renderer;
-try{ renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true}); }
+try{ renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:!softGL}); }
 catch(e){ return; }
 if(!renderer) return;
 
@@ -5677,7 +5688,7 @@ var scene=new THREE.Scene();
 scene.background=new THREE.Color(0xaedcf2);
 scene.fog=new THREE.Fog(0xcfe8dd,15,36);
 var camera=new THREE.PerspectiveCamera(42,1.6,0.1,90);
-renderer.shadowMap.enabled=true;
+renderer.shadowMap.enabled=!softGL;
 renderer.shadowMap.type=THREE.PCFShadowMap;
 if("outputColorSpace" in renderer) renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
@@ -5695,7 +5706,7 @@ scene.add(sun);
 var fill=new THREE.DirectionalLight(0xbfe0ff,0.55);
 fill.position.set(-6,3,-5); scene.add(fill);
 try{
-  if(THREE.RoomEnvironment&&THREE.PMREMGenerator){
+  if(!softGL&&THREE.RoomEnvironment&&THREE.PMREMGenerator){
     var pmrem=new THREE.PMREMGenerator(renderer);
     scene.environment=pmrem.fromScene(new THREE.RoomEnvironment(),0.04).texture;
     if("environmentIntensity" in scene) scene.environmentIntensity=0.5;
@@ -5703,9 +5714,12 @@ try{
 }catch(e){}
 
 /* ---- materials ---- */
-function mat(color,rough,metal){ return new THREE.MeshStandardMaterial(
-  {color:color,roughness:rough,metalness:metal}); }
-function paint(color){ return new THREE.MeshPhysicalMaterial(
+function mat(color,rough,metal){ return softGL
+  ? new THREE.MeshLambertMaterial({color:color})
+  : new THREE.MeshStandardMaterial({color:color,roughness:rough,metalness:metal}); }
+function paint(color){ return softGL
+  ? new THREE.MeshLambertMaterial({color:color})
+  : new THREE.MeshPhysicalMaterial(
   {color:color,roughness:0.32,metalness:0.15,clearcoat:0.7,clearcoatRoughness:0.25}); }
 function canvasTex(w,h,draw){
   var c=document.createElement("canvas"); c.width=w; c.height=h;
@@ -5713,7 +5727,7 @@ function canvasTex(w,h,draw){
   var t=new THREE.CanvasTexture(c);
   t.wrapS=t.wrapT=THREE.RepeatWrapping;
   if("colorSpace" in t) t.colorSpace=THREE.SRGBColorSpace;
-  t.anisotropy=4;
+  t.anisotropy=softGL?1:4;
   return t;
 }
 var woodTex=canvasTex(256,256,function(g){
@@ -5746,9 +5760,11 @@ var M={
   woodDark:mat(0x7a5326,0.8,0), woodTan:mat(0xc99a55,0.75,0),
   cream:mat(0xf3e5c0,0.6,0), canvasTan:mat(0xb8a888,0.95,0),
   canvasBlack:mat(0x1d1f22,0.95,0),
-  glass:new THREE.MeshPhysicalMaterial({color:0x7fb8cc,roughness:0.08,metalness:0,
+  glass:softGL?new THREE.MeshLambertMaterial({color:0x7fb8cc,transparent:true,opacity:0.55})
+    :new THREE.MeshPhysicalMaterial({color:0x7fb8cc,roughness:0.08,metalness:0,
     transparent:true,opacity:0.55,clearcoat:1}),
-  glassDark:new THREE.MeshPhysicalMaterial({color:0x18242c,roughness:0.06,metalness:0.2,
+  glassDark:softGL?new THREE.MeshLambertMaterial({color:0x18242c,transparent:true,opacity:0.82})
+    :new THREE.MeshPhysicalMaterial({color:0x18242c,roughness:0.06,metalness:0.2,
     transparent:true,opacity:0.82,clearcoat:1}),
   lens:new THREE.MeshStandardMaterial({color:0xfff3cf,roughness:0.25,
     emissive:0xffdf9e,emissiveIntensity:0.55}),
@@ -6387,12 +6403,17 @@ canvas.addEventListener("wheel",function(e){
 
 /* ---- run state ---- */
 var active=false, stageVisible=true, playingNow=true, speedNow=1, rafId=null, lastTs=null, tAcc=0;
+var forceFrames=0,lastW=0,lastH=0,lastRenderTs=0;
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function resize(){
-  var w=stage.clientWidth||640, h=stage.clientHeight||400;
+  var w=stage.clientWidth, h=stage.clientHeight;
+  if(!w||!h) return;
+  lastW=w; lastH=h;
   var lite=document.body.classList.contains("lite");
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,lite?1.15:1.75));
-  renderer.setSize(w,h,false);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,(lite||softGL)?1:1.75));
+  /* software GL: cap the drawing buffer (CSS stretches it to the stage) */
+  var _sc=softGL?Math.min(1,680/w,440/h):1;
+  renderer.setSize(Math.round(w*_sc),Math.round(h*_sc),false);
   camera.aspect=w/h;
   camera.updateProjectionMatrix();
 }
@@ -6416,9 +6437,17 @@ function setCar(i){
 }
 function frame(ts){
   rafId=null;
-  if(!active||!stageVisible||document.hidden||stage.hidden) return;
+  if(!active) return;
+  /* keep the loop alive while active: an IntersectionObserver callback can
+     arrive after this frame, and a dead loop left a blank stage until reload */
   rafId=requestAnimationFrame(frame);
-  if(!stage.clientWidth||!stage.clientHeight||!curCar) return;
+  if(document.hidden||stage.hidden||!curCar) return;
+  if(!stage.clientWidth||!stage.clientHeight) return;
+  if(!stageVisible&&forceFrames<=0) return;
+  if(softGL&&forceFrames<=0&&ts-lastRenderTs<50) return;
+  if(forceFrames>0) forceFrames--;
+  lastRenderTs=ts;
+  if(stage.clientWidth!==lastW||stage.clientHeight!==lastH) resize();
   var dt=lastTs===null?0.016:Math.min((ts-lastTs)/1000,0.05);
   lastTs=ts;
   var v=playingNow?curCar.speed*speedNow:0;
@@ -6463,6 +6492,18 @@ function frame(ts){
 function startLoop(){
   if(rafId===null&&active){ lastTs=null; rafId=requestAnimationFrame(frame); }
 }
+function kick(){
+  /* paint the first frame synchronously on entry: no waiting on the
+     IntersectionObserver / rAF race, no blank stage on first entry */
+  if(!active) return;
+  forceFrames=Math.max(forceFrames,3);
+  resize();
+  if(rafId!==null){ cancelAnimationFrame(rafId); rafId=null; }
+  lastTs=null;
+  frame(performance.now());
+}
+canvas.addEventListener("webglcontextlost",function(e){ e.preventDefault(); });
+canvas.addEventListener("webglcontextrestored",function(){ lastW=0; lastH=0; kick(); });
 document.addEventListener("visibilitychange",function(){ if(!document.hidden) startLoop(); });
 if("IntersectionObserver" in window){
   new IntersectionObserver(function(en){
@@ -6481,7 +6522,7 @@ window.__benz3d={
     if(active){
       resize();
       if(!curCar) setCar(window.__carIndex||0);
-      startLoop();
+      kick();
     }
   },
   setPlaying:function(p,s){
@@ -6517,8 +6558,19 @@ var stage=document.getElementById("modelStage");
 var canvas=document.getElementById("model3d");
 var labelsEl=document.getElementById("modelLabels");
 if(!stage||!canvas||!window.THREE){ if(stage) stage.hidden=true; return; }
+/* software WebGL (SwiftShader/llvmpipe: weak devices, some browsers) gets a
+   light path — no MSAA, no shadows, simple materials, capped frame rate —
+   so the first frame paints at once instead of a blank stage */
+var softGL=false;
+try{ var _tc=document.createElement("canvas");
+  var _tg=_tc.getContext("webgl2")||_tc.getContext("webgl");
+  if(_tg){ var _dbg=_tg.getExtension("WEBGL_debug_renderer_info");
+    var _rn=_dbg?String(_tg.getParameter(_dbg.UNMASKED_RENDERER_WEBGL)):"";
+    softGL=/swiftshader|llvmpipe|software rasterizer/i.test(_rn);
+    var _lose=_tg.getExtension("WEBGL_lose_context");
+    if(_lose) _lose.loseContext(); } }catch(e){}
 var renderer;
-try{ renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true}); }
+try{ renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:!softGL}); }
 catch(e){ stage.hidden=true; return; }
 if(!renderer){ stage.hidden=true; return; }
 
@@ -6526,7 +6578,7 @@ var scene=new THREE.Scene();
 scene.background=new THREE.Color(0x7fa8c0);
 scene.fog=new THREE.Fog(0x7fa8c0,24,54);
 var camera=new THREE.PerspectiveCamera(40,1.6,0.1,80);
-renderer.shadowMap.enabled=true;
+renderer.shadowMap.enabled=!softGL;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 if("outputColorSpace" in renderer) renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
@@ -6547,7 +6599,7 @@ rim.position.set(-2,5,7); scene.add(rim);
 var glowLight=new THREE.PointLight(0xf59e0b,0,6,1.6);
 scene.add(glowLight);
 try{
-  if(THREE.RoomEnvironment&&THREE.PMREMGenerator){
+  if(!softGL&&THREE.RoomEnvironment&&THREE.PMREMGenerator){
     var pmrem=new THREE.PMREMGenerator(renderer);
     scene.environment=pmrem.fromScene(new THREE.RoomEnvironment(),0.04).texture;
   }
@@ -6560,7 +6612,7 @@ function canvasTex(w,h,draw,rx,ry){
   var t=new THREE.CanvasTexture(c);
   t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(rx||1,ry||1);
   if("colorSpace" in t) t.colorSpace=THREE.SRGBColorSpace;
-  t.anisotropy=4;
+  t.anisotropy=softGL?1:4;
   return t;
 }
 var noiseTex=canvasTex(256,256,function(g,w,h){
@@ -6613,7 +6665,7 @@ var honeyTex=canvasTex(128,128,function(g,w,h){
 
 /* workshop floor */
 var floor=new THREE.Mesh(new THREE.CircleGeometry(15,48),
-  new THREE.MeshStandardMaterial({map:floorTex,color:0x77828b,roughness:0.9,metalness:0.05}));
+  new (softGL?THREE.MeshLambertMaterial:THREE.MeshStandardMaterial)({map:floorTex,color:0x77828b,roughness:0.9,metalness:0.05}));
 floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
 var bayRing=new THREE.Mesh(new THREE.RingGeometry(3.55,3.72,64),
   new THREE.MeshBasicMaterial({color:0xf59e0b,transparent:true,opacity:0.55}));
@@ -6621,13 +6673,15 @@ bayRing.rotation.x=-Math.PI/2; bayRing.position.y=0.012; scene.add(bayRing);
 
 /* ---------- materials ---------- */
 function std(color,rough,metal,extra){
-  var m=new THREE.MeshStandardMaterial({color:color,roughness:rough,metalness:metal});
+  var m=softGL?new THREE.MeshLambertMaterial({color:color})
+    :new THREE.MeshStandardMaterial({color:color,roughness:rough,metalness:metal});
   if(extra) for(var k in extra) m[k]=(k==='emissive')?new THREE.Color(extra[k]):extra[k];
   return m;
 }
 function cast(color){ return std(color,0.58,0.6,{bumpMap:noiseTex,bumpScale:0.18}); }
 function paint(color){
-  return new THREE.MeshPhysicalMaterial({color:color,roughness:0.25,metalness:0.2,
+  return softGL?new THREE.MeshLambertMaterial({color:color})
+    :new THREE.MeshPhysicalMaterial({color:color,roughness:0.25,metalness:0.2,
     clearcoat:0.95,clearcoatRoughness:0.16});
 }
 var MAT={
@@ -6647,9 +6701,13 @@ var MAT={
   ceramic:function(){return std(0xf4f1e8,0.35,0.05);},
   rust:function(){return cast(0x6e4a33);},
   heatSteel:function(){return std(0x7a6a72,0.42,0.85);},
-  glass:function(){return new THREE.MeshPhysicalMaterial({color:0x8fc6d8,roughness:0.08,
+  glass:function(){return softGL
+    ?new THREE.MeshLambertMaterial({color:0x8fc6d8,transparent:true,opacity:0.55})
+    :new THREE.MeshPhysicalMaterial({color:0x8fc6d8,roughness:0.08,
     metalness:0,transparent:true,opacity:0.55});},
-  glassDark:function(){return new THREE.MeshPhysicalMaterial({color:0x16242f,roughness:0.05,
+  glassDark:function(){return softGL
+    ?new THREE.MeshLambertMaterial({color:0x16242f,transparent:true,opacity:0.84})
+    :new THREE.MeshPhysicalMaterial({color:0x16242f,roughness:0.05,
     metalness:0.25,transparent:true,opacity:0.84,clearcoat:1,clearcoatRoughness:0.08});},
   oil:function(){return std(0x8a5a10,0.15,0.1,{transparent:true,opacity:0.85,
     emissive:0x3a2400,emissiveIntensity:0.4});},
@@ -7419,7 +7477,7 @@ function buildCar(){
   });
   label(engineG,1.95,1.45,0,"انجن","Engine",0);
   label(engineG,2.52,1.5,0,"ریڈی ایٹر","Radiator",0);
-  label(transG,1.54,1.18,0.25,"فلائی وہیل + کلچ","Flywheel + Clutch",1);
+  label(transG,1.44,1.24,0.3,"کلچ + فلائی وہیل","CLUTCH + Flywheel",1);
   label(transG,1.42,0.12,0.4,"کلچ باکس (ہاؤسنگ)","Clutch Housing",1);
   label(transG,0.82,1.12,0.3,"گیئر باکس","Gearbox",1);
   label(transG,-0.55,0.9,0,"پروپیلر شافٹ","Propeller Shaft",1);
@@ -8898,6 +8956,7 @@ var azimuth=0.55,polar=1.08,dist=7.5,distTarget=7.5;
 var lookTarget=new THREE.Vector3(0,1.6,0),lookCurrent=lookTarget.clone();
 var explodeT=0,userHold=0,dragging=false,lastX=0,lastY=0;
 var pointers={},pinchDist=0,rafId=null,lastTs=null,stageVisible=true;
+var forceFrames=0,lastW=0,lastH=0,lastRenderTs=0;
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(reduced) state.playing=false;
 
@@ -9001,6 +9060,8 @@ function updateLabels(){
       }
       if(!moved) break;
     }
+    x=Math.min(Math.max(x,lw/2+10),Math.max(lw/2+10,w-lw/2-10));
+    y=Math.min(Math.max(y,lh+14),Math.max(lh+14,h-8));
     placed.push({x:x,y:y,w:lw});
     el.style.transform="translate(-50%,-135%) translate("+
       x.toFixed(1)+"px,"+y.toFixed(1)+"px)";
@@ -9029,9 +9090,13 @@ function updateRpm(dt){
     "CRANKSHAFT · "+(state.crankDeg/360).toFixed(1)+" rev";
 }
 function resize(){
-  var w=stage.clientWidth||640,h=stage.clientHeight||400;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,state.lite?1:1.6));
-  renderer.setSize(w,h,false);
+  var w=stage.clientWidth,h=stage.clientHeight;
+  if(!w||!h) return;
+  lastW=w; lastH=h;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,(state.lite||softGL)?1:1.6));
+  /* software GL: cap the drawing buffer (CSS stretches it to the stage) */
+  var _sc=softGL?Math.min(1,680/w,440/h):1;
+  renderer.setSize(Math.round(w*_sc),Math.round(h*_sc),false);
   camera.aspect=w/h;
   camera.updateProjectionMatrix();
   if(cur){
@@ -9041,13 +9106,23 @@ function resize(){
 }
 function frame(ts){
   rafId=null;
-  if(!state.active||!stageVisible||document.hidden||stage.hidden) return;
+  if(!state.active) return;
+  /* keep the loop alive while active: an IntersectionObserver callback can
+     arrive after this frame, and a dead loop left a blank stage (RPM 0)
+     until reload */
   rafId=requestAnimationFrame(frame);
-  if(!stage.clientWidth||!stage.clientHeight||!cur) return;
+  if(document.hidden||stage.hidden||!cur) return;
+  if(!stage.clientWidth||!stage.clientHeight) return;
+  if(!stageVisible&&forceFrames<=0) return;
+  if(softGL&&forceFrames<=0&&ts-lastRenderTs<50) return;
+  if(forceFrames>0) forceFrames--;
+  lastRenderTs=ts;
+  if(stage.clientWidth!==lastW||stage.clientHeight!==lastH) resize();
   var dt=lastTs===null?0.016:Math.min((ts-lastTs)/1000,0.05);
   lastTs=ts;
   if(state.playing&&!reduced) state.time+=dt*state.speed;
-  if(cur.tick) cur.tick(state.time,dt,state);
+  if(cur.tick){ try{ cur.tick(state.time,dt,state); }
+    catch(e){ cur.tick=null; if(window.console) console.error(e); } }
   /* Topic 4: caption follows the stroke automatically */
   if(state.topic===4&&state.autoStep>=0&&state.autoStep!==state.step){
     var s=state.autoStep;
@@ -9088,6 +9163,18 @@ function frame(ts){
 function startLoop(){
   if(rafId===null&&state.active){ lastTs=null; rafId=requestAnimationFrame(frame); }
 }
+function kick(){
+  /* paint the first frame synchronously on entry: no waiting on the
+     IntersectionObserver / rAF race, no blank stage on first entry */
+  if(!state.active) return;
+  forceFrames=Math.max(forceFrames,3);
+  resize();
+  if(rafId!==null){ cancelAnimationFrame(rafId); rafId=null; }
+  lastTs=null;
+  frame(performance.now());
+}
+canvas.addEventListener("webglcontextlost",function(e){ e.preventDefault(); });
+canvas.addEventListener("webglcontextrestored",function(){ lastW=0; lastH=0; kick(); });
 /* orbit controls: drag rotate, pinch / wheel zoom (vertical scroll stays) */
 canvas.addEventListener("pointerdown",function(e){
   pointers[e.pointerId]={x:e.clientX,y:e.clientY};
@@ -9138,12 +9225,17 @@ window.addEventListener("resize",function(){
 window.__model3d={
   setTopic:function(topic,lang){
     state.lang=lang||state.lang;
-    if(topic===state.topic&&cur){ applyHighlight(); resize(); return; }
+    if(topic===state.topic&&cur){ applyHighlight(); kick(); return; }
     state.topic=topic;
     state.autoStep=-1;
-    buildTopic(topic);
-    resize();
-    startLoop();
+    try{ buildTopic(topic); }
+    catch(e){
+      /* never leave a dark blank stage: fall back to the 2D diagram below */
+      if(window.console) console.error(e);
+      cur=null; stage.hidden=true; return;
+    }
+    stage.hidden=false;
+    kick();
   },
   setStep:function(topic,step){
     if(topic!==state.topic) return;
@@ -9169,7 +9261,7 @@ window.__model3d={
   },
   setActive:function(on){
     state.active=!!on;
-    if(state.active){ resize(); startLoop(); }
+    if(state.active) kick();
   }
 };
 /* restored session: main script already opened a lesson before we loaded */
@@ -9185,10 +9277,10 @@ if(!stage.hidden){
     state.playing=playBtn?playBtn.getAttribute("aria-pressed")==="true":true;
     if(reduced) state.playing=false;
     state.topic=topic;
-    buildTopic(topic);
+    try{ buildTopic(topic); }
+    catch(e){ if(window.console) console.error(e); cur=null; stage.hidden=true; return; }
     state.active=true;
-    resize();
-    startLoop();
+    kick();
   }
 }
 })();
