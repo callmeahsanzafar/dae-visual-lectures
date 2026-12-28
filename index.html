@@ -1338,7 +1338,7 @@ main.wrap{padding-bottom:118px}
   .engine-head{flex-wrap:nowrap;gap:6px}
   .engine-head .t{white-space:normal;overflow:visible;font-size:.86rem;line-height:1.45;min-width:0}
   .theory-btn{flex:none}
-  body.topic-model .canvas-wrap{height:clamp(248px,35dvh,332px)}
+  body.topic-model .canvas-wrap{height:clamp(302px,44dvh,402px)}
   body.topic-history .canvas-wrap{height:clamp(238px,33dvh,320px)}
   .engine-controls,.step-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
     gap:6px;padding:7px 8px 9px}
@@ -1346,7 +1346,7 @@ main.wrap{padding-bottom:118px}
   .engine-controls .btn,.step-controls .btn,body.topic-model .step-controls .btn{
     min-width:0;font-size:.72rem;line-height:1.45;white-space:normal;min-height:46px;
     padding:2px 3px;text-align:center;overflow-wrap:break-word}
-  .model-label{font-size:.74rem;padding:1px 9px 2px}
+  .model-label{font-size:.68rem;padding:0 7px 1px;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
   .model-badge{max-width:88%}
   .dae-fab{min-height:54px;padding:4px;padding-inline:4px 14px;gap:8px;
     bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -3456,7 +3456,7 @@ var LESSONS = {
 2:{icon:"🚗",visual:"car",
  ur:{intro:"گاڑی صرف انجن کا نام نہیں — یہ کئی نظاموں کا مجموعہ ہے جو مل کر چلتے ہیں۔ آج ہم پورا نقشہ دیکھیں گے: طاقت کہاں بنتی ہے، پہیوں تک کیسے پہنچتی ہے، اور گاڑی رکتی اور مڑتی کیسے ہے۔",
   steps:[["انجن — Engine","طاقت یہاں بنتی ہے۔ فیول جلتا ہے، پسٹن حرکت کرتا ہے اور کرینک شافٹ گھومتی ہے۔"],
-   ["ٹرانسمیشن — Transmission","کلچ، گیئر باکس، ڈرائیو شافٹ اور ڈفرینشل طاقت کو انجن سے پہیوں تک پہنچاتے ہیں اور رفتار بدلتے ہیں۔"],
+   ["ٹرانسمیشن — Transmission","طاقت کا راستہ دیکھیں: انجن ← فلائی وہیل ← کلچ (کلچ باکس کے اندر) ← گیئر باکس ← پروپیلر شافٹ ← ڈفرینشل ← ایکسل ← پچھلے پہیے۔ کلچ پیڈل دبانے سے پریشر پلیٹ اٹھتی ہے، کلچ ڈسک آزاد ہو جاتی ہے اور طاقت کٹ جاتی ہے؛ پیڈل چھوڑنے سے ڈسک فلائی وہیل اور پریشر پلیٹ کے درمیان دب کر طاقت آگے بھیجتی ہے۔ اینیمیشن میں یہ جوڑنا اور کاٹنا باری باری نظر آئے گا۔"],
    ["چیسس، اسٹیئرنگ، سسپنشن","چیسس گاڑی کا ڈھانچہ ہے؛ اسٹیئرنگ سمت بدلتا ہے اور سسپنشن جھٹکے جذب کر کے سفر آرام دہ بناتا ہے۔"],
    ["بریک اور الیکٹریکل نظام","بریک گاڑی روکتا ہے؛ بیٹری، اسٹارٹر اور لائٹس الیکٹریکل نظام سے چلتے ہیں۔ حفاظت کے لیے بریک سب سے اہم ہے۔"]],
   facts:[["4","بڑے نظام"],["1","طاقت کا راستہ"],["2","حفاظت: بریک + اسٹیئرنگ"]],
@@ -3482,7 +3482,7 @@ var LESSONS = {
   summary:"گاڑی کئی نظاموں کا مجموعہ ہے: انجن طاقت بناتا ہے، کلچ اور گیئر باکس اسے پہیوں تک پہنچاتے ہیں، ڈفرینشل موڑ آسان کرتا ہے، سسپنشن جھٹکے جذب کرتا ہے، اسٹیئرنگ سمت دیتا ہے اور بریک روکتا ہے۔ طاقت کا راستہ یاد کر لیں تو پوری گاڑی سمجھ آ جاتی ہے۔"},
  en:{intro:"A vehicle is not just an engine — it is a team of systems working together. Today we see the whole map: where power is made, how it reaches the wheels, and how the vehicle stops and turns.",
   steps:[["Engine","Power is made here. Fuel burns, the piston moves and the crankshaft turns."],
-   ["Transmission","Clutch, gearbox, drive shaft and differential carry power from the engine to the wheels and change speed."],
+   ["Transmission","Follow the power: Engine \u2192 Flywheel \u2192 Clutch (inside the clutch housing) \u2192 Gearbox \u2192 Propeller Shaft \u2192 Differential \u2192 Axles \u2192 Rear Wheels. Pressing the clutch pedal lifts the pressure plate, the clutch disc runs free and power is cut; releasing the pedal clamps the disc between flywheel and pressure plate and power flows again. Watch the animation engage and disengage in turn."],
    ["Chassis, Steering, Suspension","The chassis is the frame; steering changes direction and suspension absorbs shocks for a comfortable ride."],
    ["Brakes & Electrical System","Brakes stop the vehicle; battery, starter and lights run on the electrical system. For safety, brakes come first."]],
   facts:[["4","Main systems"],["1","Power path"],["2","Safety: brake + steering"]],
@@ -3508,10 +3508,10 @@ var LESSONS = {
   summary:"A vehicle is a team of systems: the engine makes power, clutch and gearbox deliver it to the wheels, the differential makes turns easy, suspension absorbs shocks, steering gives direction and brakes stop it. Learn the power flow and the whole vehicle makes sense."}},
 3:{icon:"⚙️",visual:"engine",
  ur:{intro:"آج انجن کو کھول کر دیکھتے ہیں: ہر پرزہ کہاں ہے اور کیا کرتا ہے۔ ساتھ اصل جیسا 3D انجن چل رہا ہے — گھما کر دیکھیں، حصے الگ کر کے بھی دیکھیں۔",
-  steps:[["سلنڈر ہیڈ — Cylinder Head","ہیڈ میں والو، کیم شافٹ اور اسپارک پلگ ہوتے ہیں؛ نیچے کمبشن چیمبر بنتا ہے۔ ہیڈ گیسکٹ ہیڈ اور بلاک کے درمیان سیل کرتی ہے۔"],
+  steps:[["سلنڈر ہیڈ — Cylinder Head","اوپر والو کور، اس کے نیچے سلنڈر ہیڈ: اس میں کیم شافٹ، والو + اسپرنگ، اسپارک پلگ اور انٹیک مینی فولڈ ہیں؛ نیچے کمبشن چیمبر بنتا ہے اور ہیڈ گیسکٹ ہیڈ و بلاک کے درمیان سیل کرتی ہے۔ ہر حصہ نمایاں ہو کر نام کے ساتھ نظر آئے گا۔"],
    ["بلاک اور پسٹن — Block & Pistons","بلاک میں سلنڈر بنے ہوتے ہیں۔ پسٹن اوپر نیچے چلتا ہے، رنگ کمپریشن سیل کرتے اور آئل روکتے ہیں، کنیکٹنگ راڈ پسٹن کو کرینک سے جوڑتی ہے۔"],
-   ["کرینک شافٹ اور فلائی وہیل","کرینک شافٹ سیدھی حرکت کو گھومتی حرکت میں بدلتی ہے۔ فلائی وہیل اپنی جڑت سے رفتار ہموار رکھتا ہے اور کلچ اسی سے جڑتا ہے۔"],
-   ["آئل سمپ — Oil Pan","نیچے آئل سمپ (آئل پین) میں انجن آئل جمع ہوتا ہے۔ یہیں سے پمپ آئل اٹھا کر پورے انجن میں بھیجتا ہے۔"]],
+   ["کرینک شافٹ اور فلائی وہیل","کرینک شافٹ پسٹن کی سیدھی حرکت کو گھومتی حرکت میں بدلتی ہے۔ سائیڈ پر فلائی وہیل اسی محور پر اسی رفتار سے گھومتا ہے، اور اگلے سرے پر ٹائمنگ گیئر + بیلٹ کیم شافٹ کو آدھی رفتار پر چلاتے ہیں۔ فلائی وہیل جڑت سے رفتار ہموار رکھتا ہے اور کلچ اسی سے جڑتا ہے۔"],
+   ["آئل سمپ — Oil Pan","نیچے آئل پین / سمپ میں انجن آئل جمع ہوتا ہے۔ ساتھ لگے حصے بھی دیکھیں: آئل فلٹر، اسٹارٹر موٹر، آلٹرنیٹر اور واٹر پمپ — سب نام کے ساتھ نمایاں ہیں۔"]],
   facts:[["2","بڑے حصے: ہیڈ + بلاک"],["3","پسٹن رنگز عام طور پر"],["720°","ایک مکمل سائیکل"]],
   theory:[["سلنڈر ہیڈ اور بلاک","سلنڈر بلاک انجن کا ڈھانچہ ہے جس میں سلنڈر بنے ہوتے ہیں؛ اوپر سلنڈر ہیڈ لگتا ہے جس میں والو، اسپارک پلگ (پیٹرول) یا انجیکٹر (ڈیزل) ہوتے ہیں۔ دونوں کے درمیان ہیڈ گیسکٹ سیل کرتی ہے تاکہ کمپریشن اور کولنٹ/آئل لیک نہ ہو۔ نیچے آئل سمپ (کرینک کیس) آئل جمع کرتا ہے۔",
     ["بلاک: سلنڈر اور کرینک شافٹ کا گھر","ہیڈ: والو اور کمبشن چیمبر","ہیڈ گیسکٹ: کمپریشن کی سیل"]],
@@ -7005,8 +7005,11 @@ function inlineEngine(parent,opts){
   plenum.rotation.z=Math.PI/2;
   var throttle=grp(1.25,headY+0.62,-1.0,intakeG);
   var tb=cyl(0.21,0.21,0.3,MAT.aluDark(),0,0,0,throttle,28); tb.rotation.z=Math.PI/2;
-  var butterfly=cyl(0.185,0.185,0.02,MAT.brass(),0,0,0,throttle,28);
-  butterfly.rotation.z=Math.PI/2;
+  var butterfly=grp(0,0,0,throttle);
+  var bfPlate=cyl(0.185,0.185,0.02,MAT.brass(),0,0,0,butterfly,28);
+  bfPlate.rotation.z=Math.PI/2;
+  var bfShaft=cyl(0.02,0.02,0.44,MAT.steel(),0,0,0,butterfly,10);
+  bfShaft.rotation.x=Math.PI/2;
   tube([[1.45,headY+0.62,-1.0],[2.0,headY+0.75,-0.8],[2.35,headY+0.6,-0.2]],
     0.17,MAT.rubber(),intakeG,26);
   /* exhaust manifold (front-low) */
@@ -7028,6 +7031,26 @@ function inlineEngine(parent,opts){
   var crankG=grp(0,0,0,g);
   var crank=crankshaft(crankG,xs,crankR);
   var fly=flywheel(crankG,0.52); fly.position.set(-1.95,0,0);
+  /* --- timing drive: exposed gears + belt at the front end (axis X) --- */
+  var timingDrive=grp(0,0,0,g);
+  var camGear=gear(0.4,0.09,24,MAT.steelDark(),timingDrive);
+  camGear.position.set(1.9,headY+0.62,-0.05);
+  camGear.rotation.order="YXZ"; camGear.rotation.y=Math.PI/2;
+  var crankGear=gear(0.2,0.09,12,MAT.steel(),timingDrive);
+  crankGear.position.set(1.9,0,-0.05);
+  crankGear.rotation.order="YXZ"; crankGear.rotation.y=Math.PI/2;
+  var camStub=cyl(0.055,0.055,0.55,MAT.steel(),1.68,headY+0.62,-0.05,timingDrive,14);
+  camStub.rotation.z=Math.PI/2;
+  tube([[1.9,headY+0.62,0.35],[1.9,1.0,0.24],[1.9,0,0.15]],0.045,MAT.rubber(),timingDrive,20);
+  tube([[1.9,headY+0.62,-0.45],[1.9,1.0,-0.34],[1.9,0,-0.25]],0.045,MAT.rubber(),timingDrive,20);
+  /* --- water pump on the front side, belt pulley on crank axis line --- */
+  var waterPump=grp(1.58,0.82,0.55,g);
+  var wpBody=cyl(0.23,0.26,0.3,MAT.aluDark(),0,0,0,waterPump,28);
+  wpBody.rotation.z=Math.PI/2;
+  var wpPulley=pulley(0.2,MAT.steelDark(),waterPump);
+  wpPulley.rotation.order="YXZ"; wpPulley.rotation.y=Math.PI/2;
+  wpPulley.position.set(0.24,0,0);
+  tube([[1.58,1.02,0.55],[1.5,1.35,0.45],[1.35,headY+0.1,0.3]],0.07,MAT.rubber(),g,20);
   /* --- oil pan (explodes down) --- */
   var panG=grp(0,0,0,g);
   box(3.24,0.1,1.04,MAT.steelDark(),0,-0.38,0,panG);
@@ -7039,19 +7062,27 @@ function inlineEngine(parent,opts){
   return {group:g,blockG:blockG,headG:headG,coverG:coverG,intakeG:intakeG,
     exhaustG:exhaustG,pistonsG:pistonsG,crankG:crankG,panG:panG,timing:timing,
     alt:alt,filt:filt,starter:starter,xs:xs,crankR:crankR,rodLen:rodLen,
-    pistons:pistons,rods:rods,crank:crank,cam:cam,valves:valves,
+    pistons:pistons,rods:rods,crank:crank,cam:cam,valves:valves,fly:fly,
+    timingDrive:timingDrive,camGear:camGear,crankGear:crankGear,
+    waterPump:waterPump,wpPulley:wpPulley,
     crankPulley:crankPulley,butterfly:butterfly,deckY:deckY,headY:headY};
 }
 function tickInline(E,ang){
   /* ang = crank angle rad; piston/rod/valve kinematics */
   E.crank.rotation.x=ang;
+  E.fly.rotation.x=ang;                 /* flywheel: same axle + speed as crank */
   E.cam.rotation.x=ang/2;
-  E.crankPulley.rotation.x=ang;
+  /* gear()/pulley() discs face Z; turned to face X with rotation.y, so the
+     spin about their own axle is rotation.z (rotation.x made them wobble) */
+  E.crankPulley.rotation.z=ang;
+  E.crankGear.rotation.z=ang;
+  E.camGear.rotation.z=ang/2;           /* timing belt: same direction, half speed */
+  E.wpPulley.rotation.z=ang*1.1;
   if(E.alt.userData.pulley) E.alt.userData.pulley.rotation.z=ang*2.2;
   E.xs.forEach(function(x,i){
     var ph=[0,Math.PI,Math.PI,0][i%4];
     var a=ang+ph;
-    var pinY=Math.cos(a)*E.crankR, pinZ=-Math.sin(a)*E.crankR;
+    var pinY=Math.cos(a)*E.crankR, pinZ=Math.sin(a)*E.crankR;
     var dy=Math.sqrt(Math.max(E.rodLen*E.rodLen-pinZ*pinZ,0.01));
     var wristY=pinY+dy;
     E.pistons[i].position.y=wristY+0.06;
@@ -7062,7 +7093,7 @@ function tickInline(E,ang){
     var lift=Math.max(0,Math.sin(ang/2+v.phase))*0.09;
     v.obj.position.y=v.baseY-lift;
   });
-  if(E.butterfly) E.butterfly.rotation.x=0.5+Math.sin(ang*0.25)*0.35;
+  if(E.butterfly) E.butterfly.rotation.y=0.5+Math.sin(ang*0.25)*0.35;
 }
 
 /* ---------- Topic 2: complete car with labelled systems ---------- */
@@ -7212,26 +7243,128 @@ function buildCar(){
   box(0.12,0.14,1.4,MAT.plastic(),0,-0.43,0,radiator);
   tube([[2.45,1.18,0.4],[2.25,1.22,0.25],[2.05,1.12,0.15]],0.06,MAT.rubber(),engineG,20);
   tube([[2.45,0.55,-0.4],[2.25,0.6,-0.25],[2.05,0.7,-0.15]],0.06,MAT.rubber(),engineG,20);
-  /* transmission */
+  /* transmission: engine -> flywheel -> clutch (in clutch housing) ->
+     gearbox -> propeller shaft -> differential -> drive axles -> rear wheels.
+     Every rotating part spins about its own axle: crank/clutch/gearbox/
+     prop-shaft axis is X, differential ring gear / axles / wheels axis is Z. */
   var transG=grp(0,0,0,root);
-  var gearbox=grp(1.05,0.58,0,transG);
-  var gbBody=cyl(0.3,0.36,0.85,MAT.aluDark(),0,0,0,gearbox,26); gbBody.rotation.z=Math.PI/2;
-  var bell=cyl(0.42,0.3,0.35,MAT.aluDark(),0.55,0.02,0,gearbox,26); bell.rotation.z=Math.PI/2;
-  for(var gb=0;gb<5;gb++){
-    var rib=tor(0.33,0.025,MAT.alu(),-0.3+gb*0.16,0,0,gearbox); rib.rotation.y=Math.PI/2;
+  var AXIS_Y=0.62;
+  /* flywheel (engine side, always spins with the engine) */
+  var flySpin=grp(1.54,AXIS_Y,0,transG);
+  var flyDisc=cyl(0.34,0.34,0.07,MAT.castIron(),0,0,0,flySpin,40);
+  flyDisc.rotation.z=Math.PI/2;
+  for(var ft=0;ft<28;ft++){
+    var fa=ft/28*Math.PI*2;
+    var ftooth=box(0.07,0.05,0.045,MAT.steelDark(),0,Math.cos(fa)*0.355,Math.sin(fa)*0.355,flySpin);
+    ftooth.rotation.x=-fa;
   }
-  var shaft=cyl(0.055,0.055,2.1,MAT.steelDark(),-0.55,0.52,0,transG,16);
-  shaft.rotation.z=Math.PI/2;
-  [-1.45,0.35].forEach(function(x){
-    sph(0.1,MAT.steelDark(),x,0.52,0,transG);
+  bolt(0.05,0.2,0,flySpin,0.04).rotation.z=Math.PI/2;   /* timing marker */
+  /* clutch disc: friction plate, clamped between flywheel and pressure plate */
+  var discSpin=grp(1.44,AXIS_Y,0,transG);
+  var discPlate=cyl(0.27,0.27,0.035,std(0x7a4a28,0.85,0.1),0,0,0,discSpin,36);
+  discPlate.rotation.z=Math.PI/2;
+  var discHub=cyl(0.09,0.09,0.12,MAT.steelDark(),-0.03,0,0,discSpin,18);
+  discHub.rotation.z=Math.PI/2;
+  for(var ds=0;ds<6;ds++){
+    var da=ds/6*Math.PI*2;
+    var damp=cyl(0.035,0.035,0.05,MAT.steel(),0,Math.cos(da)*0.16,Math.sin(da)*0.16,discSpin,10);
+    damp.rotation.z=Math.PI/2;
+  }
+  /* pressure plate + cover: bolted to flywheel, spins with engine,
+     slides back (away from flywheel) when the pedal is pressed */
+  var pressSpin=grp(1.35,AXIS_Y,0,transG);
+  var pressPlate=cyl(0.3,0.3,0.05,MAT.aluDark(),0,0,0,pressSpin,36);
+  pressPlate.rotation.z=Math.PI/2;
+  var pressCover=cyl(0.33,0.33,0.04,MAT.steelDark(),-0.09,0,0,pressSpin,36);
+  pressCover.rotation.z=Math.PI/2;
+  for(var pf=0;pf<8;pf++){
+    var pa=pf/8*Math.PI*2;
+    var finger=box(0.16,0.035,0.07,MAT.steel(),-0.1,Math.cos(pa)*0.13,Math.sin(pa)*0.13,pressSpin);
+    finger.rotation.x=-pa;
+  }
+  /* clutch housing (bell housing): cutaway shell so the clutch stays visible */
+  var clutchBox=grp(1.42,AXIS_Y,0,transG);
+  var bellShell=mesh(new THREE.CylinderGeometry(0.44,0.36,0.42,36,1,true),
+    std(0x8d959d,0.45,0.8,{transparent:true,opacity:0.3,side:THREE.DoubleSide}),
+    0,0,0,clutchBox);
+  bellShell.rotation.z=Math.PI/2; bellShell.castShadow=false;
+  var bellRing=tor(0.44,0.045,MAT.aluDark(),0.21,0,0,clutchBox);
+  bellRing.rotation.y=Math.PI/2;
+  var bellRing2=tor(0.36,0.04,MAT.aluDark(),-0.21,0,0,clutchBox);
+  bellRing2.rotation.y=Math.PI/2;
+  for(var br=0;br<6;br++){
+    var ba=br/6*Math.PI*2;
+    bolt(0.24,Math.cos(ba)*0.44,Math.sin(ba)*0.44,clutchBox,0.032).rotation.z=Math.PI/2;
+  }
+  /* release bearing + fork: pedal pressed -> bearing pushes the fingers */
+  var releaseBearing=grp(1.16,AXIS_Y,0,transG);
+  var relRing=tor(0.13,0.045,MAT.steel(),0,0,0,releaseBearing);
+  relRing.rotation.y=Math.PI/2;
+  var fork=box(0.05,0.5,0.06,MAT.steelDark(),-0.04,0.32,0.12,releaseBearing);
+  fork.rotation.z=0.35;
+  /* gearbox with a visible gear pair in a cutaway window (near side) */
+  var gearbox=grp(0.82,AXIS_Y,0,transG);
+  var gbBody=cyl(0.3,0.35,0.78,MAT.aluDark(),0,0,0,gearbox,28);
+  gbBody.rotation.z=Math.PI/2;
+  for(var gb=0;gb<5;gb++){
+    var rib=tor(0.325,0.025,MAT.alu(),-0.3+gb*0.16,0,0,gearbox);
+    rib.rotation.y=Math.PI/2;
+  }
+  var gbGearA=gear(0.17,0.08,16,MAT.steel(),gearbox);
+  gbGearA.position.set(0.05,0.1,0.3);
+  gbGearA.rotation.order="YXZ"; gbGearA.rotation.y=Math.PI/2;
+  var gbGearB=gear(0.125,0.08,12,MAT.brass(),gearbox);
+  gbGearB.position.set(0.05,-0.19,0.3);
+  gbGearB.rotation.order="YXZ"; gbGearB.rotation.y=Math.PI/2;
+  var gearLever2=box(0.05,0.42,0.05,MAT.steelDark(),-0.15,0.42,0,gearbox);
+  gearLever2.rotation.z=0.3;
+  sph(0.055,MAT.black(),-0.28,0.62,0,gearbox);
+  /* propeller (drive) shaft with universal joints, spins about X */
+  var propSpin=grp(-0.55,0.56,0,transG);
+  var propShaft=cyl(0.055,0.055,1.95,MAT.steelDark(),0,0,0,propSpin,16);
+  propShaft.rotation.z=Math.PI/2;
+  [-0.92,0.92].forEach(function(x){
+    box(0.07,0.24,0.07,MAT.steel(),x,0,0,propSpin);       /* U-joint cross */
+    box(0.07,0.07,0.24,MAT.steel(),x,0,0,propSpin);
+    sph(0.085,MAT.steelDark(),x,0,0,propSpin);
   });
+  box(1.7,0.035,0.035,MAT.yellow(),0,0.06,0,propSpin);    /* paint stripe: rotation visible */
+  var centreBearing=tor(0.11,0.04,MAT.black(),-0.55,0.56,0,transG);
+  centreBearing.rotation.y=Math.PI/2;
+  /* differential: pinion (axis X) drives ring gear + carrier (axis Z) */
   var diff=grp(-1.62,0.52,0,transG);
   sph(0.27,MAT.castIron(),0,0,0,diff).scale.set(1.15,1,1);
-  var pinion=cyl(0.09,0.13,0.34,MAT.castIron(),0.32,0,0,diff,18); pinion.rotation.z=Math.PI/2;
-  [-1,1].forEach(function(s){
-    var axle=cyl(0.05,0.05,0.75,MAT.steelDark(),0,0,s*0.55,diff,14);
+  var pinionSpin=grp(0.34,0,0,diff);
+  var pinion=gear(0.13,0.1,10,MAT.steel(),pinionSpin);
+  pinion.rotation.order="YXZ"; pinion.rotation.y=Math.PI/2;
+  var ringSpin=grp(0,0,0.1,diff);
+  var ringGear=gear(0.25,0.07,24,MAT.steelDark(),ringSpin);
+  var carrier=box(0.3,0.3,0.16,MAT.castIron(),0,0,-0.05,ringSpin);
+  /* drive axles to the rear wheels (axis Z) */
+  var axleSpins=[];
+  [-1,1].forEach(function(sgn){
+    var axleSpin=grp(-1.62,0.52,sgn*0.5,transG);
+    var axle=cyl(0.05,0.05,0.72,MAT.steelDark(),0,0,0,axleSpin,14);
     axle.rotation.x=Math.PI/2;
+    var flange=cyl(0.11,0.11,0.05,MAT.steel(),0,0,sgn*0.34,axleSpin,20);
+    flange.rotation.x=Math.PI/2;
+    bolt(0.07,0,sgn*0.38,axleSpin,0.028).rotation.x=Math.PI/2;
+    axleSpins.push(axleSpin);
   });
+  /* glowing power pulses travelling engine -> clutch -> gearbox -> shaft ->
+     differential -> axles -> rear wheels (shown on the transmission step) */
+  var powerCurve=new THREE.CatmullRomCurve3([
+    new THREE.Vector3(1.95,0.78,0),new THREE.Vector3(1.5,AXIS_Y,0),
+    new THREE.Vector3(1.05,AXIS_Y,0),new THREE.Vector3(0.2,0.56,0),
+    new THREE.Vector3(-1.0,0.54,0),new THREE.Vector3(-1.62,0.52,0),
+    new THREE.Vector3(-1.62,0.5,0.82)]);
+  var powerDots=[];
+  var powerMat=std(0xf59e0b,0.25,0,{transparent:true,opacity:0.95,
+    emissive:0xf59e0b,emissiveIntensity:1.4});
+  for(var pd=0;pd<9;pd++){
+    var dot=sph(0.055,powerMat,0,0,0,transG); dot.castShadow=false;
+    powerDots.push(dot);
+  }
   /* brakes + electrical */
   var brakeG=grp(0,0,0,root);
   var calipers=[];
@@ -7269,24 +7402,66 @@ function buildCar(){
   reg(bodyG,2,new THREE.Vector3(0,1.05,0));
   reg(brakeG,3,new THREE.Vector3(0,0.35,0.55));
   wheels.forEach(function(w,i){
-    reg(w,3,new THREE.Vector3(0,0,(i%2? -0.85:0.85)));
+    reg(w,i>=2?1:3,new THREE.Vector3(0,0,(i%2? -0.85:0.85)));
   });
   label(engineG,1.95,1.45,0,"انجن","Engine",0);
   label(engineG,2.52,1.5,0,"ریڈی ایٹر","Radiator",0);
-  label(transG,1.05,0.92,0.35,"گیئر باکس","Gearbox",1);
-  label(transG,-0.55,0.85,0,"ڈرائیو شافٹ","Drive Shaft",1);
-  label(transG,-1.62,1.0,0,"ڈفرینشل","Differential",1);
+  label(transG,1.54,1.18,0.25,"فلائی وہیل + کلچ","Flywheel + Clutch",1);
+  label(transG,1.42,0.12,0.4,"کلچ باکس (ہاؤسنگ)","Clutch Housing",1);
+  label(transG,0.82,1.12,0.3,"گیئر باکس","Gearbox",1);
+  label(transG,-0.55,0.9,0,"پروپیلر شافٹ","Propeller Shaft",1);
+  label(transG,-1.62,1.05,0.3,"ڈفرینشل + ایکسل","Differential + Axles",1);
+  label(transG,-1.62,0.08,0.85,"پچھلے پہیے (ڈرائیون)","Rear Wheels (Driven)",1);
   label(chassisG,-0.3,0.6,0.85,"چیسس + سسپنشن","Chassis + Suspension",2);
+  label(chassisG,1.78,0.95,0.6,"اسٹیئرنگ","Steering",2);
   label(brakeG,1.42,1.0,0.95,"بریک","Brake",3);
+  label(brakeG,2.15,1.35,-0.55,"بیٹری","Battery",3);
   var bodyMats=[];
   bodyG.traverse(function(o){ if(o.isMesh) bodyMats.push(o.material); });
+  var flyAng=0,downAng=0,frontAng=0,engageFactor=1;
   return {group:root,dist:6.3,lookY:0.95,az:0.62,
     focus:[new THREE.Vector3(1.6,0.95,0),new THREE.Vector3(-0.2,0.7,0),
            new THREE.Vector3(0,1.0,0),new THREE.Vector3(0.8,0.8,0)],
     tick:function(t,dt,state){
-      var spin=state.playing?dt*state.speed*2.4:0;
-      wheels.forEach(function(w){ w.rotation.z-=spin; });
-      shaft.rotation.x+=spin*2;
+      /* clutch cycle on the transmission step: engaged (pedal up, disc
+         clamped, power flows) then disengaged (pedal pressed, pressure
+         plate lifts, disc + everything downstream slows to a stop while
+         the flywheel keeps spinning with the engine) */
+      var cyc=t%6, engage=1;
+      if(state.step===1){
+        if(cyc<3.4) engage=1;
+        else if(cyc<4.0) engage=1-(cyc-3.4)/0.6;
+        else if(cyc<5.4) engage=0;
+        else engage=(cyc-5.4)/0.6;
+      }
+      engageFactor+=(engage-engageFactor)*Math.min(1,dt*7);
+      var base=state.playing?dt*state.speed*2.6:0;
+      flyAng+=base;                       /* engine side */
+      downAng+=base*engageFactor;         /* clutch disc onwards */
+      frontAng+=base*(state.step===1?0.12:1);
+      flySpin.rotation.x=flyAng;
+      pressSpin.rotation.x=flyAng;        /* bolted to flywheel */
+      pressSpin.position.x=1.35-(1-engageFactor)*0.11;
+      discSpin.rotation.x=downAng;
+      discSpin.position.x=1.44-(1-engageFactor)*0.055;
+      releaseBearing.position.x=1.16+(1-engageFactor)*0.09;
+      gbGearA.rotation.z=downAng*1.5;
+      gbGearB.rotation.z=-downAng*1.5*16/12+0.13;
+      propSpin.rotation.x=downAng*2.2;
+      pinion.rotation.z=-downAng*2.2;
+      ringSpin.rotation.z=-downAng*0.75;
+      axleSpins.forEach(function(a){ a.rotation.z=-downAng*0.75; });
+      wheels.forEach(function(w,i){
+        w.rotation.z=(i>=2?-downAng*0.75:-frontAng*0.75);
+      });
+      powerDots.forEach(function(dot,i){
+        dot.visible=(state.step===1&&engageFactor>0.25);
+        if(dot.visible){
+          var u=(t*0.14+i/powerDots.length)%1;
+          dot.position.copy(powerCurve.getPointAt(u));
+          dot.scale.setScalar(0.7+0.6*engageFactor);
+        }
+      });
       bonnet.rotation.z+=(((state.step===0)?0.62:0)-bonnet.rotation.z)*Math.min(1,dt*4);
       var targetOp=(state.step===2)?0.94:0.34;
       bodyMats.forEach(function(m){
@@ -7321,17 +7496,29 @@ function buildEngineParts(){
   reg(E.crankG,2,new THREE.Vector3(-0.55,-0.35,0.35));
   reg(E.panG,3,new THREE.Vector3(0,-0.75,0));
   reg(E.timing,2,new THREE.Vector3(0.7,0,0));
+  reg(E.timingDrive,2,new THREE.Vector3(0.45,0.25,0));
+  reg(E.waterPump,3,new THREE.Vector3(0.45,-0.1,0.45));
   reg(E.alt,3,new THREE.Vector3(0.45,0.3,0.4));
   reg(E.filt,3,new THREE.Vector3(-0.2,-0.3,0.6));
   reg(E.starter,3,new THREE.Vector3(-0.5,-0.2,0.4));
-  label(E.coverG,0,E.headY+1.28,0,"والو کور","Valve Cover",0);
-  label(E.headG,-1.05,E.headY+0.95,0.35,"اسپارک پلگ","Spark Plug",0);
-  label(E.headG,1.05,E.headY+0.85,0.2,"کیم شافٹ + والو","Camshaft + Valves",0);
-  label(E.blockG,-1.5,0.95,0.3,"سلنڈر بلاک","Cylinder Block",1);
-  label(E.pistonsG,0.35,1.35,0.25,"پسٹن + رنگ","Piston + Rings",1);
-  label(E.crankG,-1.95,0.75,0,"فلائی وہیل","Flywheel",2);
-  label(E.crankG,0.7,-0.45,0.3,"کرینک شافٹ","Crankshaft",2);
-  label(E.panG,0,-0.95,0.45,"آئل سمپ","Oil Pan / Sump",3);
+  label(E.coverG,1.05,E.headY+1.42,0,"والو کور","Valve Cover",0);
+  label(E.headG,-1.55,E.headY+0.35,0.35,"سلنڈر ہیڈ","Cylinder Head",0);
+  label(E.headG,-1.05,E.headY+1.02,0.4,"اسپارک پلگ","Spark Plugs",0);
+  label(E.headG,1.25,E.headY+0.72,0.25,"کیم شافٹ","Camshaft",0);
+  label(E.headG,0.1,E.headY+0.25,0.55,"والو + اسپرنگ","Valves + Springs",0);
+  label(E.intakeG,-0.1,E.headY+0.95,-0.95,"انٹیک مینی فولڈ","Intake Manifold",0);
+  label(E.blockG,-1.55,0.95,0.3,"سلنڈر بلاک","Cylinder Block",1);
+  label(E.pistonsG,-0.35,1.4,0.3,"پسٹن + رنگ","Pistons + Rings",1);
+  label(E.pistonsG,0.75,0.55,0.45,"کنیکٹنگ راڈ","Connecting Rods",1);
+  label(E.exhaustG,0.9,0.05,0.8,"ایگزاسٹ مینی فولڈ","Exhaust Manifold",1);
+  label(E.crankG,-1.95,0.78,0,"فلائی وہیل","Flywheel",2);
+  label(E.crankG,0.2,-0.5,0.35,"کرینک شافٹ","Crankshaft",2);
+  label(E.timingDrive,1.9,E.headY+1.25,-0.05,"ٹائمنگ گیئر + بیلٹ","Timing Gears + Belt",2);
+  label(E.panG,-0.5,-1.25,0.45,"آئل پین / سمپ","Oil Pan / Sump",3);
+  label(E.alt,0,0.55,0.2,"آلٹرنیٹر","Alternator",3);
+  label(E.filt,0,0.45,0.25,"آئل فلٹر","Oil Filter",3);
+  label(E.starter,0,0.5,0.2,"اسٹارٹر موٹر","Starter Motor",3);
+  label(E.waterPump,0,0.55,0.25,"واٹر پمپ","Water Pump",3);
   return {group:root,dist:6.4,lookY:2.0,az:0.58,
     focus:[new THREE.Vector3(0,3.3,0),new THREE.Vector3(0,2.5,0),
            new THREE.Vector3(-0.4,1.9,0),new THREE.Vector3(0,1.5,0)],
@@ -7410,6 +7597,9 @@ function buildFourStroke(){
   box(1.66,0.1,1.1,MAT.steelDark(),0,-0.42,0,panG);
   box(1.45,0.4,0.95,MAT.castIron(),0,-0.66,0,panG);
   box(1.25,0.05,0.8,MAT.oil(),0,-0.52,0,panG);
+  reg(vIn,0,null);
+  reg(vEx,3,null);
+  reg(piston,1,null);
   reg(headG,2,new THREE.Vector3(0,0.55,0));
   reg(pipeG,0,new THREE.Vector3(-0.4,0.25,0));
   reg(blockG,1,null);
@@ -7419,7 +7609,9 @@ function buildFourStroke(){
   label(pipeG,-1.55,2.95,0.16,"انٹیک والو","Intake Valve",0);
   label(headG,0,3.15,0.3,"اسپارک پلگ","Spark Plug",2);
   label(pipeG,1.55,2.7,0.16,"ایگزاسٹ والو","Exhaust Valve",3);
-  label(pistonG,0.62,1.15,0.2,"پسٹن","Piston",1);
+  label(pistonG,0.62,1.15,0.2,"پسٹن + رنگ","Piston + Rings",1);
+  label(pistonG,0.62,0.35,0.35,"کنیکٹنگ راڈ","Connecting Rod",2);
+  label(crankG,0.35,-0.55,0.35,"کرینک شافٹ","Crankshaft",2);
   label(crankG,-1.05,0.85,0,"فلائی وہیل","Flywheel",2);
   label(blockG,-0.85,1.5,0.3,"سلنڈر","Cylinder",1);
   var flowIn=flow(inTube.userData.curve,0x38bdf8,9,0.055,0.55,pipeG,0);
@@ -7441,9 +7633,10 @@ function buildFourStroke(){
       var stroke=Math.floor(cyc/Math.PI)%4;
       var phase=(cyc%Math.PI)/Math.PI;
       crank.rotation.x=ang;
+      fly.rotation.x=ang;
       cam.rotation.x=ang/2;
-      pulleyF.rotation.x=ang;
-      var pinY=Math.cos(ang)*crankR, pinZ=-Math.sin(ang)*crankR;
+      pulleyF.rotation.z=ang;
+      var pinY=Math.cos(ang)*crankR, pinZ=Math.sin(ang)*crankR;
       var dy=Math.sqrt(Math.max(rodLen*rodLen-pinZ*pinZ,0.01));
       var wristY=pinY+dy;
       piston.position.set(0,wristY+0.1,-0.02);
@@ -7550,6 +7743,7 @@ function buildValveTrain(){
   reg(valveG,3,new THREE.Vector3(0,-0.35,0.65));
   reg(headG,3,null);
   label(camG,0,1.5,-0.15,"کیم شافٹ","Camshaft",0);
+  label(camG,1.55,1.75,-0.2,"ٹائمنگ گیئر + چین","Timing Gears + Chain",0);
   label(pushG,-0.55,1.95,0.45,"پش راڈ + ٹیپٹ","Push Rod + Tappet",1);
   label(rockerG,0.55,2.75,0,"راکر آرم","Rocker Arm",2);
   label(valveG,-0.55,1.35,0.65,"والو + اسپرنگ","Valve + Spring",3);
@@ -7560,12 +7754,12 @@ function buildValveTrain(){
     tick:function(t,dt,state){
       var ang=t*1.6;
       cam.rotation.x=ang;
-      camGear.rotation.x=ang;
-      crankGear.rotation.x=-ang*2;
+      camGear.rotation.z=ang;
+      crankGear.rotation.z=ang*2;   /* chain drive: same direction, crank 2x cam */
       pushrods.forEach(function(u,i){
         var lift=Math.max(0,Math.sin(ang+i*2.4))*0.13;
         u.position.y=lift;
-        rockers[i].rotation.x=-lift*0.85;
+        rockers[i].rotation.x=lift*0.85;   /* push-rod end up, valve end down */
         valves[i].position.y=0.18-lift*1.15;
       });
       state.crankDeg=ang*2*180/Math.PI;
@@ -7659,7 +7853,7 @@ function buildClassifications(){
     {kind:"petrol",color:0xb4232a,x:-2.3,z:0.75,part:0,ur:"پیٹرول (اسپارک)",en:"Petrol (Spark)"},
     {kind:"diesel",color:0x27536e,x:-0.78,z:0.75,part:0,ur:"ڈیزل (کمپریشن)",en:"Diesel (Compression)"},
     {kind:"twostroke",color:0xe86a17,x:0.78,z:0.75,part:1,ur:"دو اسٹروک",en:"Two-Stroke"},
-    {kind:"petrol",color:0x2e7d46,x:2.3,z:0.75,part:1,ur:"چار اسٹروک",en:"Four-Stroke"},
+    {kind:"petrol",color:0x2e7d46,x:2.3,z:0.75,part:1,ur:"چار اسٹروک (ان لائن)",en:"Four-Stroke (Inline)"},
     {kind:"v",color:0x6d4fa1,x:-2.3,z:-1.15,part:2,ur:"V انجن",en:"V Engine"},
     {kind:"flat",color:0x0e7d74,x:-0.78,z:-1.15,part:2,ur:"فلیٹ / باکسر",en:"Flat / Boxer"},
     {kind:"air",color:0xf2b01e,x:0.78,z:-1.15,part:3,ur:"ایئر کولڈ",en:"Air-Cooled"},
@@ -7716,6 +7910,7 @@ function buildBearings(){
     shellTop.rotation.z=Math.PI/2;
     var film=cyl(0.145,0.145,0.26,MAT.oil(),x,0,0,mainG,28);
     film.rotation.z=Math.PI/2; film.castShadow=false;
+    reg(film,2,null);
   });
   /* connecting rod big end */
   var rodG=grp(0.85,0,0,g);
@@ -7762,11 +7957,12 @@ function buildBearings(){
     tick:function(t,dt,state){
       var ang=t*1.8;
       crank.rotation.x=ang;
-      var pinY=Math.cos(ang)*0.3, pinZ=-Math.sin(ang)*0.3;
+      fly.rotation.x=ang;
+      var pinY=Math.cos(ang)*0.3, pinZ=Math.sin(ang)*0.3;
       rodG.position.set(0.85,pinY,pinZ);
       rod.rotation.x=-Math.asin(pinZ/1.0);
       balls.rotation.z=t*1.4;
-      rollers.rotation.z=-t*1.1;
+      rollers.rotation.z=t*1.1;
       inner.rotation.z=t*2.4;
       flowOil(t);
       state.crankDeg=ang*180/Math.PI;
@@ -7798,8 +7994,10 @@ function buildIntake(){
   }
   var throttleG=grp(-0.25,2.2,0.1,root);
   var tb=cyl(0.27,0.27,0.42,MAT.aluDark(),0,0,0,throttleG,32); tb.rotation.z=Math.PI/2;
-  var butterfly=cyl(0.24,0.24,0.025,MAT.brass(),0,0,0,throttleG,32);
-  butterfly.rotation.z=Math.PI/2;
+  var butterfly=grp(0,0,0,throttleG);
+  var bfPlate8=cyl(0.24,0.24,0.025,MAT.brass(),0,0,0,butterfly,32);
+  bfPlate8.rotation.z=Math.PI/2;
+  cyl(0.02,0.02,0.56,MAT.steel(),0,0,0,butterfly,10).rotation.x=Math.PI/2;
   var motor=box(0.24,0.3,0.3,MAT.plastic(),0,0.36,0,throttleG);
   var cable=tube([[0,0.5,0],[0.35,0.85,0.25],[0.8,0.9,0.4]],0.03,MAT.black(),throttleG,20);
   /* manifold + head + cylinder */
@@ -7847,6 +8045,7 @@ function buildIntake(){
   reg(blockG,3,null);
   label(filterG,0,1.05,0,"ایئر فلٹر","Air Filter",0);
   label(throttleG,0,0.75,0.2,"تھروٹل باڈی","Throttle Body",1);
+  label(ductG,-1.15,2.75,0.15,"ایئر ڈکٹ","Air Duct",1);
   label(manifoldG,0.75,2.75,0.1,"انٹیک مینی فولڈ","Intake Manifold",2);
   label(headG,0,0.95,0.35,"انٹیک والو","Intake Valves",3);
   var flowDuct=flow(duct.userData.curve,0x38bdf8,10,0.06,0.6,ductG,1);
@@ -7855,7 +8054,7 @@ function buildIntake(){
     focus:[new THREE.Vector3(-2.1,1.9,0),new THREE.Vector3(-0.5,2.1,0),
            new THREE.Vector3(0.8,1.9,0),new THREE.Vector3(0.95,1.2,0)],
     tick:function(t,dt,state){
-      butterfly.rotation.x=0.35+Math.sin(t*0.9)*0.55;
+      butterfly.rotation.y=0.35+Math.sin(t*0.9)*0.55;
       valves.forEach(function(v,i){
         v.position.y=0.02-Math.max(0,Math.sin(t*2.2+i*2.1))*0.11;
       });
@@ -7957,6 +8156,8 @@ function buildExhaust(){
   label(catG,0,0.85,0.2,"کیٹالیٹک کنورٹر","Catalytic Converter",1);
   label(mufflerG,0,0.9,0.2,"مفلر / سائلنسر","Muffler / Silencer",2);
   label(midG,4.45,1.5,0.05,"ٹیل پائپ","Tail Pipe",3);
+  label(headG,0,0.85,0.35,"سلنڈر ہیڈ","Cylinder Head",0);
+  label(midG,1.7,1.55,0.35,"ریزونیٹر","Resonator",2);
   var flows=runners.map(function(r){return flow(r.userData.curve,0xc7a27a,6,0.05,0.8,manifoldG,0);});
   var flowMid=flow(midPipe.userData.curve,0x9aa7b1,7,0.055,0.8,midG,3);
   var flowTail=flow(tailPipe.userData.curve,0xb9c4cc,8,0.06,0.9,midG,3);
@@ -8068,7 +8269,9 @@ function buildCooling(){
   reg(engineG,3,null);
   label(pumpG,0,0.72,0.35,"واٹر پمپ","Water Pump",0);
   label(thermoG,0,0.62,0.2,"تھرموسٹیٹ","Thermostat",1);
-  label(radG,0,1.55,0,"ریڈی ایٹر + پنکھا","Radiator + Fan",2);
+  label(radG,0,1.55,0,"ریڈی ایٹر","Radiator",2);
+  label(radG,0.3,-1.25,0.35,"کولنگ فین","Cooling Fan",2);
+  label(engineG,0,1.35,0.35,"انجن واٹر جیکٹ","Engine Water Jacket",3);
   label(hoseG,0.75,3.5,0.45,"ہوز پائپ + کولنٹ","Hoses + Coolant",3);
   label(resG,0,0.72,0,"ریزروائر","Reservoir",3);
   var flowUpper=flow(upperHose.userData.curve,0xe86a17,9,0.06,0.55,hoseG,3);
@@ -8168,6 +8371,7 @@ function buildLubrication(){
   reg(blockG,3,null);
   label(sumpG,-0.4,-0.15,0.6,"آئل سمپ + اسٹرینر","Oil Sump + Strainer",0);
   label(pumpG,0,0.72,0.3,"آئل پمپ","Oil Pump",1);
+  label(pumpG,0.55,0.15,0.45,"پریشر ریلیف والو","Pressure Relief Valve",1);
   label(filterG,0,0.85,0.2,"آئل فلٹر","Oil Filter",2);
   label(galleryG,-0.55,1.95,0.65,"آئل گیلریاں","Oil Galleries",3);
   label(blockG,0,2.55,0.3,"کیم + راکر تک آئل","Oil to Cam + Rocker",3);
@@ -8250,8 +8454,10 @@ function buildFuel(){
   plenum.rotation.z=Math.PI/2;
   var throttle=grp(1.05,2.15,-0.25,railG);
   var tb=cyl(0.24,0.24,0.36,MAT.aluDark(),0,0,0,throttle,28); tb.rotation.z=Math.PI/2;
-  var butterfly=cyl(0.21,0.21,0.025,MAT.brass(),0,0,0,throttle,28);
-  butterfly.rotation.z=Math.PI/2;
+  var butterfly=grp(0,0,0,throttle);
+  var bfPlate12=cyl(0.21,0.21,0.025,MAT.brass(),0,0,0,butterfly,28);
+  bfPlate12.rotation.z=Math.PI/2;
+  cyl(0.02,0.02,0.5,MAT.steel(),0,0,0,butterfly,10).rotation.x=Math.PI/2;
   tube([[0.85,2.15,-0.25],[0.35,2.35,-0.45],[-0.2,2.5,-0.6]],0.19,MAT.rubber(),railG,24);
   var airBox=box(0.75,0.55,0.8,MAT.plastic(),-0.55,2.62,-0.65,railG);
   /* carburetor (classic alternative) */
@@ -8291,6 +8497,8 @@ function buildFuel(){
   label(filterG,0,0.5,0.2,"فیول فلٹر","Fuel Filter",1);
   label(railG,2.15,3.05,0.35,"فیول ریل + انجیکٹر","Fuel Rail + Injectors",2);
   label(carbG,0,0.85,0.2,"کاربوریٹر","Carburetor",2);
+  label(railG,1.55,2.05,0.6,"انجیکٹر","Injectors",2);
+  label(tankG,0.25,0.85,0.55,"فیول پمپ","Fuel Pump",0);
   label(headG,0,1.0,0.3,"سلنڈر میں مرکب","Mixture in Cylinder",3);
   var flowLine=flow(fuelLine.userData.curve,0xe8a33d,8,0.035,0.8,lineG,1);
   var flowLine2=flow(line2.userData.curve,0xe8a33d,8,0.035,0.8,lineG,1);
@@ -8298,7 +8506,7 @@ function buildFuel(){
     focus:[new THREE.Vector3(-2.3,1.6,0),new THREE.Vector3(-0.2,1.8,0.3),
            new THREE.Vector3(1.5,2.2,0),new THREE.Vector3(2.15,1.3,0)],
     tick:function(t,dt,state){
-      butterfly.rotation.x=0.4+Math.sin(t*0.8)*0.5;
+      butterfly.rotation.y=0.4+Math.sin(t*0.8)*0.5;
       sprays.forEach(function(s,i){
         var pulse=Math.max(0,Math.sin(t*4.4+i*2.1));
         s.material.opacity=0.08+pulse*0.45;
@@ -8399,6 +8607,8 @@ function buildIgnition(){
   label(distG,0,0.85,0.3,"ڈسٹری بیوٹر","Distributor",2);
   label(ecuG,0,0.55,0,"ECU","ECU",2);
   label(headG,0,1.45,0.35,"اسپارک پلگ","Spark Plugs",3);
+  label(root,1.55,2.85,0.6,"ایچ ٹی لیڈز","HT Leads",3);
+  label(distG,0,0.15,0.65,"روٹر","Rotor",2);
   var order=[0,2,3,1], lastFire=-1;
   return {group:root,dist:8.8,lookY:1.75,az:0.5,
     focus:[new THREE.Vector3(-2.1,1.6,0.2),new THREE.Vector3(-0.55,1.95,0.2),
@@ -8464,8 +8674,11 @@ function buildMotorcycle(){
     valves.push(v);
   });
   var rod=rodUnit(g,0.85);
-  var crank=crankshaft(g,[0.1],0.24);
-  crank.position.set(0,0.35,0.1);
+  /* motorcycle crankshaft axis runs across the bike (Z), so the crank pin
+     travels in the same XY plane as the piston and connecting rod */
+  var crankSpin=grp(0,0.35,0.1,g);
+  var crank=crankshaft(crankSpin,[0],0.24);
+  crank.rotation.y=Math.PI/2;
   /* carburetor + air filter */
   var carbG=grp(-0.85,1.95,-0.15,g);
   box(0.42,0.5,0.42,MAT.alu(),0,0,0,carbG);
@@ -8483,12 +8696,14 @@ function buildMotorcycle(){
   cyl(0.09,0.11,0.18,MAT.black(),-0.08,0.05,0.58,exhaustG,18).rotation.z=Math.PI/2;
   /* clutch + gearbox shafts visible on side */
   var gearG=grp(-0.55,0.15,0.52,g);
-  var clutchBasket=cyl(0.34,0.34,0.22,MAT.steelDark(),0,0.25,0,gearG,30);
-  clutchBasket.rotation.x=Math.PI/2;
+  var clutchBasket=grp(0,0.25,0,gearG);
+  var basketBody=cyl(0.34,0.34,0.22,MAT.steelDark(),0,0,0,clutchBasket,30);
+  basketBody.rotation.x=Math.PI/2;
   for(var c=0;c<6;c++){
-    var plate=cyl(0.3,0.3,0.025,c%2?MAT.brass():MAT.steel(),0,0.25,-0.08+c*0.035,gearG,28);
+    var plate=cyl(0.3,0.3,0.025,c%2?MAT.brass():MAT.steel(),0,0,-0.08+c*0.035,clutchBasket,28);
     plate.rotation.x=Math.PI/2;
   }
+  bolt(0.2,0,0.14,clutchBasket,0.035).rotation.x=Math.PI/2;
   var gear1=gear(0.22,0.09,16,MAT.steel(),gearG); gear1.position.set(0.45,-0.18,0.05);
   var gear2=gear(0.17,0.09,13,MAT.steelDark(),gearG); gear2.position.set(0.82,-0.18,0.05);
   /* chain drive to rear sprocket */
@@ -8534,14 +8749,18 @@ function buildMotorcycle(){
   label(chainG,-1.85,1.95,0.72,"چین ڈرائیو","Chain Drive",3);
   label(carbG,0,0.85,0.2,"کاربوریٹر","Carburetor",0);
   label(exhaustG,0.55,-0.35,0.75,"ایگزاسٹ مفلر","Exhaust Muffler",0);
+  label(cylG,0.55,1.55,0.4,"اسپارک پلگ","Spark Plug",0);
+  label(g,0.15,1.15,0.65,"پسٹن + کرینک شافٹ","Piston + Crankshaft",1);
+  label(chainG,-2.55,2.05,0.6,"پچھلا پہیہ","Rear Wheel",3);
+  label(kickG,0.35,-0.95,0.25,"کک اسٹارٹر","Kick Starter",3);
   var lastStroke=-1;
   return {group:root,dist:6.8,lookY:1.85,az:0.55,
     focus:[new THREE.Vector3(0.4,2.6,0),new THREE.Vector3(0,1.6,0.2),
            new THREE.Vector3(-0.5,1.5,0.4),new THREE.Vector3(-1.8,1.5,0.4)],
     tick:function(t,dt,state){
       var ang=t*2.6;
-      crank.rotation.x=ang;
-      var pinY=0.35+Math.cos(ang)*0.24, pinZ=0.1-Math.sin(ang)*0.24;
+      crankSpin.rotation.z=ang;
+      var pinY=0.35+Math.cos(ang)*0.24, pinZ=0.1;
       /* piston slides along inclined cylinder axis */
       var slide=0.62+Math.cos(ang)*0.2;
       piston.position.set(0,slide,0.06);
@@ -8556,7 +8775,7 @@ function buildMotorcycle(){
       clutchBasket.rotation.z=t*2.6;
       frontSprocket.rotation.z=t*3.4;
       rearSprocket.rotation.z=t*1.35;
-      rearWheel.rotation.z=-t*1.35;
+      rearWheel.rotation.z=t*1.35;   /* same axle, same sense as rear sprocket */
       chainLinks.forEach(function(link,i){
         var u=(t*0.22+i/chainLinks.length)%1;
         var p=chainCurve.getPointAt(u);
