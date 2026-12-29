@@ -13187,122 +13187,466 @@ function buildBearings(){
     }};
 }
 
-/* ---------- Topic 8: intake system ---------- */
-
+/* ---------- Topic 8: intake system (complete, near-real) ----------
+   Air path: snorkel -> pleated filter -> MAF -> turbo compressor ->
+   intercooler -> throttle body -> plenum -> 4 runners -> intake
+   valves -> cylinders. Cutaway engine so block, head, pistons,
+   valves, springs and cams stay visible beside the intake parts. */
 function buildIntake(){
   var root=grp(0,0,0,scene);
-  /* air filter box with pleated element */
-  var filterG=grp(-2.35,1.85,0,root);
-  box(1.15,0.95,0.1,MAT.plastic(),0,-0.15,-0.58,filterG);
-  box(0.1,0.95,1.25,MAT.plastic(),-0.53,-0.15,0,filterG);
-  box(0.1,0.95,1.25,MAT.plastic(),0.53,-0.15,0,filterG);
-  box(1.15,0.1,1.25,MAT.plastic(),0,-0.6,0,filterG);
-  var lid=grp(0,0.42,0,filterG);
-  box(1.22,0.22,1.32,MAT.black(),0,0.08,0,lid);
-  tube([[-0.3,0.2,0],[-0.55,0.55,0.1],[-0.95,0.6,0.15]],0.16,MAT.plastic(),lid,20);
-  var element=grp(0,0.05,0.22,filterG);
-  box(1.0,0.34,1.1,new THREE.MeshStandardMaterial({map:pleatTex,roughness:0.9}),0,0,0,element);
-  box(1.06,0.06,1.16,MAT.rubber(),0,0.2,0,element);
-  box(1.06,0.06,1.16,MAT.rubber(),0,-0.2,0,element);
-  /* duct to throttle */
-  var ductG=grp(0,0,0,root);
-  var duct=tube([[-1.75,1.95,0],[-1.15,2.15,0.1],[-0.55,2.2,0.1]],0.21,MAT.rubber(),ductG,30);
-  for(var i=0;i<5;i++){
-    var rib=tor(0.215,0.025,MAT.black(),-1.55+i*0.24,2.02+i*0.045,0.03+i*0.02,ductG);
-    rib.rotation.y=Math.PI/2-0.2;
+  var st=stand(root,6.6,0.5); reg(st,-1,null);
+  var castAlu=std(0x8fa0ac,0.5,0.82,{bumpMap:noiseTex,bumpScale:0.06});
+  var paperMat=std(0xf7e8c3,0.92,0,{emissive:0x4a3a18,emissiveIntensity:0.35});
+  function clampAt(parent,x,y,z,r,axis){
+    var g=grp(x,y,z,parent);
+    var ring=tor(r,0.028,MAT.steel(),0,0,0,g);
+    if(axis==="x") ring.rotation.y=Math.PI/2;
+    if(axis==="y") ring.rotation.x=Math.PI/2;
+    box(0.09,0.07,0.07,MAT.steelDark(),0,r+0.02,0,g);      /* clamp screw */
+    cyl(0.022,0.022,0.07,MAT.steel(),0,r+0.07,0,g,6);
+    return g;
   }
-  var throttleG=grp(-0.25,2.2,0.1,root);
-  var tb=cyl(0.27,0.27,0.42,MAT.aluDark(),0,0,0,throttleG,32); tb.rotation.z=Math.PI/2;
-  var butterfly=grp(0,0,0,throttleG);
-  var bfPlate8=cyl(0.24,0.24,0.025,MAT.brass(),0,0,0,butterfly,32);
-  bfPlate8.rotation.z=Math.PI/2;
-  cyl(0.02,0.02,0.56,MAT.steel(),0,0,0,butterfly,10).rotation.x=Math.PI/2;
-  var motor=box(0.24,0.3,0.3,MAT.plastic(),0,0.36,0,throttleG);
-  var cable=tube([[0,0.5,0],[0.35,0.85,0.25],[0.8,0.9,0.4]],0.03,MAT.black(),throttleG,20);
-  /* manifold + head + cylinder */
-  var manifoldG=grp(0,0,0,root);
-  var plenum=cyl(0.3,0.3,1.9,MAT.alu(),0.75,2.15,0.1,manifoldG,28);
-  plenum.rotation.z=Math.PI/2;
-  var runners=[];
-  [-0.6,0,0.6].forEach(function(dx,i){
-    var run=tube([[0.75+dx,2.0,0.1],[0.85+dx,1.6,0.25],[0.95+dx,1.25,0.3]],
-      0.13,MAT.alu(),manifoldG,26);
-    runners.push(run);
-    var inj=cyl(0.045,0.06,0.24,MAT.plastic(),0.88+dx,1.62,0.42,manifoldG,14);
-    inj.rotation.x=0.5;
-    box(0.11,0.09,0.11,MAT.red(),0.88+dx,1.76,0.5,manifoldG);
+  function coupler(parent,x,y,z,r,len,axis,color){
+    var c=cyl(r,r,len,paint(color||0x1d5fa8),x,y,z,parent,28);
+    if(axis==="x") c.rotation.z=Math.PI/2;
+    if(axis==="z") c.rotation.x=Math.PI/2;
+    return c;
+  }
+  function connector(parent,x,y,z){
+    var g=grp(x,y,z,parent);
+    box(0.13,0.09,0.11,MAT.plastic(),0,0,0,g);
+    box(0.05,0.04,0.05,MAT.red(),0,0.06,0,g);               /* lock tab */
+    return g;
+  }
+
+  /* ================= engine: block + head (cutaway) ================= */
+  var engG=grp(1.6,0.45,-0.1,root);
+  var xs=[-0.95,-0.32,0.32,0.95];
+  var blockG=grp(0,0,0,engG);
+  /* oil pan + sump + drain plug */
+  box(2.55,0.32,0.98,MAT.castIron(),0,0.2,0,blockG);
+  box(1.25,0.24,0.82,MAT.castIron(),-0.35,0.0,0,blockG);
+  box(2.62,0.06,1.04,std(0x8a4a3a,0.7,0.2),0,0.39,0,blockG); /* pan gasket */
+  bolt(-0.35,-0.1,0.34,blockG,0.055).rotation.x=Math.PI/2;   /* drain plug */
+  for(var pb=0;pb<6;pb++) bolt(-1.15+pb*0.46,0.34,0.5,blockG,0.035);
+  /* block walls (front open), deck, ribs */
+  box(2.7,1.18,0.34,MAT.castBlue(),0,0.98,-0.37,blockG);
+  box(0.24,1.18,1.02,MAT.castBlue(),-1.3,0.98,0,blockG);
+  box(0.24,1.18,1.02,MAT.castBlue(),1.3,0.98,0,blockG);
+  box(2.82,0.15,1.08,MAT.castBlue(),0,1.6,0,blockG);
+  box(2.82,0.36,0.2,MAT.castBlue(),0,0.58,0.45,blockG);
+  for(var rb=0;rb<7;rb++) box(0.09,0.3,0.07,MAT.castBlue(),-1.26+rb*0.42,0.58,0.57,blockG);
+  [-1.44,1.44].forEach(function(x){
+    for(var r2=0;r2<3;r2++) box(0.06,1.0,0.1,MAT.castBlue(),x,0.98,-0.32+r2*0.32,blockG);
   });
-  var headG=grp(0.95,0.95,0.1,root);
-  box(2.0,0.45,0.95,MAT.alu(),0,0.22,0,headG);
-  box(2.05,0.14,1.0,MAT.aluDark(),0,0.5,0,headG);
-  var valves=[];
-  [-0.6,0,0.6].forEach(function(dx){
-    var v=valveUnit(headG,MAT.steel());
-    v.position.set(dx,0.02,0.2); v.scale.setScalar(0.95);
-    valves.push(v);
-    var plug=sparkPlug(headG,0.95); plug.position.set(dx,0.55,-0.15);
-  });
-  var blockG=grp(0.95,0,0.1,root);
-  box(2.0,0.95,0.4,MAT.castBlue(),0,0.48,-0.3,blockG);
-  box(0.2,0.95,0.95,MAT.castBlue(),-0.95,0.48,0,blockG);
-  box(0.2,0.95,0.95,MAT.castBlue(),0.95,0.48,0,blockG);
-  var pistons=[];
-  [-0.6,0,0.6].forEach(function(dx){
-    var bore=cyl(0.27,0.27,0.8,std(0x9fb2bd,0.3,0.9,{side:THREE.DoubleSide}),
-      dx,0.62,0.05,blockG,30);
-    var p=pistonUnit(blockG,0.245); p.position.set(dx,0.55,0.05);
+  /* crankshaft, flywheel, front pulley, timing cover */
+  var crank=crankshaft(blockG,xs,0.17); crank.position.set(0,0.52,0.02);
+  var fly=flywheel(blockG,0.46); fly.position.set(-1.58,0.52,0.02);
+  var timing=grp(1.48,0.95,0,blockG);
+  box(0.2,1.15,0.85,MAT.aluDark(),0,0.1,0,timing);
+  var tcTop=cyl(0.42,0.42,0.2,MAT.aluDark(),0,0.62,0,timing,32); tcTop.rotation.z=Math.PI/2;
+  var crankPulley=pulley(0.27,MAT.steelDark(),timing);
+  crankPulley.rotation.order="YXZ"; crankPulley.rotation.y=Math.PI/2;
+  crankPulley.position.set(0.2,-0.43,0);
+  var oilF=oilFilter(blockG); oilF.position.set(-0.95,0.62,0.62); oilF.rotation.x=0.45;
+  tube([[1.15,0.7,0.5],[1.28,1.35,0.55],[1.3,1.95,0.5]],0.033,MAT.steelDark(),blockG,20);
+  tor(0.065,0.02,MAT.yellow(),1.3,2.02,0.5,blockG);          /* dipstick */
+  /* bores, pistons, rods */
+  var pistons=[],rods=[];
+  xs.forEach(function(x){
+    var bore=mesh(new THREE.CylinderGeometry(0.265,0.265,0.8,34,1,true,
+      0.95,Math.PI*2-1.9),std(0x9fb2bd,0.28,0.92,{side:THREE.DoubleSide}),
+      x,1.2,0.02,blockG);
+    var lip=tor(0.265,0.026,MAT.steel(),x,1.68,0.02,blockG); lip.rotation.x=Math.PI/2;
+    box(0.34,0.18,0.4,MAT.castIron(),x,0.34,0.02,blockG);    /* main cap */
+    bolt(x-0.11,0.46,0.24,blockG,0.04); bolt(x+0.11,0.46,0.24,blockG,0.04);
+    var p=pistonUnit(blockG,0.245); p.position.set(x,1.28,0.02);
     pistons.push(p);
+    var rod=rodUnit(blockG,0.66); rod.position.set(x,1.16,0.02);
+    rods.push(rod);
   });
-  /* turbocharger on the duct (exhaust-driven compressor, theory extra) */
-  var turboG=grp(-1.18,1.42,0.62,root);
-  var compHousing=tor(0.3,0.13,MAT.alu(),-0.22,0,0,turboG);
-  var turbHousing=tor(0.27,0.12,MAT.rust(),0.24,0,-0.05,turboG);
-  var compWheel=grp(-0.22,0,0.1,turboG);
-  for(var tw2=0;tw2<8;tw2++){
-    var th=grp(0,0,0,compWheel); th.rotation.z=tw2/8*Math.PI*2;
-    var tblade=box(0.07,0.24,0.03,MAT.aluDark(),0,0.15,0,th);
-    tblade.rotation.y=0.6;
+  /* head gasket + head (front open) */
+  var headG=grp(0,0,0,engG);
+  box(2.86,0.07,1.1,std(0x9a4a34,0.55,0.5),0,1.71,0,headG); /* head gasket */
+  box(2.72,0.54,0.34,castAlu,0,2.0,-0.37,headG);
+  box(0.24,0.54,1.02,castAlu,-1.3,2.0,0,headG);
+  box(0.24,0.54,1.02,castAlu,1.3,2.0,0,headG);
+  box(2.82,0.13,1.08,castAlu,0,2.3,0,headG);
+  box(2.82,0.15,0.16,castAlu,0,1.82,0.46,headG);
+  for(var hb=0;hb<5;hb++) bolt(-1.15+hb*0.575,2.42,0.42,headG,0.045);
+  /* intake flange + gasket + port mouths on the head face */
+  box(2.62,0.4,0.05,std(0x6e3a2c,0.7,0.2),0,2.02,0.53,headG);
+  box(2.58,0.36,0.07,MAT.aluDark(),0,2.02,0.58,headG);
+  xs.forEach(function(x){
+    var port=cyl(0.135,0.135,0.06,MAT.black(),x,2.02,0.62,headG,26);
+    port.rotation.x=Math.PI/2;
+    var portLip=tor(0.135,0.02,MAT.steel(),x,2.02,0.65,headG);
+    bolt(x-0.2,2.2,0.62,headG,0.035).rotation.x=Math.PI/2;
+    bolt(x+0.2,1.84,0.62,headG,0.035).rotation.x=Math.PI/2;
+  });
+  /* valves + springs: intake (front) and exhaust (rear) */
+  var inValves=[],exValves=[];
+  xs.forEach(function(x){
+    var v=valveUnit(headG,MAT.steel());
+    v.position.set(x,1.76,0.34); v.scale.setScalar(1.0);
+    inValves.push(v);
+    var ev=valveUnit(headG,MAT.heatSteel());
+    ev.position.set(x,1.76,-0.2); ev.scale.setScalar(0.8);
+    exValves.push(ev);
+    /* bucket tappets under the cams */
+    cyl(0.1,0.1,0.09,MAT.steelDark(),x,2.42,0.34,headG,22);
+    cyl(0.09,0.09,0.09,MAT.steelDark(),x,2.38,-0.2,headG,22);
+  });
+  /* DOHC camshafts + cam caps */
+  var camIn=camshaft(headG,xs); camIn.position.set(0,2.56,0.34);
+  var camEx=camshaft(headG,xs); camEx.position.set(0,2.52,-0.2);
+  xs.forEach(function(x){
+    box(0.2,0.12,0.24,MAT.aluDark(),x,2.66,0.34,headG);
+    box(0.2,0.12,0.24,MAT.aluDark(),x,2.62,-0.2,headG);
+  });
+  /* spark plugs + coil packs + harness */
+  xs.forEach(function(x){
+    var plug=sparkPlug(headG,0.95); plug.position.set(x,2.34,0.01);
+    var coil=grp(x,2.66,0.01,headG);
+    box(0.2,0.16,0.2,MAT.plastic(),0,0.05,0,coil);
+    cyl(0.07,0.09,0.2,MAT.rubber(),0,-0.1,0,coil,16);
+    connector(coil,0.14,0.08,0);
+  });
+  tube([[-1.05,2.78,0.01],[0,2.84,0.01],[1.05,2.78,0.01]],0.035,MAT.black(),headG,24);
+  /* sectioned valve cover (rear half) + oil cap + breather */
+  var coverG=grp(0,0,0,headG);
+  box(2.82,0.15,0.66,paint(0x27536e),0,2.8,-0.22,coverG);
+  box(2.82,0.34,0.12,paint(0x27536e),0,2.62,-0.52,coverG);
+  box(2.82,0.05,0.06,MAT.alu(),0,2.76,0.12,coverG);          /* cut edge */
+  for(var cv=0;cv<6;cv++) box(0.3,0.04,0.5,paint(0x1d4258),-1.2+cv*0.48,2.89,-0.22,coverG);
+  for(var cb=0;cb<5;cb++) bolt(-1.2+cb*0.6,2.9,-0.48,coverG,0.04);
+  var oilCap=cyl(0.11,0.11,0.09,MAT.black(),0.95,2.92,-0.22,coverG,20);
+  box(0.15,0.035,0.05,MAT.yellow(),0.95,2.98,-0.22,coverG);
+  var plate=namePlate(coverG,1.05,0.3,["16V EFI","PETROL"],"#12314a","#ffd166");
+  plate.position.set(-0.55,2.9,-0.22); plate.rotation.x=-Math.PI/2+0.12;
+  cyl(0.055,0.055,0.16,MAT.plastic(),-1.25,2.9,-0.22,coverG,14); /* breather stub */
+
+  /* ================= intake manifold + injectors ================= */
+  var manifoldG=grp(0,0,0,engG);
+  var plenum=cyl(0.27,0.27,2.55,castAlu,0,3.08,1.02,manifoldG,34);
+  plenum.rotation.z=Math.PI/2;
+  [-1.28,1.28].forEach(function(x){
+    var capEnd=sph(0.27,castAlu,x,3.08,1.02,manifoldG); capEnd.scale.x=0.45;
+  });
+  for(var pr=0;pr<5;pr++){
+    var rib=tor(0.275,0.022,MAT.aluDark(),-1.0+pr*0.5,3.08,1.02,manifoldG);
+    rib.rotation.y=Math.PI/2;
   }
-  sph(0.08,MAT.steelDark(),-0.22,0,0.12,turboG);
-  cyl(0.07,0.07,0.5,MAT.steelDark(),0,0,-0.02,turboG,14).rotation.z=Math.PI/2;
-  tube([[-1.4,1.75,0.55],[-1.55,2.0,0.25],[-1.75,1.98,0.05]],0.11,MAT.rubber(),root,20);
-  tube([[0.24,0.28,-0.05],[0.45,0.6,-0.3],[0.35,1.0,-0.55]],0.09,MAT.rust(),turboG,20);
-  var st=stand(root,4.6,0.55); reg(st,-1,null);
-  reg(turboG,1,new THREE.Vector3(0,-0.2,0.6));
-  reg(filterG,0,new THREE.Vector3(-0.5,0.35,0));
-  reg(lid,0,new THREE.Vector3(0,0.65,0));
-  reg(element,0,new THREE.Vector3(0,0.35,0.45));
-  reg(ductG,1,new THREE.Vector3(0,0.4,0.3));
-  reg(throttleG,1,new THREE.Vector3(0,0.55,0.35));
-  reg(manifoldG,2,new THREE.Vector3(0,0.55,-0.3));
-  reg(headG,3,new THREE.Vector3(0,0.3,0.55));
+  var mapSensor=grp(0.75,3.4,1.02,manifoldG);
+  box(0.2,0.12,0.16,MAT.plastic(),0,0,0,mapSensor);
+  connector(mapSensor,0.16,0.02,0);
+  tube([[0.75,3.34,1.02],[0.75,3.2,1.02]],0.035,MAT.rubber(),manifoldG,8);
+  var runnerCurves=[],sprays=[];
+  xs.forEach(function(x,i){
+    var run=tube([[x,3.02,1.04],[x,2.62,1.18],[x,2.2,0.95],[x,2.04,0.68]],
+      0.145,castAlu,manifoldG,30);
+    runnerCurves.push(run.userData.curve);
+    var flange=cyl(0.19,0.19,0.07,MAT.aluDark(),x,2.03,0.7,manifoldG,24);
+    flange.rotation.x=Math.PI/2;
+    /* injector angled into the runner + connector */
+    var inj=grp(x+0.17,2.42,1.08,manifoldG); inj.rotation.z=0.5; inj.rotation.x=-0.25;
+    cyl(0.05,0.065,0.3,MAT.plastic(),0,0,0,inj,16);
+    cyl(0.028,0.04,0.1,MAT.brass(),0,-0.19,0,inj,12);
+    tor(0.052,0.014,MAT.rubber(),0,0.13,0,inj).rotation.x=Math.PI/2;
+    connector(inj,0,0.2,0.07);
+    var spray=mesh(new THREE.ConeGeometry(0.11,0.4,20,1,true),
+      std(0xffc766,0.2,0,{transparent:true,opacity:0.25,emissive:0xcc7a00,
+        emissiveIntensity:0.7,side:THREE.DoubleSide}),x,1.98,0.72,manifoldG);
+    spray.rotation.x=Math.PI/2+0.5; spray.castShadow=false;
+    sprays.push(spray);
+  });
+  /* fuel rail + regulator + feed hose */
+  var rail=cyl(0.06,0.06,2.3,MAT.aluDark(),0.17,2.6,1.16,manifoldG,20);
+  rail.rotation.z=Math.PI/2;
+  var regulator=grp(1.42,2.6,1.16,manifoldG);
+  cyl(0.11,0.11,0.16,MAT.steelDark(),0,0,0,regulator,20).rotation.z=Math.PI/2;
+  cyl(0.035,0.035,0.14,MAT.brass(),0.12,-0.08,0,regulator,10);
+  tube([[-0.98,2.6,1.16],[-1.35,2.42,1.08],[-1.6,2.05,0.95]],0.04,MAT.rubber(),manifoldG,20);
+  tube([[-1.0,2.74,1.16],[0.17,2.8,1.18],[1.3,2.74,1.16]],0.03,MAT.black(),manifoldG,24);
+
+  /* ================= throttle body ================= */
+  var throttleG=grp(0.02,3.53,0.92,root);   /* world: plenum left end */
+  var tbBody=cyl(0.31,0.31,0.46,MAT.aluDark(),0,0,0,throttleG,36);
+  tbBody.rotation.z=Math.PI/2;
+  var tbBore=cyl(0.265,0.265,0.48,std(0x39424a,0.35,0.85,{side:THREE.DoubleSide}),
+    0,0,0,throttleG,36);
+  tbBore.rotation.z=Math.PI/2;
+  var bell=tor(0.28,0.045,MAT.alu(),-0.25,0,0,throttleG); bell.rotation.y=Math.PI/2;
+  box(0.06,0.72,0.72,MAT.aluDark(),0.26,0,0,throttleG);       /* mounting flange */
+  box(0.03,0.66,0.66,std(0x6e3a2c,0.7,0.2),0.31,0,0,throttleG); /* gasket */
+  [[0.28,0.28],[0.28,-0.28],[-0.28,0.28],[-0.28,-0.28]].forEach(function(p){
+    bolt(0.3,p[0],p[1],throttleG,0.04).rotation.z=Math.PI/2;
+  });
+  var butterfly=grp(0,0,0,throttleG);
+  var bfPlate=cyl(0.255,0.255,0.022,MAT.brass(),0,0,0,butterfly,36);
+  bfPlate.rotation.z=Math.PI/2;
+  cyl(0.022,0.022,0.72,MAT.steel(),0,0,0,butterfly,12).rotation.x=Math.PI/2;
+  bolt(0,0.12,0.02,butterfly,0.028).rotation.x=Math.PI/2;
+  bolt(0,-0.12,0.02,butterfly,0.028).rotation.x=Math.PI/2;
+  /* TPS sensor (front), throttle motor (top), connector, vacuum ports */
+  var tps=grp(0,0,0.4,throttleG);
+  box(0.24,0.24,0.14,MAT.plastic(),0,0,0,tps);
+  connector(tps,0.16,0.1,0.02);
+  tube([[0.16,0.16,0.42],[0.45,0.55,0.55],[0.95,0.62,0.4]],0.028,MAT.black(),throttleG,18);
+  var motor=grp(-0.05,0.42,-0.08,throttleG);
+  var motorBody=cyl(0.14,0.14,0.34,MAT.plastic(),0,0,0,motor,22);
+  motorBody.rotation.z=Math.PI/2;
+  box(0.3,0.16,0.26,MAT.aluDark(),0.05,-0.16,0,motor);
+  connector(motor,-0.22,0.08,0);
+  [[-0.12,0.3,0.18],[0.1,0.32,0.14]].forEach(function(p){
+    cyl(0.028,0.028,0.14,MAT.brass(),p[0],p[1],p[2],throttleG,10);
+  });
+  tube([[-0.12,0.38,0.18],[-0.3,0.75,0.35],[-0.75,0.85,0.3]],0.03,MAT.rubber(),throttleG,18);
+  tube([[0.1,0.4,0.14],[0.35,0.72,0.3],[0.8,0.78,0.25]],0.03,MAT.rubber(),throttleG,18);
+
+  /* ================= air filter box ================= */
+  var filterG=grp(-2.78,2.82,0.12,root);
+  var filterPlastic=std(0x39414a,0.62,0.12);
+  box(1.38,0.92,0.1,filterPlastic,0,-0.08,-0.52,filterG);
+  box(0.1,0.92,1.05,filterPlastic,-0.64,-0.08,0,filterG);
+  box(0.1,0.92,1.05,filterPlastic,0.64,-0.08,0,filterG);
+  box(1.38,0.1,1.05,filterPlastic,0,-0.52,0,filterG);
+  box(1.42,0.09,1.1,MAT.black(),0,0.4,0,filterG);             /* sealing rim */
+  for(var fr=0;fr<4;fr++) box(0.07,0.8,0.06,MAT.black(),-0.5+fr*0.34,-0.1,-0.58,filterG);
+  /* pleated paper element, visible in the open front */
+  var element=grp(0,0.02,0.34,filterG);
+  for(var pl=0;pl<17;pl++){
+    var pleat=box(0.085,0.76,0.045,pl%2?paperMat:std(0xe6d2a0,0.92,0),
+      -0.64+pl*0.08,0,0,element);
+    pleat.rotation.y=(pl%2?1:-1)*0.62;
+  }
+  box(1.26,0.09,0.14,MAT.rubber(),0,0.37,0,element);          /* rubber seal */
+  box(1.26,0.09,0.14,MAT.rubber(),0,-0.37,0,element);
+  box(0.09,0.8,0.14,MAT.rubber(),-0.63,0,0,element);
+  box(0.09,0.8,0.14,MAT.rubber(),0.63,0,0,element);
+  box(1.4,0.09,0.08,MAT.black(),0,0.46,0.1,element);          /* front frame */
+  box(1.4,0.09,0.08,MAT.black(),0,-0.46,0.1,element);
+  box(0.09,0.98,0.08,MAT.black(),-0.7,0,0.1,element);
+  box(0.09,0.98,0.08,MAT.black(),0.7,0,0.1,element);
+  /* lid with ribs, clips, screws, snorkel and outlet neck */
+  var lid=grp(0,0.52,0,filterG);
+  box(1.46,0.24,1.14,filterPlastic,0,0.1,0,lid);
+  for(var lr=0;lr<4;lr++) box(1.3,0.05,0.09,MAT.plastic(),0,0.24,-0.4+lr*0.27,lid);
+  [-0.48,0,0.48].forEach(function(x){
+    box(0.13,0.3,0.05,MAT.steel(),x,-0.08,0.58,lid);          /* lid clip */
+    box(0.13,0.07,0.09,MAT.steelDark(),x,0.08,0.58,lid);
+    bolt(x,0.26,0.45,lid,0.035);
+  });
+  var fPlate=namePlate(lid,0.85,0.26,["AIR FILTER","CLEAN AIR"],"#1d2023","#ffd166");
+  fPlate.position.set(0,0.1,0.59);
+  var snorkel=tube([[-0.45,0.22,-0.1],[-0.95,0.5,-0.05],[-1.35,0.55,0.05]],
+    0.17,filterPlastic,lid,22);
+  var snout=cyl(0.19,0.17,0.16,filterPlastic,-1.42,0.55,0.06,lid,24);
+  snout.rotation.z=Math.PI/2-0.12;
+  var snoutHole=cyl(0.145,0.145,0.03,MAT.black(),-1.5,0.56,0.06,lid,24);
+  snoutHole.rotation.z=Math.PI/2-0.12;
+  var outlet=cyl(0.22,0.22,0.34,filterPlastic,0.82,-0.02,0.2,filterG,26);
+  outlet.rotation.z=Math.PI/2;
+
+  /* ================= duct + MAF -> turbo ================= */
+  var ductG=grp(0,0,0,root);
+  var duct=tube([[-1.85,2.84,0.32],[-2.12,2.62,0.55],[-2.18,2.25,0.8],[-2.02,1.95,1.0]],
+    0.205,MAT.rubber(),ductG,34);
+  for(var dr=0;dr<6;dr++){
+    var drib=tor(0.21,0.026,MAT.black(),-2.14+Math.sin(dr)*0.03,2.55-dr*0.13,0.5+dr*0.012,ductG);
+    drib.rotation.x=Math.PI/2-0.12;
+  }
+  clampAt(ductG,-1.92,2.82,0.34,0.225,"x");
+  clampAt(ductG,-2.05,2.0,0.97,0.225,"y");
+  /* MAF sensor housing in the duct */
+  var mafG=grp(-2.16,2.42,0.68,root);
+  var mafBody=cyl(0.24,0.24,0.34,MAT.plastic(),0,0,0,mafG,28);
+  mafBody.rotation.x=0.1;
+  tor(0.24,0.025,MAT.black(),0,0.17,0,mafG).rotation.x=Math.PI/2;
+  tor(0.24,0.025,MAT.black(),0,-0.17,0,mafG).rotation.x=Math.PI/2;
+  box(0.24,0.16,0.2,MAT.plastic(),0,0.1,0.26,mafG);           /* sensor head */
+  connector(mafG,0.18,0.16,0.26);
+  tube([[0.18,0.22,0.26],[0.55,0.55,0.35],[1.1,0.7,0.3]],0.026,MAT.black(),mafG,18);
+  var mafPlate=namePlate(mafG,0.34,0.16,["MAF"],"#1d2023","#7dd3fc");
+  mafPlate.position.set(0,-0.02,0.25);
+  /* PCV breather hose: valve cover -> intake duct */
+  tube([[0.35,3.35,-0.32],[-0.7,3.55,0.1],[-1.85,3.15,0.4],[-2.05,2.72,0.5]],
+    0.038,MAT.rubber(),root,36);
+
+  /* ================= turbocharger ================= */
+  var turboG=grp(-1.5,1.88,0.72,root); turboG.rotation.y=0.6;
+  /* compressor (left, inlet faces the duct) */
+  var compG=grp(-0.34,0,0,turboG);
+  var compHousing=cyl(0.48,0.48,0.32,castAlu,0,0,0,compG,40);
+  compHousing.rotation.z=Math.PI/2;
+  var compRing=tor(0.48,0.045,MAT.aluDark(),-0.13,0,0,compG); compRing.rotation.y=Math.PI/2;
+  var inletBell=tor(0.235,0.05,MAT.alu(),-0.24,0,0,compG); inletBell.rotation.y=Math.PI/2;
+  var inletNeck=cyl(0.23,0.25,0.22,castAlu,-0.2,0,0,compG,30); inletNeck.rotation.z=Math.PI/2;
+  var compWheel=grp(-0.16,0,0,compG);
+  var hubCone=mesh(new THREE.ConeGeometry(0.11,0.2,24),MAT.steel(),-0.05,0,0,compWheel);
+  hubCone.rotation.z=Math.PI/2;
+  for(var bw=0;bw<11;bw++){
+    var bh=grp(0,0,0,compWheel); bh.rotation.x=bw/11*Math.PI*2;
+    var blade=box(0.05,0.3,0.1,MAT.alu(),0,0.2,0,bh);
+    blade.rotation.x=0.65; blade.rotation.y=0.35;
+  }
+  sph(0.055,MAT.steelDark(),-0.17,0,0,compWheel);
+  var compOutlet=cyl(0.15,0.17,0.34,castAlu,0.05,-0.48,0.12,compG,24);
+  compOutlet.rotation.x=0.35;
+  /* centre core, oil feed + drain */
+  var core=cyl(0.19,0.19,0.34,MAT.steelDark(),0,0,0,turboG,26); core.rotation.z=Math.PI/2;
+  cyl(0.045,0.045,0.2,MAT.brass(),0,0.26,0,turboG,12);
+  tube([[0,0.36,0],[0.35,0.62,-0.25],[0.95,0.55,-0.55]],0.035,MAT.copper(),turboG,20);
+  tube([[0,-0.2,0],[0.1,-0.62,-0.1],[0.45,-0.95,-0.25]],0.05,MAT.rubber(),turboG,20);
+  /* turbine (right, exhaust side) + downpipe */
+  var turbG=grp(0.36,0,0,turboG);
+  var turbHousing=cyl(0.4,0.4,0.3,MAT.rust(),0,0,0,turbG,38); turbHousing.rotation.z=Math.PI/2;
+  var turbRing=tor(0.4,0.04,MAT.heatSteel(),0.13,0,0,turbG); turbRing.rotation.y=Math.PI/2;
+  for(var tb2=0;tb2<6;tb2++){
+    var ta=tb2/6*Math.PI*2;
+    bolt(0.18,Math.cos(ta)*0.33,Math.sin(ta)*0.33,turbG,0.035).rotation.z=Math.PI/2;
+  }
+  var heatShield=box(0.34,0.5,0.06,MAT.alu(),0.05,0.32,0.3,turbG);
+  heatShield.rotation.x=-0.4;
+  var downpipe=tube([[0.42,-0.15,-0.1],[0.62,-0.65,-0.3],[0.55,-1.25,-0.45]],
+    0.15,MAT.heatSteel(),turbG,26);
+  var dpFlange=cyl(0.21,0.21,0.06,MAT.rust(),0.42,-0.12,-0.08,turbG,24);
+  dpFlange.rotation.z=0.5;
+  /* wastegate actuator + rod */
+  var actuator=cyl(0.13,0.13,0.3,MAT.steelDark(),-0.1,0.52,0.28,turboG,22);
+  actuator.rotation.z=Math.PI/2;
+  tube([[-0.1,0.62,0.28],[-0.35,0.85,0.35],[-0.7,0.9,0.3]],0.026,MAT.rubber(),turboG,16);
+  var wgRod=cyl(0.02,0.02,0.55,MAT.steel(),0.28,0.42,0.3,turboG,10);
+  wgRod.rotation.z=Math.PI/2-0.25;
+  /* exhaust manifold from the head (rear) into the turbine */
+  var exhManifold=tube([[0.45,2.35,-0.55],[-0.35,2.5,-0.35],[-1.0,2.32,0.15],[-1.18,2.12,0.42]],
+    0.145,MAT.rust(),root,34);
+  var exhFlange=cyl(0.2,0.2,0.07,MAT.rust(),-1.16,2.1,0.44,root,24);
+  exhFlange.rotation.z=0.7; exhFlange.rotation.x=0.4;
+  tube([[0.45,2.35,-0.55],[0.75,2.2,-0.62],[1.1,2.3,-0.6]],0.13,MAT.rust(),root,20);
+
+  /* ================= intercooler + charge pipes ================= */
+  var interG=grp(-0.82,0.92,0.98,root); interG.rotation.y=0.1;
+  var icCore=box(1.45,0.82,0.2,new THREE.MeshStandardMaterial({map:coreTex,
+    roughness:0.5,metalness:0.7}),0,0,0,interG);
+  box(1.5,0.08,0.24,MAT.aluDark(),0,0.45,0,interG);
+  box(1.5,0.08,0.24,MAT.aluDark(),0,-0.45,0,interG);
+  [-0.82,0.82].forEach(function(x){
+    box(0.24,0.86,0.3,castAlu,x,0,0,interG);                 /* end tank */
+    for(var iw=0;iw<4;iw++) box(0.26,0.06,0.32,MAT.aluDark(),x,-0.3+iw*0.2,0,interG);
+    box(0.1,0.3,0.08,MAT.steelDark(),x,-0.62,0,interG);      /* mount leg */
+    bolt(x,-0.78,0.06,interG,0.04);
+  });
+  var icIn=cyl(0.14,0.14,0.3,castAlu,-0.82,0.55,0,interG,22);
+  var icOut=cyl(0.14,0.14,0.3,castAlu,0.82,0.55,0,interG,22);
+  var chargeG=grp(0,0,0,root);
+  var hotPipe=tube([[-1.84,1.32,0.68],[-1.78,1.05,0.9],[-1.64,1.45,0.98]],
+    0.145,MAT.alu(),chargeG,26);
+  coupler(chargeG,-1.85,1.38,0.66,0.16,0.22,"y",0xb4232a);
+  clampAt(chargeG,-1.85,1.3,0.66,0.17,"y");
+  clampAt(chargeG,-1.64,1.5,0.98,0.155,"y");
+  var coldPipe=tube([[0.0,1.48,0.98],[-0.12,2.2,0.98],[-0.22,3.05,0.95],[-0.3,3.53,0.92]],
+    0.16,MAT.alu(),chargeG,36);
+  coupler(chargeG,0.0,1.55,0.98,0.175,0.24,"y",0x1d5fa8);
+  clampAt(chargeG,0.0,1.46,0.98,0.185,"y");
+  coupler(chargeG,-0.32,3.53,0.92,0.185,0.26,"x",0x1d5fa8);
+  clampAt(chargeG,-0.42,3.53,0.92,0.195,"x");
+  clampAt(chargeG,-0.2,3.53,0.92,0.195,"x");
+  /* blow-off valve on the cold pipe */
+  var bov=grp(-0.18,2.62,1.02,chargeG);
+  cyl(0.09,0.11,0.2,MAT.aluDark(),0,0,0,bov,20);
+  cyl(0.13,0.13,0.07,MAT.red(),0,0.14,0,bov,20);
+  tube([[0,0.2,0],[0.25,0.45,-0.1],[0.6,0.55,-0.25]],0.026,MAT.rubber(),bov,16);
+
+  /* ================= register parts / labels ================= */
+  reg(lid,0,new THREE.Vector3(-0.25,0.7,0));
+  reg(element,0,new THREE.Vector3(0,0.15,0.75));
+  reg(filterG,0,new THREE.Vector3(-0.45,0.3,0));
+  reg(mafG,1,new THREE.Vector3(-0.4,0.45,0.3));
+  reg(ductG,1,new THREE.Vector3(-0.3,0.55,0.25));
+  reg(turboG,1,new THREE.Vector3(-0.25,-0.3,0.55));
+  reg(interG,1,new THREE.Vector3(0,-0.25,0.7));
+  reg(chargeG,1,new THREE.Vector3(-0.2,0.45,0.4));
+  reg(throttleG,1,new THREE.Vector3(-0.35,0.65,0.3));
+  reg(manifoldG,2,new THREE.Vector3(0,0.7,0.25));
+  reg(headG,3,new THREE.Vector3(0,0.4,0.3));
   reg(blockG,3,null);
-  label(filterG,0,1.05,0,"ایئر فلٹر","Air Filter",0);
-  label(throttleG,0,0.75,0.2,"تھروٹل باڈی","Throttle Body",1);
-  label(ductG,-1.15,2.75,0.15,"ایئر ڈکٹ","Air Duct",1);
-  label(manifoldG,0.75,2.75,0.1,"انٹیک مینی فولڈ","Intake Manifold",2);
-  label(headG,0,0.95,0.35,"انٹیک والو","Intake Valves",3);
-  label(turboG,0,0.62,0.25,"ٹربو چارجر","Turbocharger",1);
-  var flowDuct=flow(duct.userData.curve,0x38bdf8,10,0.06,0.6,ductG,1);
-  var flowRuns=runners.map(function(r){return flow(r.userData.curve,0x38bdf8,6,0.045,0.7,manifoldG,2);});
-  return {group:root,dist:8.6,lookY:1.65,az:0.55,
-    focus:[new THREE.Vector3(-2.1,1.9,0),new THREE.Vector3(-0.5,2.1,0),
-           new THREE.Vector3(0.8,1.9,0),new THREE.Vector3(0.95,1.2,0)],
+  label(filterG,0,1.32,0.25,"ایئر فلٹر + ڈھکن کلپس","Air Filter + Lid Clips",0);
+  label(element,0,-0.72,0.45,"پلیٹڈ فلٹر ایلیمنٹ","Pleated Filter Element",0);
+  label(mafG,-0.55,0.58,0.35,"MAF سینسر","MAF Sensor",1);
+  label(turboG,0.3,0.98,0.4,"ٹربو چارجر","Turbocharger",1);
+  label(interG,-0.45,-0.68,0.4,"انٹرکولر","Intercooler",1);
+  label(throttleG,-0.35,0.72,0.4,"تھروٹل باڈی + بٹر فلائی","Throttle Body + Butterfly",1);
+  label(manifoldG,0.15,3.78,1.02,"انٹیک مینی فولڈ + پلینم","Intake Manifold + Plenum",2);
+  label(manifoldG,1.35,3.05,1.16,"فیول ریل + انجیکٹر","Fuel Rail + Injectors",2);
+  label(headG,1.45,2.62,0.55,"انٹیک والو + اسپرنگ","Intake Valves + Springs",3);
+  label(blockG,1.5,1.15,0.65,"انجن بلاک + ہیڈ","Engine Block + Head",3);
+
+  /* ================= airflow particles (full path) ================= */
+  function airFlow(points,count,size,speed,part){
+    var curve=new THREE.CatmullRomCurve3(points.map(function(p){
+      return new THREE.Vector3(p[0],p[1],p[2]);
+    }));
+    var f=flow(curve,0x38bdf8,count,size,speed,root,part);
+    f.group.traverse(function(o){
+      if(o.isMesh){ o.material.depthTest=false; o.renderOrder=6; }
+    });
+    return f;
+  }
+  var flowFilter=airFlow([[-4.25,3.9,0.18],[-3.6,3.75,0.15],[-2.95,3.3,0.3],
+    [-2.7,2.9,0.55],[-2.1,2.86,0.4]],8,0.042,0.5,0);
+  var flowDuct=airFlow([[-2.0,2.86,0.35],[-2.16,2.45,0.68],[-2.05,2.0,0.97],
+    [-1.85,1.88,0.95],[-1.7,1.6,0.95],[-1.84,1.25,0.8],[-1.64,1.5,0.98],
+    [-0.82,1.05,1.0],[0.0,1.55,0.98],[-0.14,2.4,0.97],[-0.28,3.35,0.95],
+    [0.05,3.53,0.92],[0.7,3.53,0.92]],16,0.042,0.34,1);
+  var flowRunners=runnerCurves.map(function(c){
+    var f=flow(c,0x38bdf8,5,0.036,0.75,engG,2);
+    f.group.traverse(function(o){
+      if(o.isMesh){ o.material.depthTest=false; o.renderOrder=6; }
+    });
+    return f;
+  });
+  var flowCyls=xs.map(function(x){
+    return airFlow([[1.6+x,2.5,0.62],[1.6+x,2.28,0.35],[1.6+x,2.05,0.2],
+      [1.6+x,1.8,0.12]],4,0.032,0.85,3);
+  });
+
+  return {group:root,dist:9.4,lookY:1.95,az:0.44,
+    stepViews:[
+      {look:new THREE.Vector3(-2.15,2.8,0.3),dist:7.0,az:0.42,polar:1.1},
+      {look:new THREE.Vector3(-0.85,2.4,0.5),dist:8.2,az:0.45,polar:1.08},
+      {look:new THREE.Vector3(1.55,3.1,0.55),dist:7.0,az:0.44,polar:1.08},
+      {look:new THREE.Vector3(1.65,2.3,0.25),dist:6.9,az:0.3,polar:1.1}],
+    focus:[new THREE.Vector3(-2.6,2.95,0.2),new THREE.Vector3(-1.1,2.5,0.4),
+           new THREE.Vector3(1.6,3.0,0.4),new THREE.Vector3(1.7,2.2,0.2)],
     tick:function(t,dt,state){
-      /* butterfly turns about its own shaft (Z), plate starts closed */
-      butterfly.rotation.z=0.35+Math.sin(t*0.9)*0.55;
-      compWheel.rotation.z=-t*9;
-      valves.forEach(function(v,i){
-        v.position.y=0.02-Math.max(0,Math.sin(t*2.2+i*2.1))*0.11;
+      /* butterfly opens and closes about its shaft (Z) */
+      butterfly.rotation.z=0.18+0.95*(0.5+0.5*Math.sin(t*0.75));
+      compWheel.rotation.x=-t*15;
+      var ang=t*2.3;
+      crank.rotation.x=ang;
+      fly.rotation.x=ang;
+      crankPulley.rotation.z=ang;
+      camIn.rotation.x=ang/2;
+      camEx.rotation.x=ang/2+0.6;
+      xs.forEach(function(x,i){
+        /* piston descends exactly while its intake valve is open */
+        var ph=ang-i*Math.PI/2;
+        var open=Math.max(0,Math.sin(ph));
+        inValves[i].position.y=1.76-open*0.13;
+        exValves[i].position.y=1.76-Math.max(0,Math.sin(ph+Math.PI))*0.11;
+        pistons[i].position.y=1.28+Math.cos(ph)*0.15;
+        rods[i].position.y=1.16+Math.cos(ph)*0.15;
+        rods[i].rotation.x=Math.sin(ph)*0.16;
+        sprays[i].material.opacity=0.06+open*0.4;
+        sprays[i].scale.setScalar(0.75+open*0.45);
       });
-      pistons.forEach(function(p,i){
-        /* piston descends while its intake valve is open */
-        p.position.y=0.55-Math.sin(t*2.2+i*2.1)*0.16;
-      });
-      flowDuct(t);
-      flowRuns.forEach(function(f){f(t);});
+      flowFilter(t); flowDuct(t);
+      flowRunners.forEach(function(f){f(t);});
+      flowCyls.forEach(function(f){f(t);});
     }};
 }
+
 
 /* ---------- Topic 9: exhaust system ---------- */
 function buildExhaust(){
@@ -13385,6 +13729,23 @@ function buildExhaust(){
     box(0.07,0.5,0.07,MAT.rubber(),p[0],1.45,0.05,midG);
     box(0.3,0.07,0.2,MAT.steelDark(),p[0],1.72,0.05,midG);
   });
+  var heatShield9=box(1.55,0.05,0.72,MAT.alu(),-1.85,1.66,0.78,manifoldG);
+  heatShield9.rotation.x=-0.38;
+  for(var hs=0;hs<8;hs++) cyl(0.035,0.035,0.02,MAT.black(),-2.45+hs*0.17,1.72,0.72,manifoldG,10);
+  for(var fb9=0;fb9<5;fb9++){
+    var bellows=tor(0.155,0.028,MAT.steelDark(),-0.62+fb9*0.07,0.9,0.28-fb9*0.03,manifoldG);
+    bellows.rotation.y=Math.PI/2;
+  }
+  [-0.74,0.74].forEach(function(dx){
+    var gasket9=tor(0.19,0.032,std(0x6e3a2c,0.7,0.2),dx,0,0,catG);
+    gasket9.rotation.y=Math.PI/2;
+    for(var bb=0;bb<4;bb++){
+      var ba=bb/4*Math.PI*2+0.4;
+      bolt(dx,Math.cos(ba)*0.24,Math.sin(ba)*0.24,catG,0.032).rotation.z=Math.PI/2;
+    }
+  });
+  var tailBore=cyl(0.1,0.1,0.03,MAT.black(),4.72,1.02,0.05,midG,20);
+  tailBore.rotation.z=Math.PI/2-0.1;
   reg(headG,0,new THREE.Vector3(-0.4,0.4,0));
   reg(manifoldG,0,new THREE.Vector3(0,0.3,0.55));
   reg(catG,1,new THREE.Vector3(0,0.65,0.3));
@@ -13500,6 +13861,18 @@ function buildCooling(){
     var clamp=tor(0.135,0.025,MAT.steel(),p[0],p[1],p[2],hoseG);
     clamp.rotation.y=Math.PI/2;
   });
+  var tempSensor=cyl(0.045,0.055,0.16,MAT.brass(),0.24,0.12,0.18,thermoG,12);
+  tempSensor.rotation.z=-0.6;
+  connector10(thermoG,0.36,0.22,0.18);
+  function connector10(parent,x,y,z){ box(0.12,0.09,0.1,MAT.plastic(),x,y,z,parent); }
+  tube([[-0.2,2.75,0.2],[0.5,3.0,-0.5],[1.15,2.9,-0.95]],0.055,MAT.rubber(),hoseG,24);
+  tube([[0.9,2.55,-0.95],[0.2,2.35,-0.6],[-0.55,2.3,-0.25]],0.055,MAT.rubber(),hoseG,24);
+  var heaterCore=box(0.55,0.6,0.16,new THREE.MeshStandardMaterial({map:coreTex,roughness:0.55,metalness:0.65}),1.35,2.72,-0.98,hoseG);
+  var crankPulley10=pulley(0.3,MAT.steelDark(),engineG);
+  crankPulley10.position.set(0.55,0.05,0.68);
+  tube([[-0.12,1.32,0.9],[0.35,0.95,0.82],[0.62,0.42,0.72]],0.04,MAT.rubber(),root,20);
+  tube([[-0.58,1.32,0.9],[-0.1,0.8,0.8],[0.42,0.35,0.72]],0.04,MAT.rubber(),root,20);
+  reg(heaterCore,3,null);
   reg(pumpG,0,new THREE.Vector3(0,-0.15,0.7));
   reg(thermoG,1,new THREE.Vector3(0,0.6,0.35));
   reg(radG,2,new THREE.Vector3(0.65,0.15,0));
@@ -13605,6 +13978,16 @@ function buildLubrication(){
   tube([[0.75,1.5,0.55],[0.95,2.3,0.6],[1.0,3.05,0.55]],0.035,MAT.steelDark(),root,22);
   tor(0.07,0.02,MAT.yellow(),1.0,3.14,0.55,root);
   var switch1=cyl(0.06,0.07,0.18,MAT.brass(),0.68,1.82,0.58,root,14);
+  for(var sb=0;sb<7;sb++) bolt(-1.25+sb*0.42,0.36,0.5,sumpG,0.035);
+  box(2.9,0.05,1.08,std(0x8a4a3a,0.7,0.2),0,0.31,0,sumpG);
+  var coolerG=grp(2.35,1.12,0.55,root);
+  box(0.72,0.5,0.16,new THREE.MeshStandardMaterial({map:coreTex,roughness:0.55,metalness:0.65}),0,0,0,coolerG);
+  box(0.78,0.08,0.2,MAT.aluDark(),0,0.29,0,coolerG);
+  box(0.78,0.08,0.2,MAT.aluDark(),0,-0.29,0,coolerG);
+  tube([[2.15,1.42,0.55],[2.3,1.7,0.55]],0.045,MAT.rubber(),root,10);
+  tube([[2.55,1.42,0.55],[2.45,1.72,0.55]],0.045,MAT.rubber(),root,10);
+  reg(coolerG,2,new THREE.Vector3(0.4,-0.3,0.4));
+  label(coolerG,0,-0.62,0.2,"آئل کولر","Oil Cooler",2);
   reg(sumpG,0,new THREE.Vector3(0,-0.6,0.3));
   reg(pumpG,1,new THREE.Vector3(0.55,-0.15,0.45));
   reg(filterG,2,new THREE.Vector3(0.5,0.45,0.4));
@@ -13734,6 +14117,15 @@ function buildFuel(){
       emissive:0xff7a00,emissiveIntensity:2}),dx,0.02,0.05,headG);
     flame.castShadow=false; flames.push(flame);
   });
+  var regulator12=grp(3.22,2.62,0.35,railG);
+  cyl(0.12,0.12,0.18,MAT.steelDark(),0,0,0,regulator12,20).rotation.z=Math.PI/2;
+  cyl(0.06,0.08,0.14,MAT.brass(),0,0.14,0,regulator12,14);
+  tube([[0,0.22,0],[0.15,0.5,-0.2],[0.05,0.85,-0.45]],0.028,MAT.rubber(),regulator12,16);
+  var returnLine=tube([[3.22,2.45,0.35],[2.2,2.1,-0.35],[0.6,1.95,-0.55],[-1.45,2.0,-0.3]],
+    0.04,MAT.rubber(),lineG,40);
+  var flowReturn=flow(returnLine.userData.curve,0xe8a33d,7,0.032,0.7,lineG,1);
+  [1.35,2.95].forEach(function(x){ bolt(x,2.74,0.35,railG,0.04); });
+  label(railG,3.22,3.15,0.35,"پریشر ریگولیٹر","Pressure Regulator",2);
   reg(tankG,0,new THREE.Vector3(-0.45,0.3,0));
   reg(pumpModule,0,new THREE.Vector3(0,0.55,0.35));
   reg(lineG,1,new THREE.Vector3(0,0.35,0.45));
@@ -13765,7 +14157,7 @@ function buildFuel(){
         flames[i].scale.setScalar(0.8+Math.max(0,Math.sin(t*2.2+i*2.1+1.2))*0.7);
       });
       fuelLevel.position.y=-0.18+Math.sin(t*1.7)*0.012;
-      flowLine(t); flowLine2(t);
+      flowLine(t); flowLine2(t); flowReturn(t);
     }};
 }
 
@@ -13844,6 +14236,14 @@ function buildIgnition(){
     spark.visible=false; spark.castShadow=false;
     sparks.push(spark);
   });
+  var vacAdvance=cyl(0.17,0.17,0.12,MAT.steelDark(),-0.48,-0.05,0.12,distG,24);
+  vacAdvance.rotation.z=Math.PI/2;
+  tube([[-0.55,1.72,0.47],[-1.0,1.5,0.6],[-1.45,1.7,0.55]],0.026,MAT.rubber(),root,20);
+  [1.35,1.75].forEach(function(x){
+    box(0.08,0.16,0.34,MAT.plastic(),x,2.42,0.52,root);
+  });
+  bolt(-0.28,-0.4,0.12,coilG,0.04); bolt(0.28,-0.4,0.12,coilG,0.04);
+  label(distG,-0.55,-0.45,0.35,"ویکیوم ایڈوانس","Vacuum Advance",2);
   reg(battG,0,new THREE.Vector3(-0.45,0.25,0.3));
   reg(switchG,0,new THREE.Vector3(0,0.55,0.4));
   reg(coilG,1,new THREE.Vector3(0,0.55,0.45));
@@ -13993,6 +14393,16 @@ function buildMotorcycle(){
   var gearLever=box(0.65,0.05,0.06,MAT.steel(),-0.95,-0.05,0.62,g);
   gearLever.rotation.z=0.15;
   cyl(0.05,0.05,0.3,MAT.rubber(),-1.28,0.0,0.72,g,12).rotation.x=Math.PI/2;
+  var chainGuard=box(1.5,0.16,0.05,paint(0xb4232a),-1.85,1.62,0.78,chainG);
+  chainGuard.rotation.z=0.06;
+  var exShield=box(0.85,0.3,0.04,MAT.alu(),0.62,0.3,0.82,exhaustG);
+  exShield.rotation.z=-0.12;
+  for(var eh=0;eh<6;eh++) cyl(0.03,0.03,0.02,MAT.black(),0.3+eh*0.13,0.3,0.85,exhaustG,10).rotation.x=Math.PI/2;
+  var chokeLever=box(0.3,0.05,0.05,MAT.steel(),-1.05,2.32,0.05,g);
+  chokeLever.rotation.z=0.5;
+  sph(0.055,MAT.black(),-1.18,2.4,0.05,g);
+  label(g,-1.55,2.72,-0.2,"ایئر فلٹر","Air Filter",0);
+  label(chainG,-1.85,1.28,0.85,"چین گارڈ","Chain Guard",3);
   reg(cylG,0,new THREE.Vector3(0.25,0.65,0));
   reg(caseG,1,new THREE.Vector3(0,-0.2,0.45));
   reg(gearG,2,new THREE.Vector3(-0.3,0,0.75));
@@ -14265,7 +14675,7 @@ function frame(ts){
     e.obj.position.copy(e.base).addScaledVector(e.dir,ease);
   });
   /* highlight pulse */
-  var pulse=0.15+0.07*Math.sin(ts*0.005);
+  var pulse=0.07+0.035*Math.sin(ts*0.005);
   var tg2=tourGlobal();
   cur.meshes.forEach(function(m){
     if((tg2>=0?m.userData.part===100+tg2:m.userData.part===state.step)&&
