@@ -12829,6 +12829,312 @@ function buildWorkshop(){
   return W;
 }
 buildWorkshop();
+/* ---------- proper engine exterior (shared by every topic) ----------
+   A real engine is not a box: sculpted valve cover with a domed top,
+   ribs, perimeter bolts, oil cap and coil packs; a cast cylinder head
+   with port bosses; a ribbed block with core plugs, tapered cheeks,
+   mounts and lifting eyes; bell housing at the flywheel end, rounded
+   timing cover + pulleys + belt at the front, intake/exhaust
+   manifolds, alternator, starter, filter, dipstick and hoses.
+   Cutaway topics keep the front open — dressing frames the opening
+   (rails, pillars, bosses) instead of covering the internals. */
+function valveCover(parent,w,d,color,opts){
+  opts=opts||{};
+  var g=grp(0,0,0,parent);
+  var mat=paint(color||0x27536e), dark=paint(0x1a2733);
+  box(w+0.1,0.07,d+0.1,dark,0,0.035,0,g);                       /* flange + gasket line */
+  box(w,0.2,d,mat,0,0.16,0,g);                                 /* lower wall */
+  var dome=cyl(d/2,d/2,w,mat,0,0.24,0,g,30);                   /* domed top */
+  dome.rotation.z=Math.PI/2; dome.scale.set(0.42,1,1);
+  [-1,1].forEach(function(s){                                   /* rounded ends */
+    var cap=sph(d/2,mat,s*w/2,0.2,0,g); cap.scale.set(0.32,0.55,1);
+    var cheek=box(0.08,0.24,d*0.92,mat,s*(w/2+0.01),0.13,0,g);
+    cheek.rotation.z=s*0.18;
+  });
+  var ribs=Math.max(3,Math.round(w/0.42));
+  for(var i=0;i<ribs;i++){                                      /* cast ribs across dome */
+    var x=-w/2+0.22+i*(w-0.44)/(ribs-1);
+    var rib=tor(d/2+0.012,0.02,mat,x,0.24,0,g,Math.PI);
+    rib.rotation.y=Math.PI/2; rib.scale.set(1,0.46,1);
+  }
+  [-0.24,0,0.24].forEach(function(f){                           /* longitudinal ribs */
+    var lr=cyl(0.022,0.022,w-0.18,mat,0,0.24+d*0.205-Math.abs(f)*d*0.14,f*d,g,10);
+    lr.rotation.z=Math.PI/2;
+  });
+  var nb=Math.max(4,Math.round(w/0.5));
+  for(var b=0;b<nb;b++){                                        /* perimeter bolts */
+    var bx=-w/2+0.14+b*(w-0.28)/(nb-1);
+    bolt(bx,0.1,d/2+0.03,g,0.036); bolt(bx,0.1,-d/2-0.03,g,0.036);
+  }
+  if(!opts.noCap){
+    cyl(0.115,0.13,0.1,MAT.black(),-w*0.32,0.42,0,g,20);        /* oil filler cap */
+    box(0.17,0.045,0.055,MAT.yellow(),-w*0.32,0.49,0,g);
+    cyl(0.05,0.06,0.16,MAT.plastic(),w*0.36,0.4,-d*0.22,g,14);  /* breather stub */
+    tube([[w*0.36,0.48,-d*0.22],[w*0.44,0.34,-d*0.62],[w*0.3,0.05,-d*0.85]],
+      0.042,MAT.rubber(),g,18);                                 /* breather hose */
+  }
+  if(opts.plate){
+    var pl=namePlate(g,Math.min(1.05,w*0.42),0.27,opts.plate,"#12314a","#ffd166");
+    pl.position.set(w*0.08,0.45,0); pl.rotation.x=-Math.PI/2+0.1;
+  }
+  return g;
+}
+function coilRow(parent,xs,y,z,plugY,plugZ){
+  var g=grp(0,0,0,parent);
+  xs.forEach(function(x){
+    var coil=grp(x,y,z,g);
+    box(0.21,0.15,0.24,MAT.plastic(),0,0.05,0,coil);            /* coil pack body */
+    box(0.23,0.04,0.26,MAT.black(),0,-0.03,0,coil);
+    cyl(0.065,0.085,0.18,MAT.rubber(),0,-0.12,0,coil,14);       /* boot down to plug */
+    box(0.1,0.07,0.09,MAT.plastic(),0.15,0.08,0,coil);          /* connector */
+    box(0.045,0.035,0.05,MAT.red(),0.15,0.13,0,coil);           /* lock tab */
+    bolt(x-0.12,y+0.02,z+0.1,g,0.028);
+    tube([[x+0.1,y+0.1,z-0.05],[x+0.22,y+0.2,z-0.3],[0.1,y+0.24,z-0.48]],
+      0.024,MAT.black(),g,16);                                  /* harness lead */
+    if(plugY!==undefined)
+      tube([[x,y-0.05,z+0.08],[x+0.06,(y+plugY)/2,plugZ+0.12],[x,plugY,plugZ]],
+        0.03,MAT.black(),g,16);                                 /* plug lead */
+  });
+  tube([[xs[0]-0.1,y+0.24,z-0.48],[0,y+0.3,z-0.52],[xs[xs.length-1]+0.15,y+0.22,z-0.46]],
+    0.036,MAT.black(),g,22);                                    /* wiring loom */
+  return g;
+}
+function oilPan(parent,w,d,opts){
+  opts=opts||{};
+  var g=grp(0,0,0,parent);                                      /* origin: flange top */
+  var mat=MAT.castIron();
+  box(w+0.08,0.07,d+0.08,MAT.steelDark(),0,-0.035,0,g);         /* flange */
+  box(w,0.3,d,mat,0,-0.22,0,g);                                /* upper body */
+  [-1,1].forEach(function(s){                                   /* tapered sides */
+    var side=box(w*0.96,0.34,0.07,mat,0,-0.3,s*(d/2-0.03),g);
+    side.rotation.x=-s*0.32;
+    var end=box(0.07,0.34,d*0.9,mat,s*(w/2-0.03),-0.3,0,g);
+    end.rotation.z=s*0.3;
+  });
+  var sump=sph(d*0.52,mat,-w*0.16,-0.42,0,g);                   /* rounded deep sump */
+  sump.scale.set(Math.min(2.2,w*0.62/(d*0.52)),0.52,0.92);
+  var ribs=Math.max(4,Math.round(w/0.4));
+  for(var i=0;i<ribs;i++)                                       /* pressed ribs */
+    box(0.055,0.3,0.045,MAT.steelDark(),-w/2+0.24+i*(w-0.48)/(ribs-1),-0.24,d/2+0.015,g);
+  var nb=Math.max(5,Math.round(w/0.42));
+  for(var b=0;b<nb;b++){
+    var bx=-w/2+0.16+b*(w-0.32)/(nb-1);
+    bolt(bx,-0.02,d/2+0.035,g,0.032); bolt(bx,-0.02,-d/2-0.035,g,0.032);
+  }
+  bolt(-w*0.16,-0.62,d*0.28,g,0.052).rotation.x=0.5;            /* drain plug */
+  return g;
+}
+function blockDress(parent,w,y0,y1,d,xs,opts){
+  opts=opts||{};
+  var g=grp(0,0,0,parent);
+  var mat=opts.mat||MAT.castBlue(), h=y1-y0, yc=(y0+y1)/2;
+  /* horizontal casting ribs on the back + end walls */
+  for(var i=0;i<3;i++)
+    box(w*0.98,0.07,0.06,mat,0,y0+h*(0.22+i*0.28),-d/2-0.02,g);
+  [-1,1].forEach(function(s){
+    for(var r=0;r<3;r++)
+      box(0.06,h*0.82,0.09,mat,s*(w/2+0.02),yc,-d*0.3+r*d*0.3,g);
+    var cheek=box(0.1,h*0.55,d*0.96,mat,s*(w/2-0.02),y0+h*0.26,0,g);
+    cheek.rotation.z=s*0.1;                                     /* tapered lower cheek */
+    /* core (freeze) plugs on the end wall */
+    [-0.24,0.24].forEach(function(f){
+      var plug=cyl(0.11,0.11,0.045,MAT.steelDark(),s*(w/2+0.045),y0+h*0.62,f*d,g,22);
+      plug.rotation.z=Math.PI/2;
+      var ring=tor(0.11,0.018,mat,s*(w/2+0.05),y0+h*0.62,f*d,g);
+      ring.rotation.y=Math.PI/2;
+    });
+  });
+  if(xs) xs.forEach(function(x){                                /* core plugs, back wall */
+    var plug=cyl(0.105,0.105,0.045,MAT.steelDark(),x,y0+h*0.58,-d/2-0.045,g,22);
+    plug.rotation.x=Math.PI/2;
+  });
+  if(opts.cutaway!==false){
+    /* frame around the cutaway opening: top/bottom rails + pillars,
+       so the front reads as a machined section, not a missing wall */
+    box(w+0.06,0.13,0.1,mat,0,y1-0.05,d/2-0.02,g);
+    box(w+0.06,0.16,0.1,mat,0,y0+0.06,d/2-0.02,g);
+    [-1,1].forEach(function(s){
+      box(0.14,h,0.1,mat,s*(w/2-0.05),yc,d/2-0.02,g);
+    });
+    var cut=std(0xd8b36a,0.35,0.85);                            /* bright cut edge */
+    box(w,0.035,0.035,cut,0,y1-0.13,d/2+0.02,g);
+    box(w,0.035,0.035,cut,0,y0+0.16,d/2+0.02,g);
+    if(xs) xs.forEach(function(x){                              /* main-bearing webs */
+      box(0.16,h*0.34,0.07,mat,x,y0+h*0.17,d/2-0.04,g);
+    });
+  }else{
+    var ribs=Math.max(4,Math.round(w/0.36));
+    for(var j=0;j<ribs;j++)                                     /* front casting ribs */
+      box(0.075,h*0.8,0.06,mat,-w/2+0.24+j*(w-0.48)/(ribs-1),yc,d/2+0.02,g);
+    box(w*0.98,0.08,0.06,mat,0,y0+h*0.3,d/2+0.02,g);
+    if(xs) xs.forEach(function(x){
+      var plug2=cyl(0.1,0.1,0.04,MAT.steelDark(),x,y0+h*0.62,d/2+0.04,g,22);
+      plug2.rotation.x=Math.PI/2;
+    });
+  }
+  /* engine mounts: bracket + rubber block + through bolt, both sides */
+  [-0.32,0.32].forEach(function(f){
+    [-1,1].forEach(function(s){
+      var br=box(0.3,0.09,0.34,MAT.castIron(),f*w,y0+0.12,s*(d/2+0.13),g);
+      br.rotation.x=s*0.22;
+      box(0.26,0.2,0.26,MAT.rubber(),f*w,y0-0.02,s*(d/2+0.2),g);
+      cyl(0.045,0.045,0.3,MAT.steel(),f*w,y0+0.02,s*(d/2+0.2),g,12);
+      bolt(f*w,y0+0.2,s*(d/2+0.2),g,0.04);
+    });
+  });
+  /* lifting eye on top of the block */
+  var eye=tor(0.09,0.028,MAT.steelDark(),w*0.38,y1+0.05,-d*0.3,g,Math.PI);
+  box(0.16,0.08,0.1,mat,w*0.38,y1-0.01,-d*0.3,g);
+  return g;
+}
+function headDress(parent,w,y,d,xs,opts){
+  opts=opts||{};
+  var g=grp(0,0,0,parent);
+  var mat=opts.mat||MAT.alu();
+  [-1,1].forEach(function(s){                                   /* end caps + cam seals */
+    var cap=cyl(d*0.34,d*0.38,0.12,mat,s*(w/2+0.03),y,0,g,26);
+    cap.rotation.z=Math.PI/2;
+    var seal=cyl(0.11,0.11,0.06,MAT.black(),s*(w/2+0.1),y+0.08,0,g,18);
+    seal.rotation.z=Math.PI/2;
+  });
+  for(var i=0;i<4;i++)                                          /* cooling fins, back */
+    box(w*0.96,0.045,0.07,MAT.aluDark(),0,y-0.14+i*0.1,-d/2-0.03,g);
+  if(xs) xs.forEach(function(x){
+    [-1,1].forEach(function(s){                                 /* port bosses F/B */
+      if(opts.ports===false) return;
+      var boss=cyl(0.145,0.165,0.14,mat,x,y-0.02,s*(d/2+0.04),g,22);
+      boss.rotation.x=Math.PI/2;
+      var mouth=cyl(0.105,0.105,0.05,MAT.black(),x,y-0.02,s*(d/2+0.11),g,20);
+      mouth.rotation.x=Math.PI/2;
+      bolt(x-0.17,y+0.1,s*(d/2+0.06),g,0.03).rotation.x=Math.PI/2;
+      bolt(x+0.17,y-0.14,s*(d/2+0.06),g,0.03).rotation.x=Math.PI/2;
+    });
+  });
+  /* thermostat housing + top coolant hose stub (front end) */
+  var th=grp(w/2-0.28,y+0.16,d*0.28,g);
+  cyl(0.14,0.17,0.16,mat,0,0,0,th,22);
+  var outlet=cyl(0.085,0.085,0.3,mat,0.14,0.1,0,th,18); outlet.rotation.z=-0.9;
+  tube([[w/2-0.12,y+0.3,d*0.28],[w/2+0.35,y+0.42,d*0.34],[w/2+0.62,y+0.18,d*0.2]],
+    0.085,MAT.rubber(),g,18);
+  return g;
+}
+function bellHousing(parent,r,opts){
+  opts=opts||{};
+  var g=grp(0,0,0,parent);                                      /* axis X, open shell */
+  var mat=opts.mat||MAT.aluDark();
+  var shell=mesh(new THREE.CylinderGeometry(r*0.82,r,0.52,36,1,true),
+    std(0x8d959d,0.48,0.8,{side:THREE.DoubleSide,transparent:!!opts.glass,
+      opacity:opts.glass?0.35:1}),0,0,0,g);
+  shell.rotation.z=Math.PI/2;
+  var flange=tor(r,0.045,mat,0.26,0,0,g); flange.rotation.y=Math.PI/2;
+  var rear=tor(r*0.82,0.04,mat,-0.26,0,0,g); rear.rotation.y=Math.PI/2;
+  for(var i=0;i<8;i++){                                         /* flange bolts + ribs */
+    var a=i/8*Math.PI*2;
+    bolt(0.3,Math.cos(a)*r*0.94,Math.sin(a)*r*0.94,g,0.034).rotation.z=Math.PI/2;
+    var rib=box(0.44,0.05,0.06,mat,0,Math.cos(a)*r*0.93,Math.sin(a)*r*0.93,g);
+    rib.rotation.x=-a;
+  }
+  box(0.3,0.16,0.24,mat,0,-r-0.02,0,g);                         /* gearbox mount foot */
+  return g;
+}
+function timingCover(parent,h,d,opts){
+  opts=opts||{};
+  var g=grp(0,0,0,parent);                                      /* axis X */
+  var mat=opts.mat||MAT.aluDark();
+  box(0.16,h*0.72,d*0.92,mat,0,-h*0.1,0,g);
+  var top=cyl(d*0.46,d*0.46,0.16,mat,0,h*0.26,0,g,30); top.rotation.z=Math.PI/2;
+  var bot=cyl(d*0.4,d*0.44,0.16,mat,0,-h*0.42,0,g,28); bot.rotation.z=Math.PI/2;
+  for(var i=0;i<5;i++){                                         /* cast ribs */
+    var a=-0.9+i*0.45;
+    var rib=box(0.05,h*0.5,0.055,mat,0.1,-h*0.08+Math.sin(a)*0.1,Math.cos(a)*d*0.34,g);
+    rib.rotation.x=a*0.5;
+  }
+  var seal=cyl(0.13,0.13,0.07,MAT.black(),0.1,-h*0.42,0,g,20); seal.rotation.z=Math.PI/2;
+  [[0.32,0.3],[0.32,-0.3],[-0.05,0.38],[-0.05,-0.38],[-0.42,0.28],[-0.42,-0.28]]
+    .forEach(function(p){ bolt(0.12,p[0]*h,p[1]*d,g,0.032).rotation.z=Math.PI/2; });
+  return g;
+}
+function manifoldSet(parent,xs,headY,d,opts){
+  opts=opts||{};
+  var g=grp(0,0,0,parent);
+  if(opts.intake!==false){
+    xs.forEach(function(x){
+      tube([[x,headY,-d/2-0.05],[x,headY+0.34,-d/2-0.42],
+            [x*0.35,headY+0.52,-d/2-0.58]],0.105,MAT.alu(),g,24);
+      var fl=cyl(0.16,0.16,0.06,MAT.aluDark(),x,headY,-d/2-0.08,g,22);
+      fl.rotation.x=Math.PI/2;
+    });
+    var plenum=cyl(0.23,0.23,Math.max(1.2,xs[xs.length-1]-xs[0]+0.7),
+      MAT.alu(),0,headY+0.55,-d/2-0.6,g,28);
+    plenum.rotation.z=Math.PI/2;
+    [-1,1].forEach(function(s){
+      var cap=sph(0.23,MAT.alu(),s*(Math.max(1.2,xs[xs.length-1]-xs[0]+0.7)/2),
+        headY+0.55,-d/2-0.6,g); cap.scale.x=0.45;
+    });
+    var tb=cyl(0.19,0.19,0.3,MAT.aluDark(),xs[xs.length-1]+0.55,headY+0.55,-d/2-0.6,g,26);
+    tb.rotation.z=Math.PI/2;                                    /* throttle body */
+    tube([[xs[xs.length-1]+0.72,headY+0.55,-d/2-0.6],
+          [xs[xs.length-1]+1.05,headY+0.72,-d/2-0.3],
+          [xs[xs.length-1]+1.2,headY+0.45,0]],0.15,MAT.rubber(),g,20);
+  }
+  if(opts.exhaust!==false){
+    xs.forEach(function(x){
+      tube([[x,headY-0.05,d/2+0.08],[x,headY-0.48,d/2+0.3],
+            [xs[xs.length-1]*0.75,headY-1.05,d/2+0.34]],0.068,MAT.rust(),g,24);
+      var fl2=cyl(0.15,0.15,0.055,MAT.heatSteel(),x,headY-0.05,d/2+0.08,g,22);
+      fl2.rotation.x=Math.PI/2;
+    });
+    var exEnd=opts.exhaustShort?0.38:1.0;
+    tube([[xs[xs.length-1]*0.75,headY-1.05,d/2+0.34],
+          [xs[xs.length-1]+exEnd*0.5,headY-1.3,d/2+0.28],
+          [xs[xs.length-1]+exEnd,headY-1.55,d/2+0.05]],0.098,MAT.heatSteel(),g,22);
+    if(opts.shield!==false){
+      var shield=box(Math.max(1.1,xs[xs.length-1]-xs[0]+0.5),0.035,0.42,
+        MAT.alu(),0,headY-0.3,d/2+0.34,g);                      /* heat shield */
+      shield.rotation.x=-0.5;
+    }
+  }
+  return g;
+}
+function accessorySet(parent,w,y,d,opts){
+  opts=opts||{};
+  var g=grp(0,0,0,parent);
+  if(opts.alternator!==false){
+    var alt=alternator(g); alt.position.set(w/2+0.32,y+0.62,d*0.52);
+    alt.rotation.y=Math.PI/2;
+    g.userData.alt=alt;
+    tube([[w/2+0.38,y+0.05,d*0.3],[w/2+0.52,y+0.45,d*0.48],[w/2+0.4,y+0.85,d*0.58]],
+      0.042,MAT.rubber(),g,18);                                 /* drive belt run */
+    tube([[w/2+0.38,y+0.05,-d*0.28],[w/2+0.55,y+0.4,d*0.05],[w/2+0.42,y+0.72,d*0.4]],
+      0.042,MAT.rubber(),g,18);
+    var wp=pulley(0.19,MAT.steelDark(),g);                      /* water-pump pulley */
+    wp.rotation.order="YXZ"; wp.rotation.y=Math.PI/2;
+    wp.position.set(w/2+0.34,y+0.42,-d*0.18);
+    g.userData.wpPulley=wp;
+  }
+  if(opts.starter!==false){
+    var st=grp(-w/2+0.25,y+0.05,d*0.52,g);
+    var body=cyl(0.165,0.165,0.6,MAT.steelDark(),0,0,0,st,24); body.rotation.z=Math.PI/2;
+    var sol=cyl(0.088,0.088,0.42,MAT.black(),0,0.19,0,st,18); sol.rotation.z=Math.PI/2;
+    var nose=cyl(0.11,0.14,0.18,MAT.aluDark(),-0.38,0,0,st,20); nose.rotation.z=Math.PI/2;
+    tube([[-w/2+0.1,y+0.32,d*0.52],[-w/2-0.15,y+0.7,d*0.4]],0.032,MAT.red(),g,14);
+  }
+  if(opts.filter!==false){
+    var f=oilFilter(g); f.position.set(-w*0.3,y+0.18,d/2+0.18); f.rotation.x=0.45;
+  }
+  if(opts.dipstick!==false){
+    tube([[w*0.4,y+0.1,d*0.5],[w*0.46,y+0.85,d*0.56],[w*0.48,y+1.35,d*0.5]],
+      0.033,MAT.steelDark(),g,18);
+    tor(0.068,0.019,MAT.yellow(),w*0.48,y+1.43,d*0.5,g);
+  }
+  /* coolant + heater hoses along the back */
+  tube([[-w/2+0.2,y+1.15,-d*0.3],[-w*0.2,y+1.32,-d*0.62],[w*0.3,y+1.2,-d*0.55]],
+    0.055,MAT.rubber(),g,20);
+  tube([[w*0.42,y+0.35,-d*0.45],[w*0.55,y+0.8,-d*0.6],[w*0.45,y+1.18,-d*0.5]],
+    0.048,MAT.rubber(),g,18);
+  return g;
+}
+
 /* detailed cutaway inline-4 engine; returns animated refs.
    Local origin at crankshaft centre height; caller positions group. */
 function inlineEngine(parent,opts){
@@ -12853,8 +13159,12 @@ function inlineEngine(parent,opts){
     /* main bearing caps */
     box(0.2,0.16,0.3,MAT.castIron(),x,-0.16,0,blockG);
   });
+  blockDress(blockG,3.0,-0.33,1.18,1.0,xs);
+  var bell=bellHousing(blockG,0.64,{glass:true});
+  bell.position.set(-1.98,0,0);
   /* timing cover + front pulley */
   var timing=grp(1.78,0.35,0,g);
+  var tcDress=timingCover(timing,1.25,0.95); tcDress.position.set(0.06,0.25,0);
   var tc=cyl(0.52,0.52,0.2,MAT.aluDark(),0,0.35,0,timing,36); tc.rotation.z=Math.PI/2;
   box(0.2,0.9,0.8,MAT.aluDark(),0,-0.1,0,timing);
   var crankPulley=pulley(0.3,MAT.steelDark(),timing);
@@ -12890,20 +13200,14 @@ function inlineEngine(parent,opts){
     });
     var plug=sparkPlug(headG,1.15);
     plug.position.set(x,headY+0.42,0.34); plug.rotation.x=0.35;
-    tube([[x,headY+0.78,0.42],[x+0.1,headY+1.0,0.1],[0.2,headY+1.02,-0.42]],
-      0.028,MAT.black(),headG,24);                                 /* HT lead */
   });
-  var coilPack=box(0.85,0.18,0.3,MAT.plastic(),0.2,headY+1.0,-0.45,headG);
+  headDress(headG,3.1,headY,1.0,xs);
   /* valve cover (explodes further) */
   var coverG=grp(0,0,0,headG);
-  var coverMat=paint(opts.coverColor||0x27536e);
-  box(3.3,0.22,0.92,coverMat,0,headY+0.9,0,coverG);
-  var coverTop=cyl(0.46,0.46,3.3,coverMat,0,headY+0.98,0,coverG,28);
-  coverTop.rotation.z=Math.PI/2; coverTop.scale.set(0.22,1,1);
-  for(var r=0;r<6;r++) box(0.07,0.05,0.8,MAT.black(),-1.35+r*0.54,headY+1.04,0,coverG);
-  var oilCap=cyl(0.11,0.11,0.09,MAT.black(),-1.05,headY+1.1,0,coverG,20);
-  box(0.16,0.04,0.05,MAT.yellow(),-1.05,headY+1.16,0,coverG);
-  for(var b=0;b<6;b++) bolt(-1.4+b*0.56,headY+0.82,0.52,coverG,0.04);
+  var cover=valveCover(coverG,3.3,0.92,opts.coverColor||0x27536e,
+    {plate:["16V EFI","PETROL"]});
+  cover.position.y=headY+0.78;
+  coilRow(coverG,xs,headY+1.16,0,headY+0.8,0.44);
   /* intake manifold (back) + throttle */
   var intakeG=grp(0,0,0,g);
   xs.forEach(function(x){
@@ -12962,11 +13266,7 @@ function inlineEngine(parent,opts){
   tube([[1.58,1.02,0.55],[1.5,1.35,0.45],[1.35,headY+0.1,0.3]],0.07,MAT.rubber(),g,20);
   /* --- oil pan (explodes down) --- */
   var panG=grp(0,0,0,g);
-  box(3.24,0.1,1.04,MAT.steelDark(),0,-0.38,0,panG);
-  var panBody=box(2.9,0.42,0.92,MAT.castIron(),0,-0.64,0,panG);
-  box(1.5,0.24,0.8,MAT.castIron(),-0.5,-0.95,0,panG);
-  for(var pb=0;pb<8;pb++) bolt(-1.4+pb*0.4,-0.34,0.5,panG,0.035);
-  var drain=bolt(-0.5,-1.1,0.3,panG,0.055);
+  var pan=oilPan(panG,2.9,0.92); pan.position.y=-0.33;
   var oilSurf=box(2.7,0.05,0.8,MAT.oil(),0,-0.5,0,panG);
   return {group:g,blockG:blockG,headG:headG,coverG:coverG,intakeG:intakeG,
     exhaustG:exhaustG,pistonsG:pistonsG,crankG:crankG,panG:panG,timing:timing,
@@ -13141,9 +13441,15 @@ function buildCar(){
   var engineG=grp(0,0,0,root);
   var bayEngine=grp(1.95,0.74,0,engineG); bayEngine.scale.setScalar(0.52);
   box(1.5,0.85,1.15,MAT.castBlue(),0,0.35,0,bayEngine);
-  box(1.55,0.28,1.2,paint(0x27536e),0,0.92,0,bayEngine);
-  for(var ri=0;ri<5;ri++) box(0.06,0.05,1.0,MAT.black(),-0.55+ri*0.28,1.08,0,bayEngine);
-  cyl(0.12,0.12,0.1,MAT.black(),-0.45,1.12,0,bayEngine,18);
+  blockDress(bayEngine,1.5,-0.07,0.77,1.15,[-0.55,-0.18,0.18,0.55],{cutaway:false});
+  box(1.54,0.16,1.18,MAT.alu(),0,0.85,0,bayEngine);
+  headDress(bayEngine,1.5,0.85,1.15,[-0.55,-0.18,0.18,0.55],{ports:false});
+  var bayCover=valveCover(bayEngine,1.5,1.05,0x27536e,{plate:["16V","PETROL"]});
+  bayCover.position.y=0.93;
+  coilRow(bayEngine,[-0.55,-0.18,0.18,0.55],1.32,0.08,1.08,0.52);
+  var bayPan=oilPan(bayEngine,1.35,1.0); bayPan.position.y=-0.07; bayPan.scale.y=0.7;
+  var bayTiming=timingCover(bayEngine,1.3,1.0); bayTiming.position.set(0.85,0.45,0);
+  accessorySet(bayEngine,1.5,0,1.15,{alternator:false});
   tube([[-0.4,0.85,0.55],[-0.1,1.15,0.8],[0.55,1.05,0.75]],0.11,MAT.alu(),bayEngine,24);
   tube([[0.6,0.5,0.6],[0.9,0.15,0.55],[0.7,-0.25,0.3]],0.1,MAT.rust(),bayEngine,24);
   var radiator=grp(2.52,0.85,0,engineG);
@@ -13453,6 +13759,10 @@ function buildFourStroke(){
   var bore=cyl(0.46,0.46,1.25,std(0x9fb2bd,0.28,0.9,{side:THREE.DoubleSide}),
     0,1.18,-0.02,blockG,40);
   for(var i=0;i<5;i++) box(0.08,1.5,0.08,MAT.castBlue(),-0.55+i*0.28,0.7,-0.66,blockG);
+  blockDress(blockG,1.5,-0.35,1.78,1.05,[0]);
+  var bell4=bellHousing(blockG,0.72,{glass:true}); bell4.position.set(-1.08,0,0);
+  var timing4=timingCover(blockG,1.6,0.95); timing4.position.set(0.88,0.55,0);
+  accessorySet(blockG,1.5,-0.25,1.05,{starter:false,filter:false,dipstick:false});
   /* head */
   var headG=grp(0,0,0,g);
   box(1.66,0.09,1.1,std(0x8a4a3a,0.6,0.4),0,1.91,0,headG);
@@ -13460,8 +13770,9 @@ function buildFourStroke(){
   box(0.2,0.42,1.05,MAT.alu(),-0.72,2.16,0,headG);
   box(0.2,0.42,1.05,MAT.alu(),0.72,2.16,0,headG);
   box(1.66,0.14,1.1,MAT.alu(),0,2.42,0,headG);
-  var cover=box(1.5,0.3,1.0,paint(0xb4232a),0,2.64,0,headG);
-  cyl(0.11,0.11,0.09,MAT.black(),-0.45,2.84,0,headG,18);
+  headDress(headG,1.55,2.16,1.05,[0],{ports:false});
+  var cover=valveCover(headG,1.5,1.0,0xb4232a,{plate:["OHC","PETROL"]});
+  cover.position.y=2.49;
   var plug=sparkPlug(headG,1.5); plug.position.set(0,2.28,0.3); plug.rotation.x=0.3;
   tube([[0,2.78,0.38],[0.3,3.05,0.1],[0.75,2.95,-0.3]],0.035,MAT.black(),headG,24);
   var coil=cyl(0.14,0.14,0.42,MAT.black(),0.85,2.85,-0.35,headG,22);
@@ -13503,8 +13814,7 @@ function buildFourStroke(){
   pulleyF.rotation.order="YXZ"; pulleyF.rotation.y=Math.PI/2; pulleyF.position.set(0.95,0,0);
   /* oil pan */
   var panG=grp(0,0,0,g);
-  box(1.66,0.1,1.1,MAT.steelDark(),0,-0.42,0,panG);
-  box(1.45,0.4,0.95,MAT.castIron(),0,-0.66,0,panG);
+  var pan4=oilPan(panG,1.45,0.95); pan4.position.y=-0.37;
   box(1.25,0.05,0.8,MAT.oil(),0,-0.52,0,panG);
   reg(vIn,0,null);
   reg(vEx,3,null);
@@ -13606,6 +13916,14 @@ function buildValveTrain(){
   box(2.66,0.07,1.1,std(0x8a4a3a,0.65,0.35),0,-0.07,0,headG);    /* head gasket */
   box(2.66,0.11,0.5,MAT.alu(),0,0.64,-0.3,headG);                /* top rail (back) */
   for(var rib=0;rib<6;rib++) box(0.07,0.42,0.06,MAT.aluDark(),-1.1+rib*0.44,0.34,-0.6,headG);
+  headDress(headG,2.62,0.32,1.08,[-0.55,0.55],{ports:false});
+  /* block skirt + sump under the head, so it reads as a whole engine */
+  box(2.5,0.65,0.34,MAT.castBlue(),0,-0.4,-0.37,headG);
+  box(0.22,0.65,1.02,MAT.castBlue(),-1.24,-0.4,0,headG);
+  box(0.22,0.65,1.02,MAT.castBlue(),1.24,-0.4,0,headG);
+  blockDress(headG,2.62,-0.72,-0.07,1.08,[-0.55,0.55]);
+  var pan5=oilPan(headG,2.4,0.95); pan5.position.y=-0.72; pan5.scale.y=0.45;
+  var timing5=timingCover(headG,1.5,0.9); timing5.position.set(1.5,0.45,-0.27);
   [-1.05,-0.35,0.35,1.05].forEach(function(x){ bolt(x,0.74,-0.3,headG,0.045); });
   /* ports, manifolds with flanges + studs/washers */
   var intake=tube([[-0.55,0.38,-0.5],[-0.95,0.72,-0.82],[-1.62,0.9,-0.88]],0.155,MAT.alu(),headG,26);
@@ -13727,6 +14045,8 @@ function buildValveTrain(){
   cyl(0.14,0.11,0.06,MAT.steelDark(),0.36,0.08,0.08,trayG,26);     /* spare retainer */
   cyl(0.05,0.07,0.09,MAT.steel(),0.36,0.16,0.08,trayG,16);         /* collets */
   cyl(0.07,0.08,0.1,MAT.black(),0.34,0.09,-0.16,trayG,18);         /* stem seal */
+  var cover5=valveCover(rockerG,2.5,0.62,0x27536e,{plate:["OHV","PETROL"]});
+  cover5.position.set(0,2.38,-0.3);
   reg(camG,0,new THREE.Vector3(0,-0.1,-0.5));
   reg(pushG,1,new THREE.Vector3(0,0.2,0.5));
   reg(rockerG,2,new THREE.Vector3(0,0.55,0));
@@ -13793,18 +14113,17 @@ function miniEngine(parent,kind,color,fuel){
   }
   function inlineBase(){
     box(1.5,0.82,0.88,blockMat,0,0.45,0,g);                       /* block */
-    for(var r=0;r<6;r++) box(0.08,0.66,0.06,blockMat,-0.62+r*0.25,0.45,0.47,g);
+    blockDress(g,1.5,0.04,0.86,0.88,[-0.55,-0.18,0.18,0.55],{cutaway:false});
     box(1.54,0.16,0.92,MAT.alu(),0,0.94,0,g);                     /* head */
-    box(1.44,0.24,0.8,coverMat,0,1.13,0,g);                       /* valve cover */
-    var dome=cyl(0.4,0.4,1.44,coverMat,0,1.22,0,g,26);
-    dome.rotation.z=Math.PI/2; dome.scale.set(0.3,1,1);
-    coverBolts(1.2,1.28,0.42);
-    cyl(0.1,0.1,0.09,MAT.black(),-0.5,1.36,0,g,18);               /* oil cap */
-    box(1.34,0.3,0.8,darkMat,0,-0.08,0,g);                        /* oil pan */
-    for(var pb=0;pb<5;pb++) bolt(-0.55+pb*0.28,0.1,0.43,g,0.03);
-    [-0.55,0.55].forEach(function(x){                             /* mounts */
-      box(0.24,0.16,0.6,MAT.rubber(),x,-0.3,0,g);
-      bolt(x,-0.18,0.2,g,0.04);
+    headDress(g,1.54,0.94,0.92,[-0.55,-0.18,0.18,0.55],{ports:false});
+    var miniCover=valveCover(g,1.44,0.8,color,{plate:[fuel,""]});
+    miniCover.position.y=1.02;
+    var miniPan=oilPan(g,1.34,0.8); miniPan.position.y=0.07; miniPan.scale.y=0.6;
+    [-0.55,0.55].forEach(function(x){                             /* mount feet */
+      [-0.42,0.42].forEach(function(z){
+        box(0.24,0.16,0.24,MAT.rubber(),x,-0.3,z,g);
+        bolt(x,-0.18,z,g,0.04);
+      });
     });
     [-0.55,-0.18,0.18,0.55].forEach(function(x){                  /* exhaust manifold */
       tube([[x,0.88,0.44],[x,0.58,0.66],[0.5,0.32,0.64]],0.06,MAT.rust(),g,18);
@@ -13826,7 +14145,8 @@ function miniEngine(parent,kind,color,fuel){
     tor(0.065,0.018,MAT.yellow(),0.74,1.48,0.45,g);               /* dipstick */
     var fly=flywheel(g,0.42); fly.position.set(-0.95,0.42,0);
     g.userData.fly=fly;
-    var tc=cyl(0.4,0.4,0.18,MAT.aluDark(),0.84,0.62,0,g,30); tc.rotation.z=Math.PI/2;
+    var miniBell=bellHousing(g,0.52,{glass:true}); miniBell.position.set(-0.95,0.42,0);
+    var tc=timingCover(g,1.1,0.85); tc.position.set(0.84,0.55,0);
     var pul=pulley(0.24,MAT.steelDark(),g);
     pul.rotation.order="YXZ"; pul.rotation.y=Math.PI/2; pul.position.set(0.98,0.42,0);
     g.userData.pulley=pul;
@@ -13857,12 +14177,13 @@ function miniEngine(parent,kind,color,fuel){
     }
   }else if(kind==="v"){
     box(0.95,0.62,1.05,blockMat,0,0.32,0,g);
-    box(1.0,0.3,0.95,darkMat,0,-0.1,0,g);
+    blockDress(g,0.95,0.01,0.63,1.05,[0],{cutaway:false});
+    var vPan=oilPan(g,1.0,0.95); vPan.position.y=0.02; vPan.scale.y=0.6;
     [-1,1].forEach(function(s){
       var bank=grp(s*0.18,0.55,0,g); bank.rotation.z=-s*0.58;
       box(0.52,0.95,1.0,blockMat,s*0.3,0.32,0,bank);
-      box(0.56,0.24,1.04,coverMat,s*0.3,0.88,0,bank);
-      for(var i=0;i<4;i++) bolt(s*0.3,1.02,-0.42+i*0.28,bank,0.03);
+      var bankCover=valveCover(bank,1.04,0.56,color,{noCap:s<0});
+      bankCover.position.set(s*0.3,0.76,0); bankCover.rotation.y=Math.PI/2;
       [-0.34,0,0.34].forEach(function(z){
         var p=sparkPlug(bank,1.0); p.position.set(s*0.62,0.78,z); p.rotation.z=-s*0.7;
         tube([[s*0.72,0.95,z],[s*0.45,1.25,z*0.6],[0,1.3,0]],0.024,MAT.black(),bank,16);
@@ -13881,14 +14202,15 @@ function miniEngine(parent,kind,color,fuel){
     badge(0,0.35,0.56,0);
   }else if(kind==="flat"){
     box(0.85,0.72,1.0,blockMat,0,0.42,0,g);
-    box(0.9,0.26,0.9,darkMat,0,-0.05,0,g);
+    blockDress(g,0.85,0.06,0.78,1.0,[0],{cutaway:false});
+    var flatPan=oilPan(g,0.9,0.9); flatPan.position.y=0.08; flatPan.scale.y=0.55;
     [-1,1].forEach(function(s){
       [-0.28,0.28].forEach(function(z){
         var cylG=grp(s*0.62,0.5,z,g); cylG.rotation.z=s*Math.PI/2;
         cyl(0.24,0.27,0.5,darkMat,0,0.18,0,cylG,24);
         for(var f=0;f<5;f++) cyl(0.32,0.32,0.04,darkMat,0,0.0+f*0.1,0,cylG,24);
-        box(0.5,0.22,0.46,coverMat,0,0.52,0,cylG);               /* rocker cover */
-        bolt(-0.16,0.66,0.14,cylG,0.028); bolt(0.16,0.66,-0.14,cylG,0.028);
+        var rockerCover=valveCover(cylG,0.5,0.46,color,{noCap:true});
+        rockerCover.position.y=0.42; rockerCover.scale.setScalar(0.78);
         var p=sparkPlug(cylG,0.95); p.position.set(0.2,0.6,0); p.rotation.z=-0.6;
         tube([[s*0.35,-0.12,z],[s*0.75,-0.3,z*0.5],[s*0.5,-0.42,0.45]],0.05,MAT.rust(),g,16);
       });
@@ -13908,7 +14230,8 @@ function miniEngine(parent,kind,color,fuel){
       cylR.rotation.z=ra-Math.PI/2;
       cyl(0.14,0.17,0.66,darkMat,0,0,0,cylR,20);
       for(var rf=0;rf<6;rf++) cyl(0.21,0.21,0.035,darkMat,0,-0.24+rf*0.1,0,cylR,20);
-      box(0.34,0.2,0.34,coverMat,0,0.42,0,cylR);
+      var radialCover=valveCover(cylR,0.36,0.34,color,{noCap:true});
+      radialCover.position.y=0.32; radialCover.scale.setScalar(0.8);
       cyl(0.022,0.022,0.62,MAT.steel(),0.17,0,0.1,cylR,10);      /* pushrod */
       cyl(0.022,0.022,0.62,MAT.steel(),-0.17,0,0.1,cylR,10);
       var p2=sparkPlug(cylR,0.8); p2.position.set(0.14,0.52,0.08); p2.rotation.z=-0.5;
@@ -13926,6 +14249,7 @@ function miniEngine(parent,kind,color,fuel){
     badge(0,0.08,0.32,0);
   }else if(kind==="twostroke"||kind==="air"){
     box(0.95,0.7,0.85,MAT.aluDark(),0,0.32,0,g);                  /* crankcase */
+    blockDress(g,0.95,-0.03,0.67,0.85,[0],{cutaway:false});
     var recoil=cyl(0.36,0.36,0.14,coverMat,0.55,0.35,0,g,30); recoil.rotation.z=Math.PI/2;
     for(var v=0;v<8;v++){
       var va=v/8*Math.PI*2;
@@ -13950,7 +14274,8 @@ function miniEngine(parent,kind,color,fuel){
       var kick=tube([[0.45,0.25,0.45],[0.8,0.05,0.6],[1.0,0.22,0.65]],0.035,MAT.steel(),g,16);
       cyl(0.05,0.05,0.24,MAT.rubber(),1.02,0.24,0.65,g,14).rotation.x=Math.PI/2;
     }else{
-      box(0.6,0.2,0.55,coverMat,-0.08,1.78,0,g);                  /* rocker cover (4-stroke head) */
+      var airCover=valveCover(g,0.62,0.55,color);
+      airCover.position.set(-0.08,1.68,0);                        /* rocker cover (4-stroke head) */
       tube([[0.18,0.8,0.42],[0.55,0.5,0.62],[0.9,0.35,0.55]],0.07,MAT.rust(),g,20);
       var muff=cyl(0.17,0.17,0.7,MAT.aluDark(),1.05,0.32,0.5,g,24);
       muff.rotation.z=Math.PI/2;
@@ -14052,6 +14377,12 @@ function buildBearings(){
   box(3.56,0.12,1.04,MAT.castBlue(),0,-0.4,0,blockG);
   for(var rib=0;rib<8;rib++) box(0.08,0.4,0.06,MAT.castBlue(),-1.55+rib*0.44,-0.68,0.52,blockG);
   box(3.5,0.34,0.2,MAT.castBlue(),0,-0.28,-0.42,blockG);
+  blockDress(blockG,3.5,-0.93,-0.34,0.98,[-0.72,0.72]);
+  headDress(blockG,3.2,1.78,0.95,[-0.72,0.72],{ports:false});
+  var cover7=valveCover(blockG,3.2,0.6,0x27536e,{plate:["OHC","PETROL"]});
+  cover7.position.set(0,1.92,-0.24); cover7.scale.y=0.8;
+  var bell7=bellHousing(blockG,0.68,{glass:true}); bell7.position.set(-2.0,0,0);
+  var timing7=timingCover(blockG,1.3,0.95); timing7.position.set(1.85,0.1,0);
   /* cylinder liners above the two pistons (cutaway) */
   [-0.72,0.72].forEach(function(x){
     var liner=cyl(0.39,0.39,0.78,std(0x9fb2bd,0.2,0.9,
@@ -14250,8 +14581,7 @@ function buildIntake(){
   var xs=[-0.95,-0.32,0.32,0.95];
   var blockG=grp(0,0,0,engG);
   /* oil pan + sump + drain plug */
-  box(2.55,0.32,0.98,MAT.castIron(),0,0.2,0,blockG);
-  box(1.25,0.24,0.82,MAT.castIron(),-0.35,0.0,0,blockG);
+  var pan8=oilPan(blockG,2.55,0.98); pan8.position.y=0.42; pan8.scale.y=0.75;
   box(2.62,0.06,1.04,std(0x8a4a3a,0.7,0.2),0,0.39,0,blockG); /* pan gasket */
   bolt(-0.35,-0.1,0.34,blockG,0.055).rotation.x=Math.PI/2;   /* drain plug */
   for(var pb=0;pb<6;pb++) bolt(-1.15+pb*0.46,0.34,0.5,blockG,0.035);
@@ -14265,6 +14595,9 @@ function buildIntake(){
   [-1.44,1.44].forEach(function(x){
     for(var r2=0;r2<3;r2++) box(0.06,1.0,0.1,MAT.castBlue(),x,0.98,-0.32+r2*0.32,blockG);
   });
+  blockDress(blockG,2.7,0.42,1.6,1.02,xs);
+  var bell8=bellHousing(blockG,0.56,{glass:true}); bell8.position.set(-1.58,0.52,0.02);
+  accessorySet(blockG,2.7,0.45,1.02,{filter:false,dipstick:false,starter:false});
   /* crankshaft, flywheel, front pulley, timing cover */
   var crank=crankshaft(blockG,xs,0.17); crank.position.set(0,0.52,0.02);
   var fly=flywheel(blockG,0.46); fly.position.set(-1.58,0.52,0.02);
@@ -14340,17 +14673,11 @@ function buildIntake(){
   });
   tube([[-1.05,2.78,0.01],[0,2.84,0.01],[1.05,2.78,0.01]],0.035,MAT.black(),headG,24);
   /* sectioned valve cover (rear half) + oil cap + breather */
+  headDress(headG,2.72,2.0,1.02,xs,{ports:false});
   var coverG=grp(0,0,0,headG);
-  box(2.82,0.15,0.66,paint(0x27536e),0,2.8,-0.22,coverG);
-  box(2.82,0.34,0.12,paint(0x27536e),0,2.62,-0.52,coverG);
-  box(2.82,0.05,0.06,MAT.alu(),0,2.76,0.12,coverG);          /* cut edge */
-  for(var cv=0;cv<6;cv++) box(0.3,0.04,0.5,paint(0x1d4258),-1.2+cv*0.48,2.89,-0.22,coverG);
-  for(var cb=0;cb<5;cb++) bolt(-1.2+cb*0.6,2.9,-0.48,coverG,0.04);
-  var oilCap=cyl(0.11,0.11,0.09,MAT.black(),0.95,2.92,-0.22,coverG,20);
-  box(0.15,0.035,0.05,MAT.yellow(),0.95,2.98,-0.22,coverG);
-  var plate=namePlate(coverG,1.05,0.3,["16V EFI","PETROL"],"#12314a","#ffd166");
-  plate.position.set(-0.55,2.9,-0.22); plate.rotation.x=-Math.PI/2+0.12;
-  cyl(0.055,0.055,0.16,MAT.plastic(),-1.25,2.9,-0.22,coverG,14); /* breather stub */
+  var cover8=valveCover(coverG,2.82,0.66,0x27536e,{plate:["16V EFI","PETROL"]});
+  cover8.position.set(0,2.72,-0.2);
+  box(2.82,0.05,0.06,MAT.alu(),0,2.76,0.14,coverG);          /* cut edge */
 
   /* ================= intake manifold + injectors ================= */
   var manifoldG=grp(0,0,0,engG);
@@ -15309,8 +15636,24 @@ function buildLubrication(){
   box(0.22,1.5,1.0,MAT.castBlue(),1.32,0.75,0,blockG);
   box(2.85,0.16,1.05,MAT.castBlue(),0,1.55,0,blockG);
   box(2.85,0.4,0.95,MAT.alu(),0,1.82,0,blockG);
-  box(2.9,0.24,1.0,paint(0x27536e),0,2.12,0,blockG);
   var xs=[-0.85,0,0.85];
+  blockDress(blockG,2.7,0.0,1.55,1.0,xs);
+  headDress(blockG,2.85,1.82,0.95,xs);
+  var cover11=valveCover(blockG,2.9,1.0,0x27536e,{plate:["OHC","PETROL"]});
+  cover11.position.y=2.02;
+  xs.forEach(function(x){
+    var plug11=sparkPlug(blockG,1.05);
+    plug11.position.set(x,2.02,0.44); plug11.rotation.x=0.35;
+  });
+  coilRow(blockG,xs,2.42,0.02,2.28,0.5);
+  manifoldSet(blockG,xs,1.82,0.95,{shield:false,exhaustShort:true});
+  var fly11=flywheel(blockG,0.5); fly11.position.set(-1.72,0.18,0);
+  var bell11=bellHousing(blockG,0.6,{glass:true}); bell11.position.set(-1.75,0.18,0);
+  var timing11=timingCover(blockG,1.5,0.95); timing11.position.set(1.48,0.75,0);
+  var crankPulley11=pulley(0.27,MAT.steelDark(),blockG);
+  crankPulley11.rotation.order="YXZ"; crankPulley11.rotation.y=Math.PI/2;
+  crankPulley11.position.set(1.62,0.18,0);
+  accessorySet(blockG,2.7,0.1,1.0,{alternator:false,filter:false,dipstick:false});
   var pistons=[],rods11=[];
   xs.forEach(function(x){
     var bore=cyl(0.28,0.28,0.85,std(0x9fb2bd,0.3,0.9,{side:THREE.DoubleSide}),
@@ -15339,9 +15682,7 @@ function buildLubrication(){
   });
   /* sump + strainer */
   var sumpG=grp(-0.55,0.55,0,root);
-  box(2.85,0.1,1.05,MAT.steelDark(),0,0.28,0,sumpG);
-  box(2.55,0.5,0.92,MAT.castIron(),0,0,0,sumpG);
-  box(1.4,0.26,0.78,MAT.castIron(),-0.4,-0.36,0,sumpG);
+  var pan11=oilPan(sumpG,2.55,0.92); pan11.position.y=0.28; pan11.scale.y=0.8;
   var oilSurf=box(2.35,0.06,0.8,MAT.oil(),0,0.16,0,sumpG);
   var strainer=grp(0.75,0.32,0.25,sumpG);
   var mesh1=cyl(0.2,0.24,0.14,std(0xb9c4cc,0.5,0.7,{map:honeyTex}),0,0,0,strainer,24);
@@ -15552,6 +15893,15 @@ function buildFuel(){
   /* cylinder head / combustion */
   var headG=grp(2.15,0.85,0.1,root);
   box(2.0,0.42,0.95,MAT.alu(),0,0.35,0,headG);
+  blockDress(headG,2.0,-0.72,0.14,0.9,[-0.6,0,0.6]);
+  headDress(headG,2.0,0.35,0.95,[-0.6,0,0.6],{ports:false});
+  var cover12=valveCover(headG,2.0,0.55,0x27536e,{plate:["OHC","PETROL"]});
+  cover12.position.set(0,0.56,-0.22);
+  manifoldSet(headG,[-0.6,0,0.6],0.35,0.95,{shield:false,exhaustShort:true});
+  var fly12=flywheel(headG,0.42); fly12.position.set(-1.12,-0.3,0);
+  var bell12=bellHousing(headG,0.5,{glass:true}); bell12.position.set(-1.15,-0.3,0);
+  var timing12=timingCover(headG,1.2,0.9); timing12.position.set(1.08,-0.05,0);
+  accessorySet(headG,2.0,-0.6,0.9,{alternator:false,starter:false,filter:false});
   box(2.0,0.85,0.4,MAT.castBlue(),0,-0.3,-0.3,headG);
   box(0.2,0.85,0.9,MAT.castBlue(),-0.95,-0.3,0,headG);
   box(0.2,0.85,0.9,MAT.castBlue(),0.95,-0.3,0,headG);
@@ -15705,7 +16055,15 @@ function buildIgnition(){
   /* engine head with plugs + HT leads + sparks */
   var headG=grp(2.45,1.15,0,root);
   box(1.9,0.45,0.95,MAT.alu(),0,0.55,0,headG);
-  box(1.95,0.28,1.0,paint(0xb4232a),0,0.9,0,headG);
+  blockDress(headG,1.9,-0.55,0.32,0.9,[-0.66,-0.22,0.22,0.66]);
+  headDress(headG,1.9,0.55,0.95,[-0.66,-0.22,0.22,0.66],{ports:false});
+  var cover13=valveCover(headG,1.95,0.95,0xb4232a,{plate:["OHC","PETROL"]});
+  cover13.position.y=0.78;
+  manifoldSet(headG,[-0.66,-0.22,0.22,0.66],0.55,0.95,{shield:false,exhaustShort:true});
+  var fly13=flywheel(headG,0.42); fly13.position.set(-1.1,-0.15,0);
+  var bell13=bellHousing(headG,0.5,{glass:true}); bell13.position.set(-1.13,-0.15,0);
+  var timing13=timingCover(headG,1.25,0.9); timing13.position.set(1.05,0.1,0);
+  accessorySet(headG,1.9,-0.45,0.9,{alternator:false,starter:false,filter:false});
   box(1.9,0.9,0.4,MAT.castBlue(),0,-0.1,-0.3,headG);
   box(0.2,0.9,0.9,MAT.castBlue(),-0.9,-0.1,0,headG);
   box(0.2,0.9,0.9,MAT.castBlue(),0.9,-0.1,0,headG);
@@ -15851,6 +16209,11 @@ function buildMotorcycle(){
   box(0.14,0.04,0.05,MAT.yellow(),0.55,0.85,0.5,caseG);
   var sight=cyl(0.07,0.07,0.04,MAT.glass(),0.62,0.05,0.52,caseG,18);
   sight.rotation.x=Math.PI/2;
+  blockDress(caseG,1.55,-0.28,0.48,0.9,[0],{cutaway:false});
+  var starter14=grp(0.62,0.72,-0.42,caseG);
+  var st14=cyl(0.13,0.13,0.5,MAT.steelDark(),0,0,0,starter14,20);
+  st14.rotation.x=Math.PI/2;
+  tube([[0.62,0.85,-0.42],[0.3,1.05,-0.5],[-0.2,1.0,-0.45]],0.03,MAT.red(),caseG,16);
   /* finned cylinder + head (inclined, cut front) */
   var cylG=grp(0.28,0.85,0,g); cylG.rotation.z=-0.32;
   var barrel=cyl(0.34,0.38,1.05,MAT.castIron(),0,0.52,0,cylG,32);
@@ -15864,7 +16227,8 @@ function buildMotorcycle(){
   var headG=grp(0,1.12,0,cylG);
   box(0.95,0.34,0.95,MAT.alu(),0,0.16,0,headG);
   for(var hf=0;hf<3;hf++) box(1.05,0.05,1.05,MAT.aluDark(),0,0.02+hf*0.13,0,headG);
-  box(0.68,0.18,0.68,paint(0xb4232a),0,0.42,0,headG);
+  var cover14=valveCover(headG,0.7,0.68,0xb4232a,{noCap:true});
+  cover14.position.y=0.33; cover14.scale.setScalar(0.85);
   var plug=sparkPlug(headG,1.2); plug.position.set(0.3,0.42,0.35); plug.rotation.z=-0.5;
   tube([[0.48,0.72,0.42],[0.85,0.95,0.3],[1.15,0.7,-0.1]],0.035,MAT.black(),headG,22);
   var valves=[];
