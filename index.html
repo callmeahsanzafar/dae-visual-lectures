@@ -1233,6 +1233,131 @@ html[dir="ltr"] .fb-sec textarea{line-height:1.55}
   line-height:1.85;box-shadow:3px 3px 0 rgba(16,34,46,.85)}
 .fb-wa{background:#22c55e;color:#06280f}
 .fb-mail{background:var(--amber);color:#1c1206}
+
+/* ===== Topic-end feedback + unanswered-question feedback ===== */
+.topic-feedback{margin:30px 0 34px;background:var(--panel);border:2px solid var(--line);
+  border-radius:20px;padding:18px 20px 20px;box-shadow:var(--shadow)}
+.tf-head{display:flex;gap:12px;align-items:flex-start}
+.tf-icon{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--amber);border:2px solid var(--line);font-size:1.35rem;line-height:1}
+.tf-head h2{margin:0;font-size:1.28rem;line-height:1.75}
+.tf-head h2 span{font-size:.92rem;color:var(--muted);font-weight:700}
+.tf-head p{margin:0;color:var(--muted);line-height:1.85}
+html[dir="ltr"] .tf-head p{line-height:1.55}
+.tf-ratings{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 12px}
+.tf-rating{flex:1 1 150px;min-height:48px;border:2px solid var(--line);border-radius:999px;
+  background:var(--panel2);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;
+  padding:5px 14px;line-height:1.75;box-shadow:3px 3px 0 rgba(16,34,46,.85)}
+.tf-rating:hover,.tf-rating:focus-visible{border-color:var(--orange)}
+.tf-rating[aria-pressed="true"]{background:var(--mode,#7c3aed);color:#fff;border-color:var(--mode2,#5b21b6)}
+.tf-label{display:block;font-weight:700;line-height:1.8;margin-bottom:5px}
+.topic-feedback textarea{width:100%;box-sizing:border-box;font:inherit;line-height:1.85;
+  border:2px solid var(--line);border-radius:14px;padding:8px 14px;resize:vertical;
+  background:var(--panel2);color:var(--ink)}
+html[dir="ltr"] .topic-feedback textarea{line-height:1.55}
+.tf-context{font-size:.84rem;color:var(--muted);margin:7px 2px 0;line-height:1.75}
+.tf-thanks{margin:12px 0 0;background:#dcfce7;color:#14532d;border:2px solid #22c55e;
+  border-radius:14px;padding:8px 14px;font-weight:700;line-height:1.85}
+.tf-thanks[hidden]{display:none}
+.teacher-contrib{border-color:#7c3aed}
+.teacher-contrib[hidden]{display:none}
+.tc-types{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 12px}
+.tc-type{flex:1 1 190px;min-height:48px;border:2px solid var(--line);border-radius:999px;
+  background:var(--panel2);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;
+  padding:5px 14px;line-height:1.7;box-shadow:3px 3px 0 rgba(16,34,46,.85)}
+.tc-type[aria-pressed="true"]{background:#7c3aed;color:#fff;border-color:#5b21b6}
+.tc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+.tc-field label{display:block;font-weight:700;line-height:1.8;margin-bottom:5px}
+.tc-field select,.tc-field input,.tc-field textarea{width:100%;box-sizing:border-box;
+  font:inherit;line-height:1.75;border:2px solid var(--line);border-radius:14px;
+  padding:8px 14px;background:var(--panel2);color:var(--ink)}
+.tc-field textarea{resize:vertical}
+html[dir="ltr"] .tc-field textarea{line-height:1.55}
+.tc-wide{grid-column:1/-1}
+.tc-error{margin:11px 0 0;background:#fee2e2;color:#7f1d1d;border:2px solid #ef4444;
+  border-radius:14px;padding:8px 14px;font-weight:700;line-height:1.8}
+.tc-error[hidden]{display:none}
+.unanswered-row{margin-top:12px;border-top:2px dashed var(--chip);padding-top:11px}
+.unanswered-btn{width:100%;border:2px solid var(--line);border-radius:999px;background:var(--amber);
+  color:#1c1206;font:inherit;font-weight:700;cursor:pointer;padding:6px 16px;line-height:1.8;
+  box-shadow:3px 3px 0 rgba(16,34,46,.85)}
+.unanswered-btn:hover,.unanswered-btn:focus-visible{filter:brightness(1.05)}
+@media(max-width:560px){
+  .topic-feedback{padding:15px 14px 17px;border-radius:17px}
+  .tf-icon{width:40px;height:40px;font-size:1.15rem}
+  .tf-head h2{font-size:1.12rem}
+  .tf-rating{flex-basis:calc(50% - 5px);padding-inline:8px}
+  .tf-rating:last-child{flex-basis:100%}
+}
+
+/* ===== Latest automobile technology (extra knowledge, home) ===== */
+.latest-tech{margin:34px 0 8px}
+.latest-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between}
+.latest-head h2{margin:0;font-size:1.55rem;line-height:1.7}
+.latest-head h2 span{display:block;font-size:.95rem;color:var(--muted);line-height:1.5}
+.latest-head p{margin:2px 0 0;color:var(--muted);line-height:1.85;max-width:760px}
+html[dir="ltr"] .latest-head p{line-height:1.55}
+.latest-date{flex:none;background:var(--navy);color:#eaf4f8;border:2px solid var(--line);
+  border-radius:999px;padding:3px 15px;font-weight:700;line-height:1.8}
+.latest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));
+  gap:13px;margin-top:15px}
+.latest-card{background:var(--panel2);border:2px solid var(--line);border-radius:18px;
+  padding:15px 17px 16px;box-shadow:4px 4px 0 rgba(16,34,46,.85)}
+.latest-tag{display:inline-block;background:var(--amber);color:#1c1206;border:2px solid var(--line);
+  border-radius:999px;padding:0 12px;font-family:"IBM Plex Mono",monospace;font-weight:700;
+  direction:ltr;line-height:1.75}
+.latest-card h3{margin:8px 0 0;font-size:1.08rem;line-height:1.75}
+.latest-card h3 span{display:block;color:var(--muted);font-size:.88rem;line-height:1.5}
+.latest-card p{margin:5px 0 0;line-height:1.9;color:var(--ink)}
+html[dir="ltr"] .latest-card p{line-height:1.58}
+.latest-point{margin-top:10px;background:var(--chip);border-radius:12px;padding:6px 11px;
+  font-weight:700;line-height:1.8}
+html[dir="ltr"] .latest-point{line-height:1.5}
+.latest-note{margin:13px 2px 0;color:var(--muted);font-weight:700;line-height:1.85}
+html[dir="ltr"] .latest-note{line-height:1.55}
+.latest-source{margin-top:11px;border-top:2px dashed var(--chip);padding-top:8px;
+  color:var(--muted);font-size:.86rem;font-weight:700;line-height:1.75}
+.latest-source a{color:var(--orange);text-underline-offset:3px}
+.latest-archive{margin-top:20px;background:var(--panel);border:2px solid var(--line);
+  border-radius:18px;padding:14px 17px 8px}
+.latest-archive h3{margin:0 0 6px;font-size:1.08rem;line-height:1.75}
+.latest-archive h3 span{color:var(--muted);font-size:.9rem}
+.latest-archive ul{list-style:none;margin:0;padding:0}
+.latest-archive li{display:flex;flex-wrap:wrap;gap:3px 12px;align-items:baseline;
+  border-top:1px solid var(--chip);padding:8px 0;line-height:1.8}
+.latest-archive time{flex:none;font-family:"IBM Plex Mono",monospace;direction:ltr;
+  font-weight:700;color:var(--orange);font-size:.86rem}
+.latest-archive .arc-title{flex:1 1 260px;font-weight:700}
+.latest-archive .arc-source{color:var(--muted);font-size:.86rem;font-weight:700}
+.latest-archive a{color:var(--orange);text-underline-offset:3px}
+.latest-search{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.latest-search label{flex:1 1 100%;font-weight:700;line-height:1.8}
+.latest-search input{flex:1 1 240px;min-width:0;font:inherit;line-height:1.7;
+  border:2px solid var(--line);border-radius:999px;padding:6px 17px;
+  background:var(--panel2);color:var(--ink)}
+.latest-search a{flex:none;border:2px solid var(--line);border-radius:999px;
+  padding:5px 16px;font-weight:700;line-height:1.8;text-decoration:none;
+  background:var(--panel2);color:var(--ink);box-shadow:3px 3px 0 rgba(16,34,46,.85)}
+.latest-search a:hover,.latest-search a:focus-visible{background:var(--amber);color:#1c1206}
+.latest-no-results{margin:13px 0 0;background:var(--chip);border:2px dashed var(--orange);
+  border-radius:14px;padding:9px 15px;font-weight:700;line-height:1.85}
+.latest-no-results[hidden]{display:none}
+.updates-log{margin:30px 0 8px;background:var(--panel);border:2px solid var(--line);
+  border-radius:20px;padding:18px 20px;box-shadow:var(--shadow)}
+.updates-log h2{margin:0;font-size:1.45rem;line-height:1.7}
+.updates-log h2 span{display:block;color:var(--muted);font-size:.95rem;line-height:1.5}
+.updates-log .updates-lead{margin:3px 0 0;color:var(--muted);line-height:1.85}
+html[dir="ltr"] .updates-log .updates-lead{line-height:1.55}
+.updates-empty{margin:14px 0 0;background:var(--chip);border:2px dashed var(--orange);
+  border-radius:14px;padding:11px 15px;font-weight:700;line-height:1.9}
+html[dir="ltr"] .updates-empty{line-height:1.6}
+.updates-list{display:grid;gap:12px;margin-top:15px}
+.update-entry{background:var(--panel2);border:2px solid var(--line);border-radius:16px;padding:13px 16px}
+.update-meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-weight:700;line-height:1.8}
+.update-meta time{font-family:"IBM Plex Mono",monospace;direction:ltr;color:var(--orange)}
+.update-entry p{margin:5px 0 0;line-height:1.9}
+html[dir="ltr"] .update-entry p{line-height:1.58}
+.update-credit{font-weight:700;color:var(--mode2,#5b21b6)}
 @media(max-width:759px){
   .dae-fab{min-height:60px;inset-inline-end:12px;gap:9px;padding-inline:5px 16px;
     bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -1426,6 +1551,33 @@ main.wrap{padding-bottom:118px}
     <p class="lead" id="yearLead"></p>
     <div class="year-grid" id="yearGrid"></div>
     <div class="how-row" id="howRow"></div>
+    <section class="latest-tech" aria-labelledby="latestTechTitle">
+      <div class="latest-head">
+        <div>
+          <h2 id="latestTechTitle"></h2>
+          <p id="latestTechLead"></p>
+        </div>
+        <span class="latest-date" id="latestTechDate"></span>
+      </div>
+      <div class="latest-search">
+        <label id="latestNewsSearchLabel" for="latestNewsSearch"></label>
+        <input type="search" id="latestNewsSearch" maxlength="120" autocomplete="off">
+        <a id="latestNewsGoogle" target="_blank" rel="noopener noreferrer"
+           href="https://www.google.com/search?q=latest%20automobile%20technology%20news"></a>
+        <a id="latestNewsYoutube" target="_blank" rel="noopener noreferrer"
+           href="https://www.youtube.com/results?search_query=latest%20automobile%20technology%20news"></a>
+      </div>
+      <p class="latest-no-results" id="latestNewsNoResults" role="status" aria-live="polite" hidden></p>
+      <div class="latest-grid" id="latestTechGrid"></div>
+      <div class="latest-archive" id="latestTechArchive"></div>
+      <p class="latest-note" id="latestTechNote"></p>
+    </section>
+
+    <section class="updates-log" aria-labelledby="updatesLogTitle">
+      <h2 id="updatesLogTitle"></h2>
+      <p class="updates-lead" id="updatesLogLead"></p>
+      <div id="updatesLogBody"></div>
+    </section>
   </section>
 
   <section class="screen" id="screenSubjects" hidden>
@@ -1759,6 +1911,75 @@ main.wrap{padding-bottom:118px}
         <button type="button" class="btn btn-amber" id="nextTheoryBtn"></button>
         <button type="button" class="btn btn-ghost" id="backTopBtn"></button>
       </div>
+    </div>
+  </section>
+
+  <section class="topic-feedback" id="topicFeedback" aria-labelledby="tfTitle">
+    <div class="tf-head">
+      <span class="tf-icon" aria-hidden="true">💬</span>
+      <div>
+        <h2 id="tfTitle">سمجھ آیا؟ <span>Did you understand?</span></h2>
+        <p id="tfLead"></p>
+      </div>
+    </div>
+    <div class="tf-ratings" id="tfRatings" role="group" aria-label="سمجھ آیا؟ Did you understand?">
+      <button type="button" class="tf-rating" data-tf-rating="easy" aria-pressed="false">آسان · Easy</button>
+      <button type="button" class="tf-rating" data-tf-rating="hard" aria-pressed="false">مشکل · Hard</button>
+      <button type="button" class="tf-rating" data-tf-rating="not-understood" aria-pressed="false">سمجھ نہیں آیا · Not understood</button>
+    </div>
+    <label class="tf-label" id="tfSuggestionLabel" for="tfInput"></label>
+    <textarea id="tfInput" rows="3" maxlength="1000"></textarea>
+    <p class="tf-context" id="tfContext"></p>
+    <div class="fb-btns">
+      <a class="fb-wa" id="tfWhats" target="_blank" rel="noopener noreferrer" href="https://wa.me/923061710940"></a>
+      <a class="fb-mail" id="tfEmail" href="mailto:muhammadahsanzafar9211@gmail.com"></a>
+    </div>
+    <p class="tf-thanks" id="tfThanks" role="status" aria-live="polite" hidden></p>
+  </section>
+
+  <section class="topic-feedback teacher-contrib" id="teacherContrib" aria-labelledby="tcTitle" hidden>
+    <div class="tf-head">
+      <span class="tf-icon" aria-hidden="true">✍️</span>
+      <div>
+        <h2 id="tcTitle">استاد کی اصلاح / علم <span>Teacher Correction / Knowledge</span></h2>
+        <p id="tcLead"></p>
+      </div>
+    </div>
+    <div class="tc-types" role="group" aria-label="Teacher contribution type">
+      <button type="button" class="tc-type" data-tc-type="correction" aria-pressed="true">اصلاح بتائیں · TEACHER CORRECTION</button>
+      <button type="button" class="tc-type" data-tc-type="knowledge" aria-pressed="false">علم / بہتری بھیجیں · TEACHER KNOWLEDGE</button>
+    </div>
+    <div class="tc-grid">
+      <div class="tc-field">
+        <label id="tcTopicLabel" for="tcTopic"></label>
+        <select id="tcTopic"></select>
+      </div>
+      <div class="tc-field">
+        <label id="tcNameLabel" for="tcName"></label>
+        <input type="text" id="tcName" maxlength="120" autocomplete="name">
+      </div>
+      <div class="tc-field">
+        <label id="tcInstituteLabel" for="tcInstitute"></label>
+        <input type="text" id="tcInstitute" maxlength="160" autocomplete="organization">
+      </div>
+      <div class="tc-field">
+        <label id="tcSourceLabel" for="tcSource"></label>
+        <input type="text" id="tcSource" maxlength="500" autocomplete="off">
+      </div>
+      <div class="tc-field tc-wide">
+        <label id="tcWrongLabel" for="tcWrong"></label>
+        <textarea id="tcWrong" rows="3" maxlength="1500"></textarea>
+      </div>
+      <div class="tc-field tc-wide">
+        <label id="tcCorrectLabel" for="tcCorrect"></label>
+        <textarea id="tcCorrect" rows="3" maxlength="1500"></textarea>
+      </div>
+    </div>
+    <p class="tf-context" id="tcContext"></p>
+    <p class="tc-error" id="tcError" role="alert" hidden></p>
+    <div class="fb-btns">
+      <a class="fb-wa" id="tcWhats" target="_blank" rel="noopener noreferrer" href="https://wa.me/923061710940"></a>
+      <a class="fb-mail" id="tcEmail" href="mailto:muhammadahsanzafar9211@gmail.com"></a>
     </div>
   </section>
   </div>
@@ -8915,6 +9136,179 @@ en:{home:"🏠 Home",back:"← Back",firstYear:"First Year",secondYear:"Second Y
  genIntro:"Today's topic",scoreOf:"Score"}
 };
 function N(){ return NAV[lang]; }
+
+/* Daily Automobile Technology News — easy daily replacement:
+   put the new edition in AUTO_NEWS.today, move the old today cards into
+   AUTO_NEWS.archive, and keep a named, dated source on every item.
+   Archive keeps about one week only; older items are removed on render.
+   Extra knowledge only; this does not change the DAE syllabus. */
+var AUTO_NEWS_ARCHIVE_DAYS=7;
+var AUTO_NEWS={
+ today:{
+  dateISO:"2026-12-31",
+  urDate:"آج · 31 دسمبر 2026",enDate:"Today · 31 Dec 2026",
+  cards:[
+   {tag:"ADAS · OTA",urTitle:"BYD کی ڈرائیور اسسٹنس اپڈیٹ 30 لاکھ گاڑیوں تک",
+    enTitle:"BYD driver-assistance update reaches 3 million cars",
+    ur:"BYD نے چین میں اپنی God's Eye C ڈرائیور اسسٹنس سافٹ ویئر اپڈیٹ تقریباً 30 لاکھ موجودہ گاڑیوں تک OTA یعنی انٹرنیٹ کے ذریعے پہنچانے کا اعلان کیا۔ یہ عمل تقریباً تین ماہ میں مکمل کرنے کا منصوبہ ہے۔",
+    en:"BYD announced an over-the-air God's Eye C driver-assistance software update for about 3 million existing cars in China, to be completed in roughly three months.",
+    urPoint:"طالب علم کے لیے: ADAS مددگار نظام ہے، خودکار ڈرائیور نہیں؛ گاڑی کی ذمہ داری ڈرائیور پر رہتی ہے۔",
+    enPoint:"For students: ADAS assists the driver; it does not replace the driver's responsibility.",
+    source:"NewsBytes",sourceDateISO:"2026-12-29",urSourceDate:"29 دسمبر 2026",enSourceDate:"29 Dec 2026",
+    url:"https://www.newsbytesapp.com/news/auto/byd-brings-self-driving-tech-to-3-million-cars-for-free/story"},
+   {tag:"EV · FAST CHARGING",urTitle:"الیکٹرک ٹرک میں بھی فلیش چارجنگ",
+    enTitle:"Flash charging comes to an electric truck",
+    ur:"BYD کے T5 ہلکے الیکٹرک ٹرک میں دوسری نسل کی Blade Battery دی گئی ہے۔ کمپنی کے مطابق یہ 10 سے 70 فیصد تک تقریباً 8 منٹ میں چارج ہو سکتی ہے اور گاڑی 1,000 وولٹ نظام استعمال کرتی ہے۔",
+    en:"BYD's T5 light electric truck uses a second-generation Blade Battery. The company says it can charge from 10 to 70 percent in about 8 minutes on a 1,000-volt system.",
+    urPoint:"طالب علم کے لیے: تیز چارجنگ صرف چارجر سے نہیں ہوتی؛ بیٹری، وولٹیج، درجہ حرارت اور BMS سب اہم ہیں۔",
+    enPoint:"For students: fast charging depends on the battery, voltage, temperature and BMS — not the charger alone.",
+    source:"electrive",sourceDateISO:"2026-12-29",urSourceDate:"29 دسمبر 2026",enSourceDate:"29 Dec 2026",
+    url:"https://www.electrive.com/2026/12/29/byd-introduces-flash-charging-to-its-electric-trucks/"},
+   {tag:"ECU · SOFTWARE",urTitle:"کیمرہ سافٹ ویئر کی خرابی پر Nissan کی واپسی",
+    enTitle:"Nissan recall for rear-camera software fault",
+    ur:"امریکا میں 2026 Nissan Kicks اور Sentra کی 196,617 گاڑیاں واپس بلائی گئیں کیونکہ آڈیو/ویڈیو کنٹرولر کا سافٹ ویئر ریورس کیمرے کی تصویر خالی یا بگڑی ہوئی دکھا سکتا تھا۔ ڈیلر مفت سافٹ ویئر اپڈیٹ کرے گا۔",
+    en:"In the USA, 196,617 model-year 2026 Nissan Kicks and Sentra cars were recalled because audio/video controller software could blank or distort the rear-camera image. Dealers will update the software free.",
+    urPoint:"طالب علم کے لیے: ہر خرابی مکینیکل نہیں ہوتی؛ کنٹرولر، سافٹ ویئر اور ڈائیگنوسٹکس بھی جانچنے پڑتے ہیں۔",
+    enPoint:"For students: not every fault is mechanical; controllers, software and diagnostics must also be checked.",
+    source:"NHTSA via SDV Sector",sourceDateISO:"2026-12-30",urSourceDate:"30 دسمبر 2026",enSourceDate:"30 Dec 2026",
+    url:"https://sdvsector.com/news/2026-12-30-nissan-kicks-sentra-rear-camera-software-recall-26v833"}
+  ]
+ },
+ archive:[
+  {dateISO:"2026-12-30",urDate:"30 دسمبر 2026",enDate:"30 Dec 2026",
+   urTitle:"چین میں ڈرائیور اسسٹنس کا لازمی معیار یکم جنوری 2027 سے مرحلہ وار لاگو ہوگا",
+   enTitle:"China's mandatory driver-assistance standard applies in phases from 1 Jan 2027",
+   source:"SAMR via SDV Sector",urSourceDate:"30 دسمبر 2026",enSourceDate:"30 Dec 2026",
+   url:"https://sdvsector.com/news/2026-12-30-samr-gb-47955-driver-assistance-standard-takes-effect"},
+  {dateISO:"2026-12-28",urDate:"28 دسمبر 2026",enDate:"28 Dec 2026",
+   urTitle:"سویڈن نے Tesla Assisted Driving کی منظوری قبول کی اور رول آؤٹ شروع ہوا",
+   enTitle:"Sweden accepted Tesla Assisted Driving approval and rollout began",
+   source:"Transportstyrelsen via TeslAnt",urSourceDate:"28 دسمبر 2026",enSourceDate:"28 Dec 2026",
+   url:"https://teslant.com/en/news/sweden-approves-tesla-assisted-driving-existing-cars-inspection-exemption-2026-12"},
+  {dateISO:"2026-12-28",urDate:"28 دسمبر 2026",enDate:"28 Dec 2026",
+   urTitle:"Changan Nevo کی سٹی نیویگیشن اسسٹنس اپڈیٹ چار ماڈلز کے LiDAR ورژنز کے لیے کھلی",
+   enTitle:"Changan Nevo opened its city-navigation assistance update to LiDAR versions of four models",
+   source:"Changan Nevo via SDV Sector",urSourceDate:"28 دسمبر 2026",enSourceDate:"28 Dec 2026",
+   url:"https://sdvsector.com/news/2026-12-29-changan-nevo-tianshu-pilot-pro-city-navigation-ota-lidar"},
+  {dateISO:"2026-12-28",urDate:"28 دسمبر 2026",enDate:"28 Dec 2026",
+   urTitle:"LG Innotek CES 2027 میں کیمرہ، ریڈار اور LiDAR ڈیٹا جوڑنے والا Sensor Aggregation Module دکھائے گا",
+   enTitle:"LG Innotek will show a Sensor Aggregation Module combining camera, radar and LiDAR data at CES 2027",
+   source:"LG Innotek / PR Newswire",urSourceDate:"28 دسمبر 2026",enSourceDate:"28 Dec 2026",
+   url:"https://m.koreaherald.com/article/10982205"}
+ ]
+};
+function renderLatestTech(){
+  var grid=$("latestTechGrid"); if(!grid) return;
+  var today=AUTO_NEWS.today;
+  $("latestTechTitle").innerHTML=lang==="ur"
+    ? 'روزانہ آٹوموبائل ٹیکنالوجی نیوز <span>Daily Automobile Technology News</span>'
+    : 'Daily Automobile Technology News <span>روزانہ آٹوموبائل ٹیکنالوجی نیوز</span>';
+  $("latestTechLead").textContent=lang==="ur"
+    ? "موضوع سے جڑی اصل دنیا کی مختصر خبریں — EV، ہائبرڈ، ADAS، ECU/سافٹ ویئر اور فاسٹ چارجنگ۔ ہر خبر کے ساتھ ماخذ اور تاریخ دی گئی ہے۔"
+    : "Short, subject-related real-world news — EV, hybrid, ADAS, ECU/software and fast charging. Every item shows its source and date.";
+  $("latestTechDate").textContent=lang==="ur"?today.urDate:today.enDate;
+  var searchInput=$("latestNewsSearch");
+  var query=(searchInput?searchInput.value:"").trim().toLowerCase();
+  $("latestNewsSearchLabel").textContent=lang==="ur"
+    ? "خبر تلاش کریں · Search news" : "Search news · خبر تلاش کریں";
+  if(searchInput) searchInput.placeholder=lang==="ur"
+    ? "مثلاً: BYD، فاسٹ چارجنگ، ADAS، Nissan…" : "e.g. BYD, fast charging, ADAS, Nissan…";
+  var externalQuery=query||"latest automobile technology news EV hybrid ADAS";
+  $("latestNewsGoogle").textContent="Google ↗";
+  $("latestNewsGoogle").href="https://www.google.com/search?q="+encodeURIComponent(externalQuery);
+  $("latestNewsYoutube").textContent="YouTube ↗";
+  $("latestNewsYoutube").href="https://www.youtube.com/results?search_query="+encodeURIComponent(externalQuery);
+  function newsMatches(parts){
+    return !query||parts.join(" ").toLowerCase().indexOf(query)>=0;
+  }
+  var visibleCards=today.cards.filter(function(card){
+    return newsMatches([card.tag,card.urTitle,card.enTitle,card.ur,card.en,
+      card.urPoint,card.enPoint,card.source,card.urSourceDate,card.enSourceDate]);
+  });
+  grid.innerHTML=visibleCards.map(function(card){
+    var title=lang==="ur"?card.urTitle:card.enTitle;
+    var alt=lang==="ur"?card.enTitle:card.urTitle;
+    var sourceDate=lang==="ur"?card.urSourceDate:card.enSourceDate;
+    return '<article class="latest-card"><span class="latest-tag">'+esc(card.tag)+'</span>'+
+      '<h3>'+esc(title)+'<span>'+esc(alt)+'</span></h3><p>'+esc(card[lang])+'</p>'+
+      '<div class="latest-point">'+esc(lang==="ur"?card.urPoint:card.enPoint)+'</div>'+
+      '<div class="latest-source">'+(lang==="ur"?"ماخذ: ":"Source: ")+
+      '<a href="'+esc(card.url)+'" target="_blank" rel="noopener noreferrer">'+esc(card.source)+' ↗</a>'+
+      ' · <time datetime="'+esc(card.sourceDateISO)+'">'+esc(sourceDate)+'</time></div></article>';
+  }).join("");
+  var todayMs=Date.parse(today.dateISO+"T00:00:00Z");
+  var archiveItems=AUTO_NEWS.archive.filter(function(item){
+    var diffDays=Math.round((todayMs-Date.parse(item.dateISO+"T00:00:00Z"))/86400000);
+    return diffDays>=1&&diffDays<=AUTO_NEWS_ARCHIVE_DAYS&&
+      newsMatches([item.urTitle,item.enTitle,item.source,item.urSourceDate,item.enSourceDate]);
+  }).sort(function(a,b){ return b.dateISO.localeCompare(a.dateISO); });
+  var noResults=$("latestNewsNoResults");
+  if(query&&!visibleCards.length&&!archiveItems.length){
+    noResults.textContent=lang==="ur"
+      ? "یہ خبر آج کے کارڈز اور پچھلے 7 دنوں میں نہیں ملی۔ اوپر Google یا YouTube پر تلاش کریں۔"
+      : "This was not found in today's cards or the previous 7 days. Search Google or YouTube above.";
+    noResults.hidden=false;
+  }else if(query&&!visibleCards.length){
+    noResults.textContent=lang==="ur"
+      ? "آج کے کارڈز میں نہیں ملا؛ نیچے پچھلے دنوں میں نتیجہ ہے، یا Google / YouTube پر تلاش کریں۔"
+      : "Not in today's cards; see the previous-days result below, or search Google / YouTube.";
+    noResults.hidden=false;
+  }else{
+    noResults.hidden=true;
+  }
+  $("latestTechArchive").hidden=!archiveItems.length;
+  $("latestTechArchive").innerHTML='<h3>'+(lang==="ur"
+      ? 'پچھلے دنوں کی خبریں <span>Previous days · آخری 7 دن</span>'
+      : 'Previous days <span>پچھلے دنوں کی خبریں · Last 7 days</span>')+'</h3><ul>'+
+    archiveItems.map(function(item){
+      var title=lang==="ur"?item.urTitle:item.enTitle;
+      var sourceDate=lang==="ur"?item.urSourceDate:item.enSourceDate;
+      return '<li><time datetime="'+esc(item.dateISO)+'">'+esc(lang==="ur"?item.urDate:item.enDate)+'</time>'+
+        '<span class="arc-title">'+esc(title)+'</span>'+
+        '<span class="arc-source">'+(lang==="ur"?"ماخذ: ":"Source: ")+
+        '<a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">'+esc(item.source)+' ↗</a>'+
+        ' · '+esc(sourceDate)+'</span></li>';
+    }).join("")+'</ul>';
+  $("latestTechNote").textContent=lang==="ur"
+    ? "نوٹ: یہ اضافی معلومات ہیں، DAE نصاب کا حصہ نہیں۔ امتحان کی تیاری نصاب والے Topics سے کریں۔ · Extra knowledge — not part of the DAE syllabus."
+    : "Note: This is extra knowledge, not part of the DAE syllabus. Prepare for exams from the syllabus Topics. · یہ اضافی معلومات ہیں، نصاب کا حصہ نہیں۔";
+}
+$("latestNewsSearch").addEventListener("input",renderLatestTech);
+
+/* Updates / Corrections log: add reviewed entries here after a change is
+   approved. Entry shape: {dateISO,urDate,enDate,topic,urIssue,enIssue,
+   urResolution,enResolution,credit}. Credit is shown only if given. */
+var UPDATES_LOG=[];
+function renderUpdatesLog(){
+  var body=$("updatesLogBody"); if(!body) return;
+  $("updatesLogTitle").innerHTML=lang==="ur"
+    ? 'اپڈیٹس / اصلاحات کا ریکارڈ <span>Updates / Corrections Log</span>'
+    : 'Updates / Corrections Log <span>اپڈیٹس / اصلاحات کا ریکارڈ</span>';
+  $("updatesLogLead").textContent=lang==="ur"
+    ? "طالب علم یا استاد کی رائے پر جو تبدیلی منظور ہوگی، اس کی تاریخ، Topic، مسئلہ اور جواب/حل یہاں درج ہوگا۔"
+    : "When student or teacher feedback leads to an approved change, its date, topic, issue and answer/resolution will be recorded here.";
+  if(!UPDATES_LOG.length){
+    body.innerHTML='<p class="updates-empty">'+(lang==="ur"
+      ? "ابھی کوئی اپڈیٹ یا اصلاح درج نہیں ہے۔ پہلی منظور شدہ تبدیلی کے بعد یہاں تاریخ، Topic، مسئلہ، جواب/حل اور استاد کا کریڈٹ (اگر دیا گیا ہو) نظر آئے گا۔ · No updates or corrections recorded yet."
+      : "No updates or corrections recorded yet. After the first approved change, the date, topic, issue, answer/resolution and teacher credit (if given) will appear here. · ابھی کوئی اپڈیٹ یا اصلاح درج نہیں ہے۔")+'</p>';
+    return;
+  }
+  var labels=lang==="ur"
+    ? {topic:"ٹاپک",issue:"مسئلہ",resolution:"جواب / حل",credit:"استاد کریڈٹ"}
+    : {topic:"Topic",issue:"Issue raised",resolution:"Answer / resolution",credit:"Teacher credit"};
+  body.innerHTML='<div class="updates-list">'+UPDATES_LOG.map(function(entry){
+    var issue=lang==="ur"?entry.urIssue:entry.enIssue;
+    var resolution=lang==="ur"?entry.urResolution:entry.enResolution;
+    return '<article class="update-entry"><div class="update-meta">'+
+      '<time datetime="'+esc(entry.dateISO)+'">'+esc(lang==="ur"?entry.urDate:entry.enDate)+'</time>'+
+      '<span>'+esc(labels.topic+": "+entry.topic)+'</span></div>'+
+      '<p><b>'+esc(labels.issue)+':</b> '+esc(issue)+'</p>'+
+      '<p><b>'+esc(labels.resolution)+':</b> '+esc(resolution)+'</p>'+
+      (entry.credit?'<p class="update-credit">'+esc(labels.credit+": "+entry.credit)+'</p>':"")+
+      '</article>';
+  }).join("")+'</div>';
+}
+
 var screen="home", curTopic=1, curStep=0, curVisual="engine";
 var modelExplode=false, modelLabels=true;
 var genAnswers=[], genFlashOpen={}, savedTopic=0;
@@ -8965,6 +9359,8 @@ function renderScreens(){
   }).join("");
   $("howRow").innerHTML=n.how.map(function(h){
     return '<div class="how"><b>'+esc(h[0])+'</b><p>'+esc(h[1])+'</p></div>';}).join("");
+  renderLatestTech();
+  renderUpdatesLog();
   $("subjectsH2").textContent=n.subjectsH2;
   $("subjectsLead").textContent=n.subjectsLead;
   $("subjectsYearTag").textContent=n.firstYear;
@@ -9690,12 +10086,20 @@ function isStudyQuestion(query,results){
   }
   return false;
 }
+function unansweredFeedbackHtml(query){
+  var label=lang==="ur"
+    ? "جواب نہیں ملا؟ یہ سوال فیڈبیک میں بھیجیں · Send this question as feedback"
+    : "No answer? Send this question as feedback · جواب نہیں ملا؟ یہ سوال فیڈبیک میں بھیجیں";
+  return '<div class="unanswered-row"><button type="button" class="unanswered-btn" '+
+    'data-unanswered-question="'+esc(query)+'">'+esc(label)+'</button></div>';
+}
 function offTopicHtml(query){
   var m=MU();
   var topic=screen==="lesson"?(N().topic+" "+curTopic+" — "+topicTitle(curTopic))
     :(lang==="ur"?"AD-133 I.C. Engines":"AD-133 I.C. Engines");
   return '<div class="answer-card"><div class="q">❓ '+esc(query)+'</div>'+
-    '<p><b>DAE.AI Assistant:</b> '+esc(m.offTopic(topic))+'</p></div>';
+    '<p><b>DAE.AI Assistant:</b> '+esc(m.offTopic(topic))+'</p>'+
+    unansweredFeedbackHtml(query)+'</div>';
 }
 function sourceLinks(query){
   var q=encodeURIComponent(query);
@@ -9823,7 +10227,7 @@ function askAssistant(query,ui){
         esc(e.section)+'">'+esc(m.openTopic+": "+N().topic+" "+e.topic+" — "+topicTitle(e.topic))+'</button>';
     }).join("")+'</div>';
   }
-  html+=sourceLinks(query)+'</div>';
+  html+=unansweredFeedbackHtml(query)+sourceLinks(query)+'</div>';
   answerEl.innerHTML=html;
   if(!teacher) return; /* Student Mode: course answer + source buttons only, no server call */
   fetchWikiSummary(query,answerEl.querySelector(".wiki-summary"));
@@ -9918,6 +10322,251 @@ function updateFeedbackLinks(){
     encodeURIComponent(f.subject)+"&body="+encodeURIComponent(msg);
   $("fbContext").textContent="📌 "+fabContextText();
 }
+/* ---- Topic-end feedback: rating saved on this device; sending is only
+   through the existing WhatsApp / Email links. Nothing changes course
+   content automatically. ---- */
+var TF_UI={
+ ur:{lead:"اپنی رائے بتائیں تاکہ اگلی بہتری میں یہ Topic مزید آسان بنایا جا سکے۔",
+  suggestion:"تجویز یا مشکل حصہ لکھیں (اختیاری) · Suggestion (optional)",
+  ph:"مثلاً: فلیش کارڈز اچھے تھے، مگر کوئز کا دوسرا سوال مشکل تھا…",
+  thanks:"شکریہ! آپ کی رائے اسی ڈیوائس پر محفوظ ہو گئی ہے۔ چاہیں تو WhatsApp یا Email سے بھی بھیج دیں۔",
+  rating:"درجہ",notSelected:"منتخب نہیں",suggestionLabel:"تجویز",none:"—",
+  type:"ٹاپک فیڈبیک",subject:"مضمون",language:"زبان",date:"تاریخ"},
+ en:{lead:"Tell us how this topic felt so it can be made clearer in the next improvement.",
+  suggestion:"Write a suggestion or the difficult part (optional) · تجویز (اختیاری)",
+  ph:"e.g. The flashcards helped, but quiz question 2 was hard…",
+  thanks:"Thank you! Your rating is saved on this device. You can also send it on WhatsApp or Email.",
+  rating:"Rating",notSelected:"Not selected",suggestionLabel:"Suggestion",none:"—",
+  type:"Topic feedback",subject:"Subject",language:"Language",date:"Date"}};
+var TF_STORE_KEY="daeTopicFeedback.v1";
+var tfRating="", tfRenderedTopic=0;
+function tfRatingLabel(value){
+  return {easy:"آسان (Easy)",hard:"مشکل (Hard)",
+    "not-understood":"سمجھ نہیں آیا (Not understood)"}[value]||TF_UI[lang].notSelected;
+}
+function loadTopicRatings(){
+  try{
+    var data=JSON.parse(localStorage.getItem(TF_STORE_KEY)||"{}");
+    return data&&typeof data==="object"?data:{};
+  }catch(e){ return {}; }
+}
+function saveTopicRating(){
+  if(!tfRating) return;
+  try{
+    var ratings=loadTopicRatings();
+    ratings[curTopic]={rating:tfRating,updatedAt:new Date().toISOString()};
+    localStorage.setItem(TF_STORE_KEY,JSON.stringify(ratings));
+  }catch(e){}
+}
+function tfLocalDate(){
+  var d=new Date(), mm=String(d.getMonth()+1), dd=String(d.getDate());
+  return d.getFullYear()+"-"+(mm.length<2?"0":"")+mm+"-"+(dd.length<2?"0":"")+dd;
+}
+function topicFeedbackMessage(){
+  var f=FAB_UI[lang], u=TF_UI[lang];
+  var suggestion=$("tfInput").value.trim().slice(0,1000)||u.none;
+  return f.greet+"\n\n"+
+    "Type / قسم: "+u.type+"\n"+
+    u.subject+": AD-133 I.C. Engines\n"+
+    f.topic+": "+curTopic+" — "+topicTitle(curTopic)+" ("+topicAlt(curTopic)+")\n"+
+    f.mode+": "+(mode==="teacher"?f.teacher:f.student)+"\n"+
+    u.language+": "+(lang==="ur"?"اردو (Urdu)":"English (انگریزی)")+"\n"+
+    u.rating+": "+tfRatingLabel(tfRating)+"\n"+
+    u.suggestionLabel+": "+suggestion+"\n"+
+    u.date+": "+tfLocalDate();
+}
+function updateTopicFeedbackLinks(){
+  var f=FAB_UI[lang], u=TF_UI[lang], msg=topicFeedbackMessage();
+  $("tfWhats").href="https://wa.me/923061710940?text="+encodeURIComponent(msg);
+  $("tfEmail").href="mailto:muhammadahsanzafar9211@gmail.com?subject="+
+    encodeURIComponent("DAE Topic "+curTopic+" Feedback — "+tfRatingLabel(tfRating))+
+    "&body="+encodeURIComponent(msg);
+  $("tfWhats").textContent=f.wa;
+  $("tfEmail").textContent=f.mail;
+  $("tfContext").textContent="📌 "+f.topic+" "+curTopic+" — "+topicTitle(curTopic)+
+    " · "+f.mode+": "+(mode==="teacher"?f.teacher:f.student)+
+    " · "+u.rating+": "+tfRatingLabel(tfRating);
+}
+function renderTopicFeedback(){
+  if(!$("topicFeedback")) return;
+  var u=TF_UI[lang];
+  if(tfRenderedTopic!==curTopic){
+    $("tfInput").value="";
+    tfRenderedTopic=curTopic;
+  }
+  var saved=loadTopicRatings()[curTopic];
+  tfRating=saved&&saved.rating?saved.rating:"";
+  $("tfLead").textContent=u.lead;
+  $("tfSuggestionLabel").textContent=u.suggestion;
+  $("tfInput").placeholder=u.ph;
+  var buttons=document.querySelectorAll("[data-tf-rating]");
+  for(var i=0;i<buttons.length;i++)
+    buttons[i].setAttribute("aria-pressed",
+      buttons[i].getAttribute("data-tf-rating")===tfRating?"true":"false");
+  $("tfThanks").textContent=u.thanks;
+  $("tfThanks").hidden=!tfRating;
+  updateTopicFeedbackLinks();
+}
+function sendUnansweredQuestionToFeedback(question){
+  var f=FAB_UI[lang], u=TF_UI[lang];
+  if(!$("assistantDrawer").hidden) closeAssistant();
+  $("searchResults").hidden=true;
+  openDaePopup();
+  var suggestion=$("tfInput")?$("tfInput").value.trim():"";
+  $("fbInput").value=(
+    "Assistant unanswered question / اسسٹنٹ سے جواب نہ ملنے والا سوال:\n"+
+    String(question||"").trim().slice(0,500)+"\n\n"+
+    u.rating+": "+tfRatingLabel(tfRating)+"\n"+
+    u.suggestionLabel+": "+(suggestion||u.none)
+  ).slice(0,1000);
+  updateFeedbackLinks();
+  setTimeout(function(){
+    var sec=document.querySelector(".fb-sec");
+    if(sec) sec.scrollIntoView({behavior:"smooth",block:"start"});
+    $("fbInput").focus();
+  },90);
+}
+document.addEventListener("click",function(e){
+  var ratingBtn=e.target.closest?e.target.closest("[data-tf-rating]"):null;
+  if(ratingBtn){
+    tfRating=ratingBtn.getAttribute("data-tf-rating");
+    saveTopicRating();
+    renderTopicFeedback();
+    return;
+  }
+  var unansweredBtn=e.target.closest?e.target.closest("[data-unanswered-question]"):null;
+  if(unansweredBtn)
+    sendUnansweredQuestionToFeedback(unansweredBtn.getAttribute("data-unanswered-question"));
+});
+$("tfInput").addEventListener("input",updateTopicFeedbackLinks);
+
+/* ---- Teacher Mode contribution: correction / knowledge, sent only via
+   the existing WhatsApp / Email links for review before any change. ---- */
+var TC_UI={
+ ur:{lead:"کوئی غلطی نظر آئے تو درست معلومات اور ماخذ بھیجیں، یا اپنا علم اور بہتری کی تجویز شامل کریں۔ یہ پہلے جانچ کے لیے جائے گا؛ مواد خود بخود نہیں بدلے گا۔",
+  topic:"ٹاپک · Topic",name:"نام (اختیاری) · Name (optional)",namePh:"جواب یا کریڈٹ کے لیے نام",
+  institute:"ادارہ (اختیاری) · Institute (optional)",institutePh:"کالج / انسٹیٹیوٹ کا نام",
+  source:"ماخذ · Source",sourcePh:"کتاب / ویب سائٹ / مینول کا نام اور صفحہ یا لنک",
+  wrong:"کیا غلط ہے؟ · What is wrong?",wrongPh:"غلط جملہ، نام، عدد یا حصہ واضح لکھیں…",
+  correct:"درست معلومات · Correct information",correctPh:"درست بات آسان الفاظ میں لکھیں…",
+  knowledge:"علم / بہتری کی تفصیل · Knowledge / improvement detail",
+  knowledgePh:"نئی معلومات، فیلڈ تجربہ یا بہتری کی تجویز تفصیل سے لکھیں…",
+  use:"کلاس میں استعمال / مثال (اختیاری) · Classroom use / example (optional)",
+  usePh:"مثال، عملی نکتہ یا پڑھانے کا طریقہ…",
+  error:"براہ کرم پہلے ضروری خانے بھریں: غلطی/تفصیل اور درست معلومات۔ ماخذ بھی لکھیں تو جانچ آسان ہوگی۔",
+  errorKnowledge:"براہ کرم پہلے علم / بہتری کی تفصیل لکھیں۔",
+  wrongLabel:"کیا غلط ہے",correctLabel:"درست معلومات",detailLabel:"علم / بہتری کی تفصیل",
+  useLabel:"کلاس میں استعمال / مثال",sourceLabel:"ماخذ",nameLabel:"استاد کا نام",instituteLabel:"ادارہ",none:"—"},
+ en:{lead:"Flag anything wrong with the correct information and source, or share knowledge and an improvement idea. It goes for review first; content does not change automatically.",
+  topic:"Topic · ٹاپک",name:"Name (optional) · نام (اختیاری)",namePh:"Name for reply or credit",
+  institute:"Institute (optional) · ادارہ (اختیاری)",institutePh:"College / institute name",
+  source:"Source · ماخذ",sourcePh:"Book / website / manual name and page or link",
+  wrong:"What is wrong? · کیا غلط ہے؟",wrongPh:"Write the wrong sentence, name, number or part clearly…",
+  correct:"Correct information · درست معلومات",correctPh:"Write the correct information in easy words…",
+  knowledge:"Knowledge / improvement detail · علم / بہتری کی تفصیل",
+  knowledgePh:"Write the new knowledge, field experience or improvement idea in detail…",
+  use:"Classroom use / example (optional) · کلاس میں استعمال / مثال",
+  usePh:"Example, practical point or teaching method…",
+  error:"Please fill the required fields first: what is wrong and the correct information. A source makes checking easier.",
+  errorKnowledge:"Please write the knowledge / improvement detail first.",
+  wrongLabel:"What is wrong",correctLabel:"Correct information",detailLabel:"Knowledge / improvement detail",
+  useLabel:"Classroom use / example",sourceLabel:"Source",nameLabel:"Teacher name",instituteLabel:"Institute",none:"—"}};
+var tcType="correction", tcRenderedTopic=0;
+function tcSelectedTopic(){
+  var value=parseInt($("tcTopic").value,10);
+  return value>=1&&value<=14?value:curTopic;
+}
+function teacherContributionMessage(){
+  var f=FAB_UI[lang], u=TC_UI[lang], topic=tcSelectedTopic();
+  var heading=tcType==="correction"?"TEACHER CORRECTION":"TEACHER KNOWLEDGE";
+  var lines=[heading,"",
+    f.subject.replace("فیڈبیک","").replace("Feedback","").trim()+" AD-133 I.C. Engines",
+    f.topic+": "+topic+" — "+topicTitle(topic)+" ("+topicAlt(topic)+")",
+    f.mode+": "+f.teacher,
+    TF_UI[lang].language+": "+(lang==="ur"?"اردو (Urdu)":"English (انگریزی)")];
+  if(tcType==="correction"){
+    lines.push(u.wrongLabel+": "+($("tcWrong").value.trim()||u.none));
+    lines.push(u.correctLabel+": "+($("tcCorrect").value.trim()||u.none));
+  }else{
+    lines.push(u.detailLabel+": "+($("tcWrong").value.trim()||u.none));
+    lines.push(u.useLabel+": "+($("tcCorrect").value.trim()||u.none));
+  }
+  lines.push(u.sourceLabel+": "+($("tcSource").value.trim()||u.none));
+  if($("tcName").value.trim()) lines.push(u.nameLabel+": "+$("tcName").value.trim());
+  if($("tcInstitute").value.trim()) lines.push(u.instituteLabel+": "+$("tcInstitute").value.trim());
+  lines.push(TF_UI[lang].date+": "+tfLocalDate());
+  return lines.join("\n");
+}
+function updateTeacherContributionLinks(){
+  var f=FAB_UI[lang], topic=tcSelectedTopic(), msg=teacherContributionMessage();
+  var heading=tcType==="correction"?"TEACHER CORRECTION":"TEACHER KNOWLEDGE";
+  $("tcWhats").href="https://wa.me/923061710940?text="+encodeURIComponent(msg);
+  $("tcEmail").href="mailto:muhammadahsanzafar9211@gmail.com?subject="+
+    encodeURIComponent(heading+" — DAE Topic "+topic)+"&body="+encodeURIComponent(msg);
+  $("tcWhats").textContent=f.wa;
+  $("tcEmail").textContent=f.mail;
+  $("tcContext").textContent="📌 "+heading+" · "+f.topic+" "+topic+" — "+topicTitle(topic)+
+    " · "+f.teacher;
+}
+function renderTeacherContribution(){
+  var box=$("teacherContrib"); if(!box) return;
+  box.hidden=mode!=="teacher";
+  if(box.hidden) return;
+  var u=TC_UI[lang], selected=tcSelectedTopic();
+  if(tcRenderedTopic!==curTopic){
+    selected=curTopic;
+    tcRenderedTopic=curTopic;
+  }
+  $("tcLead").textContent=u.lead;
+  $("tcTopicLabel").textContent=u.topic;
+  $("tcTopic").innerHTML=TOPICS.map(function(tp,i){
+    var num=i+1;
+    return '<option value="'+num+'">'+esc((lang==="ur"?"ٹاپک ":"Topic ")+num+" — "+
+      topicTitle(num)+" ("+topicAlt(num)+")")+'</option>';
+  }).join("");
+  $("tcTopic").value=String(selected);
+  $("tcNameLabel").textContent=u.name;
+  $("tcName").placeholder=u.namePh;
+  $("tcInstituteLabel").textContent=u.institute;
+  $("tcInstitute").placeholder=u.institutePh;
+  $("tcSourceLabel").textContent=u.source;
+  $("tcSource").placeholder=u.sourcePh;
+  var correction=tcType==="correction";
+  $("tcWrongLabel").textContent=correction?u.wrong:u.knowledge;
+  $("tcWrong").placeholder=correction?u.wrongPh:u.knowledgePh;
+  $("tcCorrectLabel").textContent=correction?u.correct:u.use;
+  $("tcCorrect").placeholder=correction?u.correctPh:u.usePh;
+  var buttons=document.querySelectorAll("[data-tc-type]");
+  for(var i=0;i<buttons.length;i++)
+    buttons[i].setAttribute("aria-pressed",
+      buttons[i].getAttribute("data-tc-type")===tcType?"true":"false");
+  updateTeacherContributionLinks();
+}
+function validateTeacherContribution(e){
+  var u=TC_UI[lang];
+  var missing=!$("tcWrong").value.trim()||
+    (tcType==="correction"&&!$("tcCorrect").value.trim());
+  if(!missing){ $("tcError").hidden=true; return; }
+  e.preventDefault();
+  $("tcError").textContent=tcType==="correction"?u.error:u.errorKnowledge;
+  $("tcError").hidden=false;
+  ($("tcWrong").value.trim()?$("tcCorrect"):$("tcWrong")).focus();
+}
+document.addEventListener("click",function(e){
+  var typeBtn=e.target.closest?e.target.closest("[data-tc-type]"):null;
+  if(typeBtn){
+    tcType=typeBtn.getAttribute("data-tc-type");
+    $("tcError").hidden=true;
+    renderTeacherContribution();
+  }
+});
+["tcTopic","tcName","tcInstitute","tcSource","tcWrong","tcCorrect"].forEach(function(id){
+  $(id).addEventListener("input",updateTeacherContributionLinks);
+  $(id).addEventListener("change",updateTeacherContributionLinks);
+});
+$("tcWhats").addEventListener("click",validateTeacherContribution);
+$("tcEmail").addEventListener("click",validateTeacherContribution);
+
 function renderFab(){
   var f=FAB_UI[lang], m=MU(), teacher=mode==="teacher";
   $("fabSub").textContent=f.sub;
@@ -9933,6 +10582,8 @@ function renderFab(){
   $("fbWhats").textContent=f.wa;
   $("fbEmail").textContent=f.mail;
   updateFeedbackLinks();
+  renderTopicFeedback();
+  renderTeacherContribution();
 }
 function openDaePopup(){
   renderFab();
@@ -10109,7 +10760,9 @@ function syncModeUI(){
     ? '<button type="button" class="mode-btn" data-mode-action="plan">'+esc(m.plan)+'</button>'+
       '<button type="button" class="mode-btn" data-mode-action="timer">'+esc(m.timer)+'</button>'+
       '<button type="button" class="mode-btn" data-mode-action="full">'+esc(m.full)+'</button>'+
-      '<button type="button" class="mode-btn" data-mode-action="print">'+esc(m.print)+'</button>'+google
+      '<button type="button" class="mode-btn" data-mode-action="print">'+esc(m.print)+'</button>'+
+      '<button type="button" class="mode-btn" data-mode-action="contribute">'+
+      esc(lang==="ur"?"✍️ اصلاح / علم":"✍️ Correction / Knowledge")+'</button>'+google
     : '<button type="button" class="mode-btn" data-mode-action="flash">'+esc(m.flash)+'</button>'+
       '<button type="button" class="mode-btn" data-mode-action="quiz">'+esc(m.quiz)+'</button>'+
       '<button type="button" class="mode-btn" data-mode-action="exam">'+esc(m.examRev)+'</button>'+google;
@@ -10141,6 +10794,10 @@ document.addEventListener("click",function(e){
   if(act){
     var a=act.getAttribute("data-mode-action");
     if(a==="plan"||a==="timer") openTeacherDrawer(false);
+    else if(a==="contribute"){
+      renderTeacherContribution();
+      $("teacherContrib").scrollIntoView({behavior:"smooth",block:"start"});
+    }
     else if(a==="full") toggleFullscreen();
     else if(a==="print") printHandout();
     else studentJump(a);
