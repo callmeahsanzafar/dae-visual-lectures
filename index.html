@@ -105,6 +105,7 @@ h1 .hl{color:var(--orange)}
 .btn{border:2px solid var(--line); border-radius:999px; background:var(--panel2); color:var(--ink); padding:4px 22px; font-weight:700; font-size:.98rem; line-height:1.9; box-shadow:3px 3px 0 rgba(16,34,46,.85); transition:transform .12s,box-shadow .12s}
 .btn:active{transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(16,34,46,.85)}
 .btn-amber{background:var(--amber); color:#1c1206}
+#playBtn.is-paused{background:#d92d20; color:#fff; outline:3px solid rgba(217,45,32,.45); outline-offset:2px}
 .btn-ghost{background:transparent; color:#eaf4f8; border-color:rgba(255,255,255,.5); box-shadow:none}
 .btn[disabled]{opacity:.45; cursor:default}
 .listen-btn{border:2px solid var(--line); background:var(--amber); color:#1c1206; border-radius:999px; padding:2px 18px; font-weight:700; font-size:.92rem; line-height:1.9; box-shadow:3px 3px 0 rgba(16,34,46,.85); margin-inline-start:auto}
@@ -8381,7 +8382,11 @@ function updateRpm(dtMs,deltaDeg){
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var weakDevice=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||
                (navigator.deviceMemory&&navigator.deviceMemory<=2);
-if(reduced||weakDevice){ playing=false; lite=true; }
+/* Animation always starts playing: the moving oil/air/coolant dots ARE
+   the lesson. A weak phone only gets Lite rendering, never a frozen
+   model; reduced-motion phones still get the flow the student opened
+   the topic to watch, and the Pause button stops it any time. */
+if(weakDevice){ lite=true; }
 var pills=document.querySelectorAll(".stroke-pill");
 /* Engine sounds: synthesized, synced to strokes, off by default */
 var soundOn=false, actx=null, masterGain=null, noiseBuf=null;
@@ -8476,6 +8481,7 @@ function updateEngineLabels(){
   var t=T();
   $("playBtn").textContent=playing?t.pauseAnim:t.play;
   $("playBtn").setAttribute("aria-pressed",playing?"true":"false");
+  $("playBtn").classList.toggle("is-paused",!playing);
   $("speedBtn").textContent=speed===1?t.speedSlow:t.speedFast;
   $("liteBtn").textContent=lite?t.liteOn:t.liteOff;
   $("soundBtn").textContent=soundOn?t.soundOn:t.soundOff;
@@ -9982,9 +9988,11 @@ function openTopic(num){
   curTopic=Math.min(14,Math.max(1,num));
   savedTopic=curTopic; curStep=0; genAnswers=[]; genFlashOpen={};
   modelExplode=false; modelLabels=true;
+  playing=true; /* flow dots circulate from the first second of every topic */
   stopAudio(true);
   showScreen("lesson");
   renderAll();
+  updateEngineLabels();
   try{ window.scrollTo({top:0,left:0,behavior:"instant"}); }
   catch(e){ window.scrollTo(0,0); }
   setStatus(T().audioReady,false);
@@ -16301,17 +16309,17 @@ function buildLubrication(){
   var mainGallery=tube([[-1.75,1.55,0.55],[-0.55,1.55,0.55],[0.65,1.55,0.55]],
     0.055,MAT.oil(),galleryG,30);
   var galleryFlows=[flowChem(curveOf([[0.65,1.55,0.55],[-0.55,1.55,0.55],
-      [-1.75,1.55,0.55]]),14,0.062,0.5,galleryG,3,
+      [-1.75,1.55,0.55]]),14,0.07,0.8,galleryG,3,
       [[0,0xffd166,0xffb703,1.1],[0.6,0xf59e0b,0xd97706,1.0],
        [1,0xff6a1f,0xea580c,1.1]],0.97)];
   xs.forEach(function(x){
     var up=tube([[-0.55+x,1.55,0.55],[-0.55+x,2.35,0.45],[-0.55+x,3.0,0.3]],
       0.04,MAT.oil(),galleryG,24);
-    galleryFlows.push(flowChem(up.userData.curve,7,0.052,0.65,galleryG,3,
+    galleryFlows.push(flowChem(up.userData.curve,7,0.058,0.95,galleryG,3,
       [[0,0xffd166,0xffb703,1.1],[1,0xff5a1f,0xdc2626,1.15]],0.97));
     var down=tube([[-0.55+x,1.55,0.55],[-0.55+x,1.35,0.35],[-0.55+x,1.33,0.1]],
       0.04,MAT.oil(),galleryG,20);
-    galleryFlows.push(flowChem(down.userData.curve,6,0.052,0.65,galleryG,3,
+    galleryFlows.push(flowChem(down.userData.curve,6,0.058,0.95,galleryG,3,
       [[0,0xffd166,0xffb703,1.1],[1,0xff3d00,0xdc2626,1.2]],0.97));
     var film=cyl(0.15,0.15,0.2,MAT.oil(),-0.55+x,1.33,0.05,galleryG,24);
     film.rotation.z=Math.PI/2; film.castShadow=false;
@@ -16381,7 +16389,7 @@ function buildLubrication(){
     var nozzle=cyl(0.03,0.045,0.16,MAT.brass(),x,0.4,0.32,blockG,12);
     nozzle.rotation.x=-0.35;
     jetFlows.push(flowChem(curveOf([[-0.55+x,1.62,0.36],[-0.55+x,1.85,0.24],
-      [-0.55+x,2.02,0.1]]),6,0.05,0.9,root,3,
+      [-0.55+x,2.02,0.1]]),6,0.056,1.25,root,3,
       [[0,0xffd166,0xffb703,1.1],[1,0xff6a1f,0xea580c,1.15]],0.97));
     var film=cyl(0.135,0.135,0.24,std(0xe8a33d,0.15,0,{transparent:true,
       opacity:0.4,emissive:0x7a4a00,emissiveIntensity:0.7}),
@@ -16390,17 +16398,17 @@ function buildLubrication(){
   });
   var drainFlows=[
     flowChem(curveOf([[0.5,3.25,0.35],[0.78,2.45,0.52],[0.62,1.4,0.45],
-        [0.3,0.72,0.4]]),9,0.055,0.55,root,3,
+        [0.3,0.72,0.4]]),9,0.062,0.85,root,3,
       [[0,0xff3d00,0xdc2626,1.2],[1,0xff7a1f,0xea580c,1.1]],0.97),
     flowChem(curveOf([[-1.62,3.2,0.3],[-1.85,2.25,0.48],[-1.62,1.35,0.42],
-        [-1.55,0.72,0.4]]),9,0.055,0.55,root,3,
+        [-1.55,0.72,0.4]]),9,0.062,0.85,root,3,
       [[0,0xff3d00,0xdc2626,1.2],[1,0xff7a1f,0xea580c,1.1]],0.97)];
   var filterGlass=mesh(new THREE.CylinderGeometry(0.348,0.348,0.82,30,1,
     true,-0.85,1.7),std(0xbfe3f2,0.08,0,{transparent:true,opacity:0.2,
     side:THREE.DoubleSide}),0,0,0,filterG);
   filterGlass.castShadow=false;
   var flowFilterIn=flowChem(curveOf([[0.24,-0.32,0.22],[0.12,-0.05,0.24],
-      [0,0.3,0.2],[0,0.48,0.12]]),8,0.055,0.7,filterG,2,
+      [0,0.3,0.2],[0,0.48,0.12]]),8,0.062,0.95,filterG,2,
     [[0,0xff7a1f,0xea580c,1.1],[1,0xffd166,0xffb703,1.1]],0.97);
   label(sumpG,0.75,-0.42,0.65,"سمپ کے اندر: آئل + اسٹرینر","Inside Sump: Oil + Strainer",0);
   label(root,0,1.72,0.72,"آئل جیٹ — پسٹن کے نیچے","Oil Jets Under Pistons",3);
@@ -16421,15 +16429,22 @@ function buildLubrication(){
   /* full circuit: sump -> strainer -> pump -> filter -> galleries ->
      bearings/cam -> drain back to sump; hot orange-red cools to gold */
   var flowSump=flowChem(curveOf([[-1.55,0.66,0.4],[-0.7,0.52,0.44],
-      [0.2,0.54,0.38]]),10,0.06,0.45,root,0,
+      [0.2,0.54,0.38]]),10,0.068,0.75,root,0,
     [[0,0xff5a1f,0xdc2626,1.15],[1,0xff8a1f,0xea580c,1.1]],0.97);
   var flowPickup=flowChem(curveOf([[0.2,0.56,0.38],[0.55,0.95,0.42],
-      [0.95,1.12,0.46],[1.42,1.3,0.5]]),9,0.062,0.6,root,1,
+      [0.95,1.12,0.46],[1.42,1.3,0.5]]),9,0.07,0.9,root,1,
     [[0,0xff8a1f,0xea580c,1.1],[1,0xf59e0b,0xd97706,1.05]],0.97);
   var flowPressure=flowChem(curveOf([[1.68,1.5,0.55],[1.9,1.62,0.55],
-      [2.15,1.8,0.55],[2.3,1.72,0.55]]),9,0.062,0.6,root,1,
-    [[0,0xf59e0b,0xd97706,1.05],[1,0xffb703,0xf59e0b,1.1]],0.97);
-  var flowFilter=flowChem(filterOut.userData.curve,10,0.062,0.55,root,2,
+      [2.15,1.8,0.55],[2.3,1.72,0.55]]),9,0.07,0.9,root,1,
+    [[0,0xff3d00,0xdc2626,1.2],[1,0xff7a1f,0xea580c,1.1]],0.97);
+  /* through the oil cooler: hot red-orange in at the top, cooled
+     gold/amber out at the bottom, on its way back into the engine */
+  var flowCooler=flowChem(curveOf([[2.18,1.66,0.62],[2.2,1.38,0.66],
+      [2.35,1.12,0.68],[2.5,0.88,0.66],[2.52,1.2,0.62],[2.45,1.68,0.6]]),
+    12,0.068,0.8,root,2,
+    [[0,0xff3d00,0xdc2626,1.25],[0.45,0xff7a1f,0xea580c,1.15],
+     [0.75,0xf59e0b,0xd97706,1.1],[1,0xffd166,0xffb703,1.15]],0.97);
+  var flowFilter=flowChem(filterOut.userData.curve,10,0.07,0.85,root,2,
     [[0,0xffd166,0xffb703,1.15],[1,0xf59e0b,0xd97706,1.05]],0.97);
   return {group:root,dist:8.4,lookY:1.85,az:0.55,
     focus:[new THREE.Vector3(-0.7,0.9,0.2),new THREE.Vector3(1.4,1.45,0.3),
@@ -16449,7 +16464,8 @@ function buildLubrication(){
         rods11[i].rotation.x=-Math.asin(pinZ/0.72);
       });
       galleryFlows.forEach(function(f){f(t);});
-      flowSump(t); flowPickup(t); flowPressure(t); flowFilter(t); flowFilterIn(t);
+      flowSump(t); flowPickup(t); flowPressure(t); flowCooler(t);
+      flowFilter(t); flowFilterIn(t);
       jetFlows.forEach(function(f){f(t);});
       drainFlows.forEach(function(f){f(t);});
       camFilms.forEach(function(f,i){ f.material.opacity=0.3+0.18*Math.sin(t*6+i*2); });
@@ -17098,8 +17114,8 @@ var explodeT=0,userHold=0,dragging=false,lastX=0,lastY=0;
 var userCam=false;
 var rafId=null,lastTs=null,stageVisible=true;
 var forceFrames=0,lastW=0,lastH=0,lastRenderTs=0;
-var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(reduced) state.playing=false;
+/* No reduced-motion freeze here: it left the oil dots standing still
+   even after tapping Play. Playing is the default; Pause stops it. */
 
 function disposeModel(){
   if(!cur) return;
@@ -17281,7 +17297,7 @@ function frame(ts){
   if(stage.clientWidth!==lastW||stage.clientHeight!==lastH) resize();
   var dt=lastTs===null?0.016:Math.min((ts-lastTs)/1000,0.05);
   lastTs=ts;
-  if(state.playing&&!reduced) state.time+=dt*state.speed;
+  if(state.playing) state.time+=dt*state.speed;
   if(cur.tick){ try{ cur.tick(state.time,dt,state); }
     catch(e){ cur.tick=null; if(window.console) console.error(e); } }
   /* Topic 4: caption follows the stroke automatically */
@@ -17601,7 +17617,7 @@ window.__model3d={
     startLoop();
   },
   setPlaying:function(playing,speed,lite){
-    state.playing=!!playing&&!reduced;
+    state.playing=!!playing;
     state.speed=speed||1;
     if(lite!==undefined&&lite!==state.lite){ state.lite=!!lite; resize(); }
     startLoop();
@@ -17622,7 +17638,6 @@ if(!stage.hidden){
     state.step=activePill?+activePill.getAttribute("data-s"):0;
     var playBtn=document.getElementById("playBtn");
     state.playing=playBtn?playBtn.getAttribute("aria-pressed")==="true":true;
-    if(reduced) state.playing=false;
     state.topic=topic;
     try{ buildTopic(topic); }
     catch(e){ if(window.console) console.error(e); cur=null;
