@@ -1504,6 +1504,69 @@ main.wrap{padding-bottom:118px}
   .mode-bar .mode-btn{font-size:.66rem}
   .search-box .mode-btn{font-size:.68rem;padding:2px 7px}
 }
+
+/* ===== Teacher privacy: Projector / Class mode + private drawer =====
+   Projector mode is the clean classroom view: teaching content and the
+   DAE.AI Assistant stay visible, while the teacher's private tools
+   (correction/knowledge form, exam answers, common mistakes, feedback,
+   updates log) are hidden from the projector screen. Private tools live
+   behind the labelled Private side drawer, collapsed by default. */
+.privacy-btn{border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);
+  color:#eaf4f8;border-radius:999px;padding:3px 15px;font:inherit;font-weight:700;
+  font-size:.88rem;line-height:1.8;min-height:40px;cursor:pointer;white-space:nowrap}
+.privacy-btn:hover,.privacy-btn:focus-visible{background:rgba(255,255,255,.28)}
+#projectorBtn[aria-pressed="true"]{background:var(--amber);color:#1c1206;border-color:#1c1206}
+#privateBtn{border-style:dashed}
+body.projector-mode #privateBtn,
+body.projector-mode #teacherContrib,
+body.projector-mode #topicFeedback,
+body.projector-mode .updates-log,
+body.projector-mode .fb-sec,
+body.projector-mode .mini-misc,
+body.projector-mode [data-listen="teacher"],
+body.projector-mode [data-listen="revision"]{display:none!important}
+body.projector-mode .two-col{grid-template-columns:1fr}
+body.projector-mode .exam-qa details p{display:none!important}
+body.projector-mode .flash.open .a{display:none!important}
+body.projector-mode .flash.open .hint{display:block}
+.private-nav{display:grid;gap:9px;margin:14px 0 4px}
+.private-nav button{text-align:start;border:2px solid var(--line);border-radius:14px;
+  background:var(--panel2);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;
+  padding:7px 16px;line-height:1.8;box-shadow:3px 3px 0 rgba(16,34,46,.85)}
+.private-nav button:hover,.private-nav button:focus-visible{border-color:#7c3aed;background:var(--chip)}
+@media(max-width:759px){
+  .course-tag{flex:1 1 100%}
+  .toggles{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:6px}
+  .lang-toggle,.mode-toggle{min-width:0}
+  .lang-toggle button,.mode-toggle button{flex:1 1 0;min-width:0;
+    padding:2px 6px;font-size:.85rem;white-space:nowrap}
+  .privacy-btn{width:100%;min-width:0;font-size:.8rem;padding:2px 8px;
+    min-height:40px;white-space:normal;line-height:1.6}
+  .crumb-bar{position:static}
+  .toolbar{height:auto;min-height:92px}
+}
+
+/* ===== Home top: today's date + prominent Daily News ===== */
+.today-date{display:block;margin-top:12px;margin-bottom:6px;font-weight:700;color:#fcd34d;
+  font-size:1rem;line-height:2.3;position:relative;z-index:1}
+.home-hero h1{margin-top:14px}
+.news-strip{display:block;width:100%;text-align:start;margin-top:16px;position:relative;z-index:1;
+  background:rgba(245,158,11,.16);border:2px solid var(--amber);border-radius:18px;
+  color:#eaf4f8;font:inherit;cursor:pointer;padding:11px 18px 13px;line-height:1.85}
+.news-strip:hover,.news-strip:focus-visible{background:rgba(245,158,11,.28)}
+.news-strip b{display:block;color:#fcd34d;font-size:1.08rem;line-height:1.8}
+.news-strip .ns-headlines{display:block;color:#eaf4f8;font-size:.97rem}
+.news-strip .ns-open{display:inline-block;margin-top:6px;background:var(--amber);color:#1c1206;
+  font-weight:700;border-radius:999px;padding:1px 18px;line-height:1.8}
+.latest-tech{margin:20px 0 8px;background:var(--panel);border:3px solid var(--line);
+  border-radius:22px;padding:20px 22px 22px;box-shadow:var(--shadow);scroll-margin-top:120px}
+.latest-head h2{font-size:1.8rem}
+@media(max-width:759px){
+  .latest-tech{padding:16px 15px 18px;border-radius:18px}
+  .latest-head h2{font-size:1.35rem}
+  .news-strip{padding:9px 14px 11px}
+  .today-date{font-size:.92rem}
+}
 </style>
 </head>
 <body>
@@ -1523,6 +1586,8 @@ main.wrap{padding-bottom:118px}
         <button type="button" id="modeTeacher" aria-pressed="true"></button>
         <button type="button" id="modeStudent" aria-pressed="false"></button>
       </div>
+      <button type="button" class="privacy-btn" id="projectorBtn" aria-pressed="false" hidden></button>
+      <button type="button" class="privacy-btn" id="privateBtn" aria-haspopup="dialog" aria-controls="teacherDrawer" hidden></button>
     </div>
   </div>
 </header>
@@ -1535,8 +1600,10 @@ main.wrap{padding-bottom:118px}
   <section class="screen" id="screenHome">
     <div class="home-hero">
       <span class="home-kicker" id="homeKicker"></span>
+      <span class="today-date" id="todayDateLine"></span>
       <h1 id="homeH1"></h1>
       <p id="homeSub"></p>
+      <button type="button" class="news-strip" id="newsStripBtn"></button>
       <div class="dae-badges" id="homeBadges" style="margin-top:14px"></div>
       <div class="install-row">
         <button type="button" class="install-btn" id="installBtn"></button>
@@ -1547,11 +1614,7 @@ main.wrap{padding-bottom:118px}
         <button type="button" class="btn btn-amber" id="continueBtn"></button>
       </div>
     </div>
-    <h2 class="big" id="yearHeading"></h2>
-    <p class="lead" id="yearLead"></p>
-    <div class="year-grid" id="yearGrid"></div>
-    <div class="how-row" id="howRow"></div>
-    <section class="latest-tech" aria-labelledby="latestTechTitle">
+    <section class="latest-tech" id="latestTech" aria-labelledby="latestTechTitle">
       <div class="latest-head">
         <div>
           <h2 id="latestTechTitle"></h2>
@@ -1572,8 +1635,12 @@ main.wrap{padding-bottom:118px}
       <div class="latest-archive" id="latestTechArchive"></div>
       <p class="latest-note" id="latestTechNote"></p>
     </section>
+    <h2 class="big" id="yearHeading"></h2>
+    <p class="lead" id="yearLead"></p>
+    <div class="year-grid" id="yearGrid"></div>
+    <div class="how-row" id="howRow"></div>
 
-    <section class="updates-log" aria-labelledby="updatesLogTitle">
+    <section class="updates-log" id="updatesLog" aria-labelledby="updatesLogTitle">
       <h2 id="updatesLogTitle"></h2>
       <p class="updates-lead" id="updatesLogLead"></p>
       <div id="updatesLogBody"></div>
@@ -1866,7 +1933,7 @@ main.wrap{padding-bottom:118px}
           <ol id="boardList"></ol>
         </div>
         <div class="two-col">
-          <div class="mini"><h4 id="miscTitle"></h4><ul id="miscList"></ul></div>
+          <div class="mini mini-misc"><h4 id="miscTitle"></h4><ul id="miscList"></ul></div>
           <div class="mini"><h4 id="askTitle"></h4><ul id="askList"></ul></div>
         </div>
       </div>
@@ -7267,7 +7334,7 @@ en:[
 };
 
 /* ---------------- 2) STATE + RENDER ---------------- */
-var lang = "ur", mode = "teacher", tlCur = 0, notesHidden = false, lite = false;
+var lang = "ur", mode = "teacher", projectorMode = false, tlCur = 0, notesHidden = false, lite = false;
 var hintDismissed = false, theoryOpen = false;
 var quizAnswers = QUIZ.map(function(){ return null; });
 var flashOpen = [false,false,false,false];
@@ -7383,7 +7450,7 @@ function renderExam(){
       t.board.map(function(b){return "<li>"+b+"</li>";}).join("")+"</ol></div></div>";
   html+='<h3 style="margin:20px 0 4px;color:var(--orange)">'+esc(t.examQaH)+'</h3><div class="exam-qa">'+
     EXAM_QA[lang].map(function(qa){
-      return "<details"+(mode==="teacher"?" open":"")+"><summary>"+esc(qa[0])+"</summary><p>"+esc(qa[1])+"</p></details>";
+      return "<details"+(mode==="teacher"&&!projectorMode?" open":"")+"><summary>"+esc(qa[0])+"</summary><p>"+esc(qa[1])+"</p></details>";
     }).join("")+"</div>";
   $("examBody").innerHTML=html;
 }
@@ -7551,11 +7618,13 @@ function narrationFor(section){
   } else if(section==="teacher"){
     parts.push(strip(t.boardTitle));
     t.board.forEach(function(b){ parts.push(strip(b)+"."); });
-    parts.push(t.miscTitle);
-    t.misc.forEach(function(b){ parts.push(b); });
+    if(!projectorMode){
+      parts.push(t.miscTitle);
+      t.misc.forEach(function(b){ parts.push(b); });
+    }
   } else if(section==="revision"){
     parts.push(strip(t.summaryTitle)+". "+strip(t.summary));
-    t.flashcards.forEach(function(f){ parts.push(f[0]+" "+f[1]); });
+    if(!projectorMode) t.flashcards.forEach(function(f){ parts.push(f[0]+" "+f[1]); });
   } else if(section==="quiz"){
     parts.push(t.sections.quiz.h);
     QUIZ.forEach(function(item,i){
@@ -7957,7 +8026,7 @@ for(var lg=0;lg<langBtns.length;lg++)
     setStatus(T().audioReady,false);
   });
 $("modeTeacher").addEventListener("click",function(){ mode="teacher"; notesHidden=false; flashOpen=flashOpen.map(function(){return true;}); for(var i=0;i<4;i++) genFlashOpen[i]=true; renderAll(); saveState(); });
-$("modeStudent").addEventListener("click",function(){ mode="student"; notesHidden=true; flashOpen=flashOpen.map(function(){return false;}); genFlashOpen={}; $("teacherDrawer").hidden=true; document.body.style.overflow=""; renderAll(); saveState(); });
+$("modeStudent").addEventListener("click",function(){ mode="student"; projectorMode=false; notesHidden=true; flashOpen=flashOpen.map(function(){return false;}); genFlashOpen={}; $("teacherDrawer").hidden=true; document.body.style.overflow=""; renderAll(); saveState(); });
 $("notesToggle").addEventListener("click",function(){ notesHidden=!notesHidden; syncNotes(); });
 $("tlPrev").addEventListener("click",function(){ if(tlCur>0){ tlCur--; renderTimeline(); } });
 $("tlNext").addEventListener("click",function(){ if(tlCur<STOPS.length-1){ tlCur++; renderTimeline(); } });
@@ -9197,6 +9266,16 @@ var AUTO_NEWS={
    url:"https://m.koreaherald.com/article/10982205"}
  ]
 };
+function todayFullDates(){
+  var now=new Date();
+  function fmt(locale){
+    try{
+      return new Intl.DateTimeFormat(locale,
+        {weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+    }catch(e){ return now.toDateString(); }
+  }
+  return {ur:fmt("ur-PK-u-nu-latn"),en:fmt("en-GB")};
+}
 function renderLatestTech(){
   var grid=$("latestTechGrid"); if(!grid) return;
   var today=AUTO_NEWS.today;
@@ -9206,7 +9285,36 @@ function renderLatestTech(){
   $("latestTechLead").textContent=lang==="ur"
     ? "موضوع سے جڑی اصل دنیا کی مختصر خبریں — EV، ہائبرڈ، ADAS، ECU/سافٹ ویئر اور فاسٹ چارجنگ۔ ہر خبر کے ساتھ ماخذ اور تاریخ دی گئی ہے۔"
     : "Short, subject-related real-world news — EV, hybrid, ADAS, ECU/software and fast charging. Every item shows its source and date.";
-  $("latestTechDate").textContent=lang==="ur"?today.urDate:today.enDate;
+  var deviceDates=todayFullDates();
+  var dateLine=$("todayDateLine");
+  if(dateLine) dateLine.textContent="📅 "+deviceDates.ur+" · "+deviceDates.en;
+  var nowLocal=new Date();
+  var deviceISO=nowLocal.getFullYear()+"-"+
+    String(nowLocal.getMonth()+1).padStart(2,"0")+"-"+
+    String(nowLocal.getDate()).padStart(2,"0");
+  var newsIsToday=deviceISO===today.dateISO;
+  var editionDate=(lang==="ur"?today.urDate:today.enDate)
+    .replace(/^آج · /,"").replace(/^Today · /,"");
+  $("latestTechDate").textContent=newsIsToday
+    ? (lang==="ur"?"آج · ":"Today · ")+(lang==="ur"?deviceDates.ur:deviceDates.en)
+    : (lang==="ur"?"خبر ایڈیشن · ":"News edition · ")+editionDate;
+  var strip=$("newsStripBtn");
+  if(strip){
+    var headlines=today.cards.map(function(card){
+      return lang==="ur"?card.urTitle:card.enTitle; }).join(" • ");
+    strip.innerHTML="<b>📰 "+(newsIsToday
+        ? (lang==="ur"
+          ? "آج کی خبریں — Daily Automobile Technology News"
+          : "Today's News — روزانہ آٹوموبائل ٹیکنالوجی نیوز")
+        : (lang==="ur"
+          ? "تازہ خبریں · "+editionDate+" — Daily Automobile Technology News"
+          : "Latest News · "+editionDate+" — روزانہ آٹوموبائل ٹیکنالوجی نیوز"))+"</b>"+
+      '<span class="ns-headlines">'+esc(headlines)+"</span>"+
+      '<span class="ns-open">'+(lang==="ur"
+        ? "خبریں کھولیں ↓ · Open news"
+        : "Open news ↓ · خبریں کھولیں")+"</span>";
+    strip.setAttribute("aria-label",(newsIsToday?(lang==="ur"?"آج کی خبریں: ":"Today's news: "):(lang==="ur"?"تازہ خبریں: ":"Latest news: "))+headlines);
+  }
   var searchInput=$("latestNewsSearch");
   var query=(searchInput?searchInput.value:"").trim().toLowerCase();
   $("latestNewsSearchLabel").textContent=lang==="ur"
@@ -9274,6 +9382,9 @@ function renderLatestTech(){
     : "Note: This is extra knowledge, not part of the DAE syllabus. Prepare for exams from the syllabus Topics. · یہ اضافی معلومات ہیں، نصاب کا حصہ نہیں۔";
 }
 $("latestNewsSearch").addEventListener("input",renderLatestTech);
+$("newsStripBtn").addEventListener("click",function(){
+  $("latestTech").scrollIntoView({behavior:"smooth",block:"start"});
+});
 
 /* Updates / Corrections log: add reviewed entries here after a change is
    approved. Entry shape: {dateISO,urDate,enDate,topic,urIssue,enIssue,
@@ -9315,7 +9426,7 @@ var genAnswers=[], genFlashOpen={}, savedTopic=0;
 var STORE_KEY="daeVisualLectures.v1";
 function saveState(){
   try{ localStorage.setItem(STORE_KEY,JSON.stringify(
-    {lang:lang,mode:mode,screen:screen,topic:curTopic})); }catch(e){}
+    {lang:lang,mode:mode,projector:projectorMode,screen:screen,topic:curTopic})); }catch(e){}
 }
 function loadState(){
   try{
@@ -9323,6 +9434,7 @@ function loadState(){
     if(!s) return null;
     if(s.lang==="ur"||s.lang==="en") lang=s.lang;
     if(s.mode==="teacher"||s.mode==="student"){ mode=s.mode; notesHidden=(mode==="student"); }
+    projectorMode=(mode==="teacher"&&s.projector===true);
     if(s.topic>=1&&s.topic<=14){ curTopic=s.topic; savedTopic=s.topic; }
     return s;
   }catch(e){ return null; }
@@ -9581,7 +9693,7 @@ function renderGeneric(){
       d.field.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul></div></div>"+
     '<h3 style="margin:22px 0 4px;color:var(--orange)">'+esc(n.genQa)+'</h3><div class="exam-qa">'+
       d.qa.map(function(qa){
-        return "<details"+(mode==="teacher"?" open":"")+"><summary>"+esc(qa[0])+"</summary><p>"+esc(qa[1])+"</p></details>";
+        return "<details"+(mode==="teacher"&&!projectorMode?" open":"")+"><summary>"+esc(qa[0])+"</summary><p>"+esc(qa[1])+"</p></details>";
       }).join("")+"</div></section>";
   html+='<section class="gen-sec" id="genPractice"><div class="sec-head"><span class="sec-num">🃏</span><h2>'+
     esc(n.genFlash)+'</h2></div><div class="cards">'+
@@ -9886,6 +9998,10 @@ var MODE_UI={
   searchPh:"🔎 تلاش — کلچ، چار اسٹروک…",
   assistant:"🤖 DAE.AI",google:"🔎 Google",
   plan:"📋 منصوبہ",timer:"⏱️ ٹائمر",full:"⛶ فل",print:"🖨️ ہینڈ آؤٹ",
+  projectorOff:"📽️ پروجیکٹر موڈ: آف",projectorOn:"📽️ کلاس موڈ: آن",
+  projectorBadge:"📽️ پروجیکٹر / کلاس موڈ",privateBtn:"🔒 نجی · Private",
+  privateTitle:"🔒 استاد کے نجی اوزار — Private",classPlanTitle:"📽️ کلاس منصوبہ — Class Plan",
+  privateNote:"یہ حصہ صرف استاد کے لیے ہے۔ پروجیکٹر / کلاس موڈ آن کرتے ہی یہ سب طالب علموں سے چھپ جائے گا؛ صرف پڑھائی کا مواد اور DAE.AI Assistant نظر آئے گا۔",
   flash:"🃏 فلیش کارڈز",quiz:"✅ کوئز",examRev:"✍️ امتحانی دہرائی",
   drawerTitle:"👩‍🏫 استاد پینل — Teacher Panel",close:"✕ بند کریں",
   objectives:"🎯 سبق کے مقاصد",timeSplit:"🕐 وقت کی تقسیم (تجویز)",
@@ -9912,6 +10028,10 @@ var MODE_UI={
   searchPh:"🔎 Search — clutch, strokes…",
   assistant:"🤖 DAE.AI",google:"🔎 Google",
   plan:"📋 Plan",timer:"⏱️ Timer",full:"⛶ Full",print:"🖨️ Handout",
+  projectorOff:"📽️ Projector Mode: Off",projectorOn:"📽️ Class Mode: On",
+  projectorBadge:"📽️ Projector / Class Mode",privateBtn:"🔒 Private · نجی",
+  privateTitle:"🔒 Teacher Private Tools — نجی",classPlanTitle:"📽️ Class Plan — کلاس منصوبہ",
+  privateNote:"This section is for the teacher only. Turn Projector / Class Mode on and all of it hides from students; only teaching content and the DAE.AI Assistant stay visible.",
   flash:"🃏 Flashcards",quiz:"✅ Quiz",examRev:"✍️ Exam Revision",
   drawerTitle:"👩‍🏫 Teacher Panel — استاد پینل",close:"✕ Close",
   objectives:"🎯 Lesson objectives",timeSplit:"🕐 Suggested time split",
@@ -10510,7 +10630,7 @@ function updateTeacherContributionLinks(){
 }
 function renderTeacherContribution(){
   var box=$("teacherContrib"); if(!box) return;
-  box.hidden=mode!=="teacher";
+  box.hidden=mode!=="teacher"||projectorMode;
   if(box.hidden) return;
   var u=TC_UI[lang], selected=tcSelectedTopic();
   if(tcRenderedTopic!==curTopic){
@@ -10685,21 +10805,36 @@ function listHTML(items,ordered){
   return "<"+tag+">"+items.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</"+tag+">";
 }
 function renderTeacherDrawer(showHandout){
-  var m=MU(), d=teacherData();
-  $("teacherDrawerTitle").textContent=m.drawerTitle+" · "+N().topic+" "+curTopic;
+  var m=MU(), d=teacherData(), priv=!projectorMode;
+  $("teacherDrawerTitle").textContent=(priv?m.privateTitle:m.classPlanTitle)+
+    " · "+N().topic+" "+curTopic;
   $("teacherDrawerClose").textContent=m.close;
-  var html=timerHTML();
+  var html="";
+  if(priv){
+    html+='<p class="assistant-note">'+esc(m.privateNote)+'</p>'+
+      '<div class="private-nav">'+
+      '<button type="button" data-private-action="contribute">✍️ اصلاح / علم · Correction / Knowledge</button>'+
+      '<button type="button" data-private-action="feedback">💬 فیڈبیک · Feedback</button>'+
+      '<button type="button" data-private-action="updates">🗂️ اپڈیٹس / اصلاحات · Updates / Corrections Log</button>'+
+      '<button type="button" data-private-action="print">🖨️ ہینڈ آؤٹ · Handout</button>'+
+      '</div>';
+  }
+  html+=timerHTML();
   html+="<h3>"+esc(m.objectives)+"</h3>"+listHTML(d.objectives,false);
   html+="<h3>"+esc(m.timeSplit)+"</h3>"+listHTML(d.time,false);
   html+="<h3>"+esc(m.board)+"</h3>"+listHTML(d.board,true);
-  html+="<h3>"+esc(m.examQa)+"</h3>"+d.qa.map(function(qa){
-    return '<div class="qa-open"><b>'+esc(qa[0])+'</b><p>'+esc(qa[1])+'</p></div>';
-  }).join("");
-  html+="<h3>"+esc(m.mistakes)+"</h3>"+listHTML(d.mistakes,false);
+  if(priv){
+    html+="<h3>"+esc(m.examQa)+"</h3>"+d.qa.map(function(qa){
+      return '<div class="qa-open"><b>'+esc(qa[0])+'</b><p>'+esc(qa[1])+'</p></div>';
+    }).join("");
+    html+="<h3>"+esc(m.mistakes)+"</h3>"+listHTML(d.mistakes,false);
+  }
   html+="<h3>"+esc(m.discussion)+"</h3>"+listHTML(d.discussion,false);
-  html+="<h3>"+esc(m.handout)+'</h3><p class="assistant-note">'+esc(m.handoutNote)+"</p>"+
-    '<button type="button" class="btn btn-amber" data-mode-action="print">'+esc(m.print)+"</button>";
-  if(showHandout) html+='<p class="assistant-note" style="margin-top:10px">'+esc(m.handoutNote)+"</p>";
+  if(priv){
+    html+="<h3>"+esc(m.handout)+'</h3><p class="assistant-note">'+esc(m.handoutNote)+"</p>"+
+      '<button type="button" class="btn btn-amber" data-mode-action="print">'+esc(m.print)+"</button>";
+    if(showHandout) html+='<p class="assistant-note" style="margin-top:10px">'+esc(m.handoutNote)+"</p>";
+  }
   $("teacherDrawerBody").innerHTML=html;
   syncTimerUI();
 }
@@ -10724,6 +10859,7 @@ function buildHandout(){
     }).join("");
 }
 function printHandout(){
+  if(projectorMode) return; /* handout carries exam answers: private only */
   /* handout is print-clean; the teacher prints from the browser (Ctrl+P) */
   buildHandout();
   openTeacherDrawer(true);
@@ -10748,7 +10884,18 @@ function syncModeUI(){
   var m=MU(), teacher=mode==="teacher";
   document.body.classList.toggle("mode-teacher",teacher);
   document.body.classList.toggle("mode-student",!teacher);
-  $("modeBadge").textContent=teacher?m.badgeTeacher:m.badgeStudent;
+  document.body.classList.toggle("projector-mode",teacher&&projectorMode);
+  var pBtn=$("projectorBtn"), privBtn=$("privateBtn");
+  if(pBtn){
+    pBtn.hidden=!teacher;
+    pBtn.textContent=projectorMode?m.projectorOn:m.projectorOff;
+    pBtn.setAttribute("aria-pressed",projectorMode?"true":"false");
+  }
+  if(privBtn){
+    privBtn.hidden=!teacher||projectorMode;
+    privBtn.textContent=m.privateBtn;
+  }
+  $("modeBadge").textContent=teacher?(projectorMode?m.projectorBadge:m.badgeTeacher):m.badgeStudent;
   $("searchInput").placeholder=m.searchPh;
   $("searchInput").setAttribute("aria-label",m.searchPh);
   $("assistantBtn").innerHTML='<span class="assistant-logo-inline" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#daeRobot"></use></svg></span>DAE.AI Assistant';
@@ -10757,12 +10904,13 @@ function syncModeUI(){
   var google='<a class="mode-btn mode-google" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q='+
     encodeURIComponent(q)+'">'+esc(m.google)+'</a>';
   $("modeActions").innerHTML=teacher
-    ? '<button type="button" class="mode-btn" data-mode-action="plan">'+esc(m.plan)+'</button>'+
+    ? '<button type="button" class="mode-btn'+(projectorMode?' solid':'')+
+      '" data-mode-action="projector" aria-pressed="'+(projectorMode?"true":"false")+'">'+
+      esc(projectorMode?m.projectorOn:m.projectorOff)+'</button>'+
+      (projectorMode?""
+        : '<button type="button" class="mode-btn" data-mode-action="private">'+esc(m.privateBtn)+'</button>')+
       '<button type="button" class="mode-btn" data-mode-action="timer">'+esc(m.timer)+'</button>'+
-      '<button type="button" class="mode-btn" data-mode-action="full">'+esc(m.full)+'</button>'+
-      '<button type="button" class="mode-btn" data-mode-action="print">'+esc(m.print)+'</button>'+
-      '<button type="button" class="mode-btn" data-mode-action="contribute">'+
-      esc(lang==="ur"?"✍️ اصلاح / علم":"✍️ Correction / Knowledge")+'</button>'+google
+      '<button type="button" class="mode-btn" data-mode-action="full">'+esc(m.full)+'</button>'+google
     : '<button type="button" class="mode-btn" data-mode-action="flash">'+esc(m.flash)+'</button>'+
       '<button type="button" class="mode-btn" data-mode-action="quiz">'+esc(m.quiz)+'</button>'+
       '<button type="button" class="mode-btn" data-mode-action="exam">'+esc(m.examRev)+'</button>'+google;
@@ -10790,10 +10938,31 @@ document.addEventListener("click",function(e){
   }
   var chip=e.target.closest("[data-ask-chip]");
   if(chip){ askAssistant(chip.getAttribute("data-ask-chip")); return; }
+  var privAct=e.target.closest("[data-private-action]");
+  if(privAct){
+    var pa=privAct.getAttribute("data-private-action");
+    if(pa==="print"){ printHandout(); return; }
+    closeTeacherDrawer();
+    if(pa==="updates"){
+      showScreen("home");
+      setTimeout(function(){
+        $("updatesLog").scrollIntoView({behavior:"smooth",block:"start"});
+      },60);
+    }else{
+      if(screen!=="lesson") openTopic(curTopic);
+      renderTeacherContribution();
+      setTimeout(function(){
+        $(pa==="contribute"?"teacherContrib":"topicFeedback")
+          .scrollIntoView({behavior:"smooth",block:"start"});
+      },60);
+    }
+    return;
+  }
   var act=e.target.closest("[data-mode-action]");
   if(act){
     var a=act.getAttribute("data-mode-action");
-    if(a==="plan"||a==="timer") openTeacherDrawer(false);
+    if(a==="projector") toggleProjectorMode();
+    else if(a==="private"||a==="plan"||a==="timer") openTeacherDrawer(false);
     else if(a==="contribute"){
       renderTeacherContribution();
       $("teacherContrib").scrollIntoView({behavior:"smooth",block:"start"});
@@ -10845,6 +11014,17 @@ $("searchInput").addEventListener("focus",function(){
 $("searchInput").addEventListener("keydown",function(e){
   if(e.key==="Enter"&&this.value.trim()){ openAssistant(this.value); }
   if(e.key==="Escape") $("searchResults").hidden=true;
+});
+function toggleProjectorMode(){
+  if(mode!=="teacher") return;
+  projectorMode=!projectorMode;
+  if(projectorMode) closeTeacherDrawer();
+  renderAll();
+  saveState();
+}
+$("projectorBtn").addEventListener("click",toggleProjectorMode);
+$("privateBtn").addEventListener("click",function(){
+  if(mode==="teacher"&&!projectorMode) openTeacherDrawer(false);
 });
 $("assistantBtn").addEventListener("click",function(){
   openAssistant($("searchInput").value.trim()||null);
@@ -12430,7 +12610,7 @@ function flow(curve,color,count,size,speed,parent,part){
   /* X-ray stream: particles stay visible inside closed pipes/hoses,
      so the flow itself is what the student watches (Topic 8 style) */
   var mat=std(color,0.3,0,{transparent:true,opacity:0.92,depthTest:false,
-    emissive:color,emissiveIntensity:0.6});
+    emissive:color,emissiveIntensity:1.0});
   var dots=[];
   for(var i=0;i<count;i++){
     var d=sph(size,mat,0,0,0,g); d.castShadow=false; d.renderOrder=6;
@@ -12443,7 +12623,7 @@ function flow(curve,color,count,size,speed,parent,part){
       var u=(off+t*speed+i/dots.length)%1;
       var p=curve.getPointAt(u);
       dots[i].position.copy(p);
-      var s=0.75+0.45*Math.sin(u*Math.PI);
+      var s=(0.85+0.55*Math.sin(u*Math.PI))*(i%3===0?1.3:0.9);
       dots[i].scale.setScalar(s);
     }
   };
@@ -14947,13 +15127,13 @@ function buildIntake(){
     return f;
   }
   var flowFilter=airFlow([[-4.25,3.9,0.18],[-3.6,3.75,0.15],[-2.95,3.3,0.3],
-    [-2.7,2.9,0.55],[-2.1,2.86,0.4]],8,0.042,0.5,0);
+    [-2.7,2.9,0.55],[-2.1,2.86,0.4]],10,0.058,0.55,0);
   var flowDuct=airFlow([[-2.0,2.86,0.35],[-2.16,2.45,0.68],[-2.05,2.0,0.97],
     [-1.85,1.88,0.95],[-1.7,1.6,0.95],[-1.84,1.25,0.8],[-1.64,1.5,0.98],
     [-0.82,1.05,1.0],[0.0,1.55,0.98],[-0.14,2.4,0.97],[-0.28,3.35,0.95],
-    [0.05,3.53,0.92],[0.7,3.53,0.92]],16,0.042,0.34,1);
+    [0.05,3.53,0.92],[0.7,3.53,0.92]],18,0.058,0.4,1);
   var flowRunners=runnerCurves.map(function(c){
-    var f=flow(c,0x38bdf8,5,0.036,0.75,engG,2);
+    var f=flow(c,0x38bdf8,6,0.052,0.8,engG,2);
     f.group.traverse(function(o){
       if(o.isMesh){ o.material.depthTest=false; o.renderOrder=6; }
     });
@@ -14961,7 +15141,7 @@ function buildIntake(){
   });
   var flowCyls=xs.map(function(x){
     return airFlow([[1.6+x,2.5,0.62],[1.6+x,2.28,0.35],[1.6+x,2.05,0.2],
-      [1.6+x,1.8,0.12]],4,0.032,0.85,3);
+      [1.6+x,1.8,0.12]],5,0.048,0.9,3);
   });
 
   return {group:root,dist:9.4,lookY:1.95,az:0.44,
@@ -15573,7 +15753,7 @@ function buildCooling(){
   for(var rt=0;rt<5;rt++){
     var rx=2.35-0.78-0.3+rt*0.17;
     radFlows.push(flowChem(curveOf([[rx,2.72,0.14],[rx,1.82,0.16],
-      [rx,0.92,0.14]]),5,0.042,0.55,root,2,
+      [rx,0.92,0.14]]),6,0.052,0.6,root,2,
       [[0,0xff5a1a],[0.5,0xd8a03c],[1,0x1fae6b]],0.95));
   }
   /* air pulled through the core by the fan */
@@ -15669,14 +15849,19 @@ function buildLubrication(){
   var galleryG=grp(0,0,0,root);
   var mainGallery=tube([[-1.75,1.55,0.55],[-0.55,1.55,0.55],[0.65,1.55,0.55]],
     0.055,MAT.oil(),galleryG,30);
-  var galleryFlows=[flow(mainGallery.userData.curve,0xe8a33d,10,0.04,0.7,galleryG,3)];
+  var galleryFlows=[flowChem(curveOf([[0.65,1.55,0.55],[-0.55,1.55,0.55],
+      [-1.75,1.55,0.55]]),14,0.062,0.5,galleryG,3,
+      [[0,0xffd166,0xffb703,1.1],[0.6,0xf59e0b,0xd97706,1.0],
+       [1,0xff6a1f,0xea580c,1.1]],0.97)];
   xs.forEach(function(x){
     var up=tube([[-0.55+x,1.55,0.55],[-0.55+x,2.35,0.45],[-0.55+x,3.0,0.3]],
       0.04,MAT.oil(),galleryG,24);
-    galleryFlows.push(flow(up.userData.curve,0xe8a33d,5,0.032,0.8,galleryG,3));
+    galleryFlows.push(flowChem(up.userData.curve,7,0.052,0.65,galleryG,3,
+      [[0,0xffd166,0xffb703,1.1],[1,0xff5a1f,0xdc2626,1.15]],0.97));
     var down=tube([[-0.55+x,1.55,0.55],[-0.55+x,1.35,0.35],[-0.55+x,1.33,0.1]],
       0.04,MAT.oil(),galleryG,20);
-    galleryFlows.push(flow(down.userData.curve,0xe8a33d,4,0.032,0.8,galleryG,3));
+    galleryFlows.push(flowChem(down.userData.curve,6,0.052,0.65,galleryG,3,
+      [[0,0xffd166,0xffb703,1.1],[1,0xff3d00,0xdc2626,1.2]],0.97));
     var film=cyl(0.15,0.15,0.2,MAT.oil(),-0.55+x,1.33,0.05,galleryG,24);
     film.rotation.z=Math.PI/2; film.castShadow=false;
   });
@@ -15744,33 +15929,28 @@ function buildLubrication(){
   xs.forEach(function(x){
     var nozzle=cyl(0.03,0.045,0.16,MAT.brass(),x,0.4,0.32,blockG,12);
     nozzle.rotation.x=-0.35;
-    jetFlows.push(flow(curveOf([[-0.55+x,1.62,0.36],[-0.55+x,1.85,0.24],
-      [-0.55+x,2.02,0.1]]),0xffc766,5,0.03,1.15,root,3));
+    jetFlows.push(flowChem(curveOf([[-0.55+x,1.62,0.36],[-0.55+x,1.85,0.24],
+      [-0.55+x,2.02,0.1]]),6,0.05,0.9,root,3,
+      [[0,0xffd166,0xffb703,1.1],[1,0xff6a1f,0xea580c,1.15]],0.97));
     var film=cyl(0.135,0.135,0.24,std(0xe8a33d,0.15,0,{transparent:true,
       opacity:0.4,emissive:0x7a4a00,emissiveIntensity:0.7}),
       x,1.95,0.15,blockG,22);
     film.rotation.z=Math.PI/2; film.castShadow=false; camFilms.push(film);
   });
   var drainFlows=[
-    flow(curveOf([[0.5,3.25,0.35],[0.78,2.45,0.52],[0.62,1.4,0.45]]),
-      0xe8a33d,6,0.034,0.8,root,3),
-    flow(curveOf([[-1.62,3.2,0.3],[-1.85,2.25,0.48],[-1.62,1.35,0.42]]),
-      0xe8a33d,6,0.034,0.8,root,3)];
-  drainFlows.forEach(function(f){ f.group.traverse(function(o){
-    if(o.isMesh){ o.material.color.set(0xe8a33d);
-      o.material.emissive.set(0xe8a33d); } }); });
-  jetFlows.forEach(function(f){ f.group.traverse(function(o){
-    if(o.isMesh){ o.material.color.set(0xffc766);
-      o.material.emissive.set(0xe8a33d); } }); });
+    flowChem(curveOf([[0.5,3.25,0.35],[0.78,2.45,0.52],[0.62,1.4,0.45],
+        [0.3,0.72,0.4]]),9,0.055,0.55,root,3,
+      [[0,0xff3d00,0xdc2626,1.2],[1,0xff7a1f,0xea580c,1.1]],0.97),
+    flowChem(curveOf([[-1.62,3.2,0.3],[-1.85,2.25,0.48],[-1.62,1.35,0.42],
+        [-1.55,0.72,0.4]]),9,0.055,0.55,root,3,
+      [[0,0xff3d00,0xdc2626,1.2],[1,0xff7a1f,0xea580c,1.1]],0.97)];
   var filterGlass=mesh(new THREE.CylinderGeometry(0.348,0.348,0.82,30,1,
     true,-0.85,1.7),std(0xbfe3f2,0.08,0,{transparent:true,opacity:0.2,
     side:THREE.DoubleSide}),0,0,0,filterG);
   filterGlass.castShadow=false;
-  var flowFilterIn=flow(curveOf([[0.24,-0.32,0.22],[0.12,-0.05,0.24],
-    [0,0.3,0.2],[0,0.48,0.12]]),0xffc766,6,0.034,0.9,filterG,2);
-  flowFilterIn.group.traverse(function(o){
-    if(o.isMesh){ o.material.color.set(0xffc766);
-      o.material.emissive.set(0xe8a33d); } });
+  var flowFilterIn=flowChem(curveOf([[0.24,-0.32,0.22],[0.12,-0.05,0.24],
+      [0,0.3,0.2],[0,0.48,0.12]]),8,0.055,0.7,filterG,2,
+    [[0,0xff7a1f,0xea580c,1.1],[1,0xffd166,0xffb703,1.1]],0.97);
   label(sumpG,0.75,-0.42,0.65,"سمپ کے اندر: آئل + اسٹرینر","Inside Sump: Oil + Strainer",0);
   label(root,0,1.72,0.72,"آئل جیٹ — پسٹن کے نیچے","Oil Jets Under Pistons",3);
   label(root,0.95,2.7,0.65,"واپسی آئل سمپ میں","Oil Drains Back to Sump",3);
@@ -15787,9 +15967,19 @@ function buildLubrication(){
   label(galleryG,-0.55,1.95,0.65,"آئل گیلریاں","Oil Galleries",3);
   label(blockG,0,2.55,0.3,"کیم + راکر تک آئل","Oil to Cam + Rocker",3);
   label(root,0.68,2.18,0.62,"آئل پریشر سوئچ","Oil Pressure Switch",3);
-  var flowPickup=flow(pickup.userData.curve,0xe8a33d,6,0.04,0.8,root,1);
-  var flowPressure=flow(pressure.userData.curve,0xe8a33d,7,0.04,0.8,root,1);
-  var flowFilter=flow(filterOut.userData.curve,0xffc766,7,0.04,0.8,root,2);
+  /* full circuit: sump -> strainer -> pump -> filter -> galleries ->
+     bearings/cam -> drain back to sump; hot orange-red cools to gold */
+  var flowSump=flowChem(curveOf([[-1.55,0.66,0.4],[-0.7,0.52,0.44],
+      [0.2,0.54,0.38]]),10,0.06,0.45,root,0,
+    [[0,0xff5a1f,0xdc2626,1.15],[1,0xff8a1f,0xea580c,1.1]],0.97);
+  var flowPickup=flowChem(curveOf([[0.2,0.56,0.38],[0.55,0.95,0.42],
+      [0.95,1.12,0.46],[1.42,1.3,0.5]]),9,0.062,0.6,root,1,
+    [[0,0xff8a1f,0xea580c,1.1],[1,0xf59e0b,0xd97706,1.05]],0.97);
+  var flowPressure=flowChem(curveOf([[1.68,1.5,0.55],[1.9,1.62,0.55],
+      [2.15,1.8,0.55],[2.3,1.72,0.55]]),9,0.062,0.6,root,1,
+    [[0,0xf59e0b,0xd97706,1.05],[1,0xffb703,0xf59e0b,1.1]],0.97);
+  var flowFilter=flowChem(filterOut.userData.curve,10,0.062,0.55,root,2,
+    [[0,0xffd166,0xffb703,1.15],[1,0xf59e0b,0xd97706,1.05]],0.97);
   return {group:root,dist:8.4,lookY:1.85,az:0.55,
     focus:[new THREE.Vector3(-0.7,0.9,0.2),new THREE.Vector3(1.4,1.45,0.3),
            new THREE.Vector3(2.2,2.2,0.3),new THREE.Vector3(-0.4,2.1,0.2)],
@@ -15808,7 +15998,7 @@ function buildLubrication(){
         rods11[i].rotation.x=-Math.asin(pinZ/0.72);
       });
       galleryFlows.forEach(function(f){f(t);});
-      flowPickup(t); flowPressure(t); flowFilter(t); flowFilterIn(t);
+      flowSump(t); flowPickup(t); flowPressure(t); flowFilter(t); flowFilterIn(t);
       jetFlows.forEach(function(f){f(t);});
       drainFlows.forEach(function(f){f(t);});
       camFilms.forEach(function(f,i){ f.material.opacity=0.3+0.18*Math.sin(t*6+i*2); });
@@ -15944,7 +16134,7 @@ function buildFuel(){
   var bowlFuel=box(0.3,0.18,0.34,MAT.fuel(),0.42,-0.1,0.02,carbG);
   bowlFuel.castShadow=false;
   var carbJet=flow(curveOf([[0.42,0.02,0],[0.2,0.26,0],[0,0.34,0],
-    [0,0.58,0]]),0xffc766,6,0.03,1.0,carbG,2);
+    [0,0.58,0]]),0xffc766,7,0.045,1.05,carbG,2);
   carbJet.group.traverse(function(o){
     if(o.isMesh){ o.material.color.set(0xffc766);
       o.material.emissive.set(0xcc7a00); } });
@@ -15957,7 +16147,7 @@ function buildFuel(){
   tube([[0,0.22,0],[0.15,0.5,-0.2],[0.05,0.85,-0.45]],0.028,MAT.rubber(),regulator12,16);
   var returnLine=tube([[3.22,2.45,0.35],[2.2,2.1,-0.35],[0.6,1.95,-0.55],[-1.45,2.0,-0.3]],
     0.04,MAT.rubber(),lineG,40);
-  var flowReturn=flow(returnLine.userData.curve,0xe8a33d,7,0.032,0.7,lineG,1);
+  var flowReturn=flow(returnLine.userData.curve,0xe8a33d,9,0.05,0.75,lineG,1);
   [1.35,2.95].forEach(function(x){ bolt(x,2.74,0.35,railG,0.04); });
   label(railG,3.22,3.15,0.35,"پریشر ریگولیٹر","Pressure Regulator",2);
   reg(tankG,0,new THREE.Vector3(-0.45,0.3,0));
@@ -15973,8 +16163,8 @@ function buildFuel(){
   label(carbG,0,0.85,0.2,"کاربوریٹر","Carburetor",2);
   label(tankG,0.55,0.78,0.6,"فیول پمپ","Fuel Pump",0);
   label(headG,0,1.0,0.3,"سلنڈر میں مرکب","Mixture in Cylinder",3);
-  var flowLine=flow(fuelLine.userData.curve,0xe8a33d,8,0.035,0.8,lineG,1);
-  var flowLine2=flow(line2.userData.curve,0xe8a33d,8,0.035,0.8,lineG,1);
+  var flowLine=flow(fuelLine.userData.curve,0xffb703,10,0.055,0.85,lineG,1);
+  var flowLine2=flow(line2.userData.curve,0xffb703,10,0.055,0.85,lineG,1);
   return {group:root,dist:10.8,lookY:1.8,az:0.5,
     focus:[new THREE.Vector3(-2.3,1.6,0),new THREE.Vector3(-0.2,1.8,0.3),
            new THREE.Vector3(1.5,2.2,0),new THREE.Vector3(2.15,1.3,0)],
