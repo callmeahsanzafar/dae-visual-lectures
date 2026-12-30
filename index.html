@@ -11472,8 +11472,8 @@ catch(e){ try{ renderer=new THREE.WebGLRenderer({canvas:canvas}); }catch(e2){} }
 if(!renderer){ if(window.__daeModelFailed) window.__daeModelFailed("no-webgl"); return; }
 
 var scene=new THREE.Scene();
-scene.background=new THREE.Color(0x7fa8c0);
-scene.fog=new THREE.Fog(0x7fa8c0,24,54);
+scene.background=new THREE.Color(0x93aeb8);
+scene.fog=new THREE.Fog(0x93aeb8,26,58);
 var camera=new THREE.PerspectiveCamera(40,1.6,0.1,80);
 renderer.shadowMap.enabled=!softGL;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -11481,7 +11481,7 @@ if("outputColorSpace" in renderer) renderer.outputColorSpace=THREE.SRGBColorSpac
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.1;
 renderer.shadowMap.autoUpdate=true;
-scene.add(new THREE.HemisphereLight(0xeaf4ff,0x6b5d43,0.5));
+scene.add(new THREE.HemisphereLight(0xeaf4ff,0x6b5d43,0.68));
 var sun=new THREE.DirectionalLight(0xfff1d6,2.75);
 sun.position.set(5,8,4); sun.castShadow=true;
 sun.shadow.mapSize.set(1024,1024);
@@ -11788,11 +11788,13 @@ function pulley(r,mat,parent){
 /* flowing particles along a curve (air / coolant / oil / fuel / exhaust) */
 function flow(curve,color,count,size,speed,parent,part){
   var g=grp(0,0,0,parent);
-  var mat=std(color,0.3,0,{transparent:true,opacity:0.9,
-    emissive:color,emissiveIntensity:0.55});
+  /* X-ray stream: particles stay visible inside closed pipes/hoses,
+     so the flow itself is what the student watches (Topic 8 style) */
+  var mat=std(color,0.3,0,{transparent:true,opacity:0.92,depthTest:false,
+    emissive:color,emissiveIntensity:0.6});
   var dots=[];
   for(var i=0;i<count;i++){
-    var d=sph(size,mat,0,0,0,g); d.castShadow=false;
+    var d=sph(size,mat,0,0,0,g); d.castShadow=false; d.renderOrder=6;
     dots.push(d);
   }
   if(part!==undefined) reg(g,part,null);
@@ -11964,6 +11966,230 @@ function stand(parent,w,h){
   box(w+0.1,0.08,0.08,MAT.steelDark(),0,h-0.05,-0.28,g);
   return g;
 }
+/* ---------- workshop / lab environment (all topics) ----------
+   Persistent room around every model: block walls with windows,
+   shelving with spare parts, pegboard tools, two workbenches with
+   pistons/valves/gears/wrench/oil can, tyres, hanging lamps and
+   painted floor bay. Everything sits at the edges (benches |x|>=6,
+   shelves on the back wall, lamps overhead) so the model stays the
+   large unobstructed hero; walls are front-side only, so orbiting
+   behind the model never puts a wall between camera and model. */
+function buildWorkshop(){
+  var W=grp(0,0,0,scene);
+  var wallTex=canvasTex(512,256,function(g,w,h){
+    g.fillStyle="#b9c4c2"; g.fillRect(0,0,w,h);
+    g.strokeStyle="rgba(90,105,105,.45)"; g.lineWidth=2;
+    for(var y=0;y<=h;y+=32){ g.beginPath(); g.moveTo(0,y); g.lineTo(w,y); g.stroke(); }
+    for(var r=0;r<8;r++) for(var x=(r%2)*32;x<=w;x+=64){
+      g.beginPath(); g.moveTo(x,r*32); g.lineTo(x,r*32+32); g.stroke(); }
+    g.fillStyle="#2e6b7a"; g.fillRect(0,h-58,w,58);       /* painted dado */
+    g.fillStyle="#f59e0b"; g.fillRect(0,h-66,w,8);
+    for(var i=0;i<2600;i++){ var v=150+Math.random()*60|0;
+      g.fillStyle="rgba("+v+","+v+","+v+",.35)";
+      g.fillRect(Math.random()*w,Math.random()*(h-66),2,2); }
+  },6,1.6);
+  var wallMat=softGL?new THREE.MeshLambertMaterial({map:wallTex})
+    :new THREE.MeshStandardMaterial({map:wallTex,roughness:0.92,metalness:0.02});
+  var back=mesh(new THREE.PlaneGeometry(27,7.6),wallMat,0,3.8,-8,W);
+  var left=mesh(new THREE.PlaneGeometry(19,7.6),wallMat,-11,3.8,0,W);
+  left.rotation.y=Math.PI/2;
+  var right=mesh(new THREE.PlaneGeometry(19,7.6),wallMat,11,3.8,0,W);
+  right.rotation.y=-Math.PI/2;
+  /* windows high on the back wall */
+  var winMat=std(0xcfeaf7,0.15,0,{emissive:0x9fd4ee,emissiveIntensity:0.85});
+  [-5.6,5.6].forEach(function(x){
+    box(3.3,1.7,0.1,MAT.steelDark(),x,5.15,-7.94,W);
+    var pane=mesh(new THREE.PlaneGeometry(3.05,1.45),winMat,x,5.15,-7.88,W);
+    [-1.02,0,1.02].forEach(function(dx)
+      { box(0.07,1.45,0.05,MAT.steelDark(),x+dx,5.15,-7.86,W); });
+    box(3.05,0.07,0.05,MAT.steelDark(),x,5.15,-7.86,W);
+  });
+  var banner=namePlate(W,4.6,1.05,["DAE WORKSHOP","AD-133 · I.C. ENGINES"],
+    "#0e2a3a","#fcd34d");
+  banner.position.set(0,6.15,-7.9);
+  var clock=cyl(0.42,0.42,0.07,MAT.black(),0,4.55,-7.9,W,28);
+  clock.rotation.x=Math.PI/2;
+  var face=cyl(0.37,0.37,0.08,MAT.ceramic(),0,4.55,-7.9,W,28);
+  face.rotation.x=Math.PI/2;
+  box(0.045,0.28,0.03,MAT.black(),0,4.66,-7.84,W);
+  var hand=box(0.04,0.24,0.03,MAT.black(),0.08,4.5,-7.84,W);
+  hand.rotation.z=-1.1;
+  /* shelving units with spare parts, cans and boxes */
+  var shelfMat=std(0x2e6b7a,0.5,0.6), woodMat=std(0x9a6b42,0.8,0.05);
+  function shelfUnit(x){
+    var g=grp(x,0,-7.35,W);
+    [-1.55,1.55].forEach(function(dx){
+      box(0.12,3.7,0.75,shelfMat,dx,1.85,0,g);
+    });
+    [0.35,1.45,2.55,3.62].forEach(function(y){
+      box(3.25,0.09,0.8,woodMat,0,y,0,g);
+    });
+    var canCols=[0xb4232a,0x1d5fa8,0xf2b01e,0x2e7d46,0xe86a17,0x565e66];
+    for(var s=0;s<3;s++){
+      var y=[0.4,1.5,2.6][s];
+      for(var i=0;i<4;i++){
+        var px=-1.2+i*0.8+((s+i)%2)*0.14;
+        if((s*4+i)%3===2){
+          box(0.55,0.62,0.55,std(0xb08a5a,0.9,0),px,y+0.36,0,g);
+          box(0.57,0.1,0.57,std(0x8a6a44,0.9,0),px,y+0.62,0,g);
+        }else{
+          cyl(0.17,0.17,0.52,std(canCols[(s*4+i)%6],0.45,0.5),
+            px,y+0.31,0,g,16);
+          cyl(0.09,0.12,0.14,MAT.black(),px,y+0.64,0,g,12);
+        }
+      }
+    }
+    var sparePiston=pistonUnit(g,0.24);
+    sparePiston.position.set(-1.05,3.86,0);
+    var spareGear=gear(0.3,0.1,12,MAT.steelDark(),g);
+    spareGear.position.set(0.1,3.98,0);
+    var spareFilter=oilFilter(g,0x1d5fa8);
+    spareFilter.position.set(1.05,3.9,0);
+    return g;
+  }
+  shelfUnit(-6.9); shelfUnit(6.9);
+  /* pegboard with hanging tools (centre-left of back wall) */
+  var peg=grp(-3.1,2.75,-7.9,W);
+  box(3.1,2.1,0.07,std(0x7a5a3c,0.85,0.05),0,0,0,peg);
+  for(var hx=-1.35;hx<=1.36;hx+=0.27)
+    for(var hy=-0.9;hy<=0.91;hy+=0.27)
+      cyl(0.016,0.016,0.03,MAT.black(),hx,hy,0.045,peg,6)
+        .rotation.x=Math.PI/2;
+  function wrench(parent,x,y,s,rot){
+    var g=grp(x,y,0,parent); g.rotation.z=rot||0; g.scale.setScalar(s||1);
+    box(0.09,0.62,0.045,MAT.steel(),0,-0.1,0,g);
+    var jaw=tor(0.13,0.05,MAT.steel(),0,0.3,0,g,4.4);
+    jaw.rotation.z=2.2;
+    var ring=tor(0.1,0.04,MAT.steel(),0,-0.46,0,g);
+    return g;
+  }
+  wrench(peg,-1.15,0.25,1,0.12); wrench(peg,-0.62,0.2,0.82,-0.1);
+  wrench(peg,-0.15,0.28,1.1,0.05);
+  [0.45,0.85,1.25].forEach(function(x,i){
+    cyl(0.045,0.055,0.34,std([0xb4232a,0xf2b01e,0x1d5fa8][i],0.5,0.2),
+      x,0.42,0.06,peg,12);
+    cyl(0.018,0.018,0.42,MAT.steel(),x,-0.02,0.06,peg,8);
+  });
+  var pegGear=gear(0.26,0.07,11,MAT.brass(),peg);
+  pegGear.position.set(0.75,-0.62,0.08);
+  var pegValve=valveUnit(peg,MAT.steel());
+  pegValve.position.set(-0.75,-0.95,0.1); pegValve.scale.setScalar(0.9);
+  var pegPlug=sparkPlug(peg,1.5);
+  pegPlug.position.set(-1.25,-0.62,0.1); pegPlug.rotation.z=0.4;
+  /* safety poster + extinguisher + first-aid box */
+  var poster=namePlate(W,1.7,0.95,["SAFETY FIRST","آلات احتیاط سے"],
+    "#8c1d12","#ffe1d6");
+  poster.position.set(3.2,3.1,-7.9);
+  var ext=grp(4.55,0,-7.45,W);
+  cyl(0.17,0.17,0.72,MAT.red(),0,0.42,0,ext,18);
+  cyl(0.05,0.08,0.16,MAT.brass(),0,0.85,0,ext,10);
+  tube([[0,0.9,0],[0.24,0.78,0.08],[0.26,0.5,0.1]],0.03,MAT.rubber(),ext,12);
+  box(0.62,0.5,0.2,MAT.ceramic(),4.55,2.5,-7.85,W);
+  box(0.34,0.11,0.03,MAT.red(),4.55,2.5,-7.73,W);
+  box(0.11,0.34,0.03,MAT.red(),4.55,2.5,-7.73,W);
+  /* workbenches with spare parts lying on top */
+  function bench(x,z,rot,flip){
+    var g=grp(x,0,z,W); g.rotation.y=rot;
+    box(3.1,0.13,1.15,woodMat,0,1.04,0,g);
+    box(3.1,0.08,1.0,MAT.steelDark(),0,0.32,0,g);
+    [-1.42,1.42].forEach(function(dx){
+      [-0.45,0.45].forEach(function(dz)
+        { box(0.11,1.0,0.11,shelfMat,dx,0.5,dz,g); });
+    });
+    box(0.9,0.5,0.9,std(0x46525c,0.55,0.5),flip*1.0,0.72,0,g);
+    [-0.14,0.02,0.18].forEach(function(dy){
+      box(0.78,0.03,0.04,MAT.steel(),flip*1.0,0.72+dy,0.47,g);
+    });
+    /* bench vice */
+    var vice=grp(-flip*1.25,1.1,0.32,g);
+    box(0.42,0.14,0.3,MAT.castBlue(),0,0.07,0,vice);
+    box(0.1,0.3,0.3,MAT.castBlue(),-0.16,0.28,0,vice);
+    box(0.1,0.3,0.3,MAT.castBlue(),0.14,0.28,0,vice);
+    var screw=cyl(0.035,0.035,0.5,MAT.steel(),0.3,0.2,0,vice,10);
+    screw.rotation.z=Math.PI/2;
+    /* parts on the bench top */
+    var p1=pistonUnit(g,0.21); p1.position.set(-0.55,1.28,-0.18);
+    var p2=pistonUnit(g,0.21); p2.position.set(-0.05,1.28,0.22);
+    p2.rotation.z=0.5;
+    var bg=gear(0.27,0.09,12,MAT.steel(),g);
+    bg.position.set(0.55,1.16,-0.2); bg.rotation.x=Math.PI/2;
+    var bg2=gear(0.19,0.08,10,MAT.brass(),g);
+    bg2.position.set(0.95,1.15,0.25); bg2.rotation.x=Math.PI/2;
+    [-0.25,0.05].forEach(function(dx,i){
+      var v=valveUnit(g,MAT.steel());
+      v.position.set(dx,1.16,-0.38); v.rotation.z=Math.PI/2-0.15*i;
+      v.scale.setScalar(0.85);
+    });
+    var bw=wrench(g,0.25,1.14,0.95,1.25); bw.rotation.x=-Math.PI/2;
+    /* oil can + toolbox + spark plugs */
+    var can=grp(1.28,1.1,-0.3,g);
+    cyl(0.15,0.17,0.42,std(0x2e7d46,0.45,0.5),0,0.21,0,can,16);
+    var spout=cyl(0.02,0.05,0.34,MAT.brass(),0.1,0.52,0,can,10);
+    spout.rotation.z=-0.5;
+    var tb=grp(-1.05,1.1,-0.28,g);
+    box(0.72,0.34,0.34,MAT.red(),0,0.17,0,tb);
+    box(0.74,0.08,0.36,MAT.black(),0,0.36,0,tb);
+    var handle=tor(0.17,0.03,MAT.steelDark(),0,0.44,0,tb,Math.PI);
+    for(var sp=0;sp<3;sp++){
+      var plug=sparkPlug(g,1.1);
+      plug.position.set(0.72+sp*0.2,1.16,0.42);
+      plug.rotation.x=Math.PI/2;
+    }
+    /* crate + battery under / beside the bench */
+    box(0.8,0.55,0.7,std(0xb08a5a,0.9,0),-flip*0.9,0.62,0,g);
+    var bat=battery(g); bat.position.set(flip*1.75,0.32,0.55);
+    bat.rotation.y=0.4;
+    return g;
+  }
+  bench(-6.4,-3.3,0.5,1);
+  bench(6.6,-3.1,-0.45,-1);
+  /* tyre stack + oil barrel at the sides */
+  var tyres=grp(7.9,0,-0.7,W);
+  for(var ty=0;ty<3;ty++){
+    var tyre=tor(0.52,0.21,std(0x1d2023,0.9,0.05,{bumpMap:treadTex,
+      bumpScale:0.3}),0,0.23+ty*0.42,0,tyres);
+    tyre.rotation.x=Math.PI/2;
+    var rimC=cyl(0.34,0.34,0.1,MAT.aluDark(),0,0.23+ty*0.42,0,tyres,20);
+  }
+  var barrel=grp(-8.1,0,-0.9,W);
+  cyl(0.44,0.44,1.15,std(0x1d5fa8,0.5,0.5),0,0.58,0,barrel,22);
+  [0.25,0.6,0.95].forEach(function(y){
+    var rib=tor(0.45,0.025,MAT.steelDark(),0,y,0,barrel);
+    rib.rotation.x=Math.PI/2;
+  });
+  var barrel2=grp(-7.15,0,-1.75,W);
+  cyl(0.44,0.44,1.15,std(0x8c2f26,0.55,0.5),0,0.58,0,barrel2,22);
+  /* ceiling beams + hanging workshop lamps */
+  [-4.5,-1,2.5].forEach(function(z){
+    box(22,0.28,0.34,MAT.steelDark(),0,7.15,z,W);
+  });
+  var bulbMat=std(0xfff3cf,0.3,0,{emissive:0xffd98a,emissiveIntensity:1.6});
+  [-4,0,4].forEach(function(x){
+    cyl(0.02,0.02,1.1,MAT.black(),x,6.55,-1,W,8);
+    var shade=cyl(0.12,0.46,0.42,std(0x2e6b7a,0.4,0.7,
+      {side:THREE.DoubleSide}),x,5.85,-1,W,22);
+    sph(0.13,bulbMat,x,5.68,-1,W);
+  });
+  /* painted floor bay + drain + oil stains */
+  var lineMat=std(0xf59e0b,0.8,0);
+  [[0,-3.4,11.4,0.14],[0,3.4,11.4,0.14]].forEach(function(p){
+    box(p[2],0.015,p[3],lineMat,p[0],0.012,p[1],W);
+  });
+  [[-5.7,0],[5.7,0]].forEach(function(p){
+    box(0.14,0.015,6.9,lineMat,p[0],0.012,p[1],W);
+  });
+  var drain=cyl(0.34,0.34,0.02,MAT.steelDark(),4.6,0.012,2.6,W,24);
+  [[-3.6,2.4,0.7],[3.9,-2.5,0.55],[-5.2,-1.8,0.45]].forEach(function(p){
+    var stain=mesh(new THREE.CircleGeometry(p[2],24),
+      std(0x22282c,0.35,0.1,{transparent:true,opacity:0.5}),
+      p[0],0.014,p[1],W);
+    stain.rotation.x=-Math.PI/2;
+  });
+  /* environment never casts shadows (mobile performance) */
+  W.traverse(function(o){ if(o.isMesh) o.castShadow=false; });
+  return W;
+}
+buildWorkshop();
 /* detailed cutaway inline-4 engine; returns animated refs.
    Local origin at crankshaft centre height; caller positions group. */
 function inlineEngine(parent,opts){
@@ -13815,10 +14041,11 @@ function flowChem(curve,count,size,speed,parent,part,stops,opacity){
   var g=grp(0,0,0,parent);
   var cols=stops.map(function(s){ return {u:s[0],c:new THREE.Color(s[1])}; });
   var dots=[];
+  var baseOpacity=opacity||0.92;
   for(var i=0;i<count;i++){
-    var m=std(0xffffff,0.35,0,{transparent:true,opacity:opacity||0.92,
-      emissive:0xffffff,emissiveIntensity:0.35});
-    var d=sph(size,m,0,0,0,g); d.castShadow=false;
+    var m=std(0xffffff,0.35,0,{transparent:true,opacity:baseOpacity,
+      depthTest:false,emissive:0xffffff,emissiveIntensity:0.5});
+    var d=sph(size,m,0,0,0,g); d.castShadow=false; d.renderOrder=6;
     dots.push(d);
   }
   if(part!==undefined) reg(g,part,null);
@@ -13827,6 +14054,11 @@ function flowChem(curve,count,size,speed,parent,part,stops,opacity){
     for(var i=0;i<dots.length;i++){
       var u=(t*speed+i/dots.length)%1;
       dots[i].position.copy(curve.getPointAt(u));
+      /* slight swirl so the stream reads as moving gas/fluid, not beads */
+      dots[i].position.y+=Math.sin(u*46+i*2.4)*0.022;
+      dots[i].position.z+=Math.cos(u*38+i*1.7)*0.022;
+      dots[i].material.opacity=baseOpacity*
+        Math.max(0.15,Math.min(1,Math.min(u,1-u)/0.035));
       var a=cols[0],b=cols[cols.length-1];
       for(var k=0;k<cols.length-1;k++){
         if(u>=cols[k].u&&u<=cols[k+1].u){ a=cols[k]; b=cols[k+1]; break; }
@@ -14066,7 +14298,7 @@ function buildExhaust(){
   var dirtyPlate=namePlate(root,1.25,0.4,["CO · HC · NOx","DIRTY GAS"],
     "#5b2113","#ffd9c2");
   dirtyPlate.position.set(-0.62,2.32,0.55); dirtyPlate.rotation.y=0.18;
-  var cleanPlate=namePlate(root,1.35,0.4,["CO2 · H2O · N2","CLEANER GAS"],
+  var cleanPlate=namePlate(root,1.5,0.4,["CO2 · H2O · N2 · O2","CLEANER GAS"],
     "#0d4d33","#c9f5dd");
   cleanPlate.position.set(3.85,2.32,0.55); cleanPlate.rotation.y=-0.15;
   label(root,-3.05,3.5,0.1,"مکمل انجن","Complete Engine",0);
@@ -14076,50 +14308,70 @@ function buildExhaust(){
   label(catG,0,0.88,0.25,"کیٹالیٹک کنورٹر (کٹا ہوا)","Catalytic Converter (Cutaway)",1);
   label(catG,0,-0.72,0.45,"اندر: شہد کے چھتے جیسی جالی","Inside: Honeycomb Substrate",1);
   label(root,-0.45,1.68,0.6,"گندی گیسیں CO·HC·NOx","Dirty: CO · HC · NOx",1);
-  label(root,3.95,1.68,0.6,"صاف گیسیں CO2·H2O·N2","Cleaner: CO2 · H2O · N2",3);
+  label(root,3.95,1.68,0.6,"صاف گیسیں CO2·H2O·N2·O2","Cleaner: CO2 · H2O · N2 · O2",3);
+  label(root,5.35,1.85,0.5,"سائلنسر سے پانی + صاف گیس",
+    "Silencer Out: Water + Clean Gas",3);
   label(resG,0,0.62,0.3,"ریزونیٹر (کٹا ہوا)","Resonator (Cutaway)",2);
   label(mufflerG,0,0.85,0.25,"مفلر / سائلنسر (کٹا ہوا)","Muffler (Cutaway)",2);
   label(mufflerG,0,-0.72,0.45,"اندر: خانے + سوراخ دار پائپ","Inside: Baffles + Perforated Tubes",2);
   label(midG,4.72,1.62,0.3,"ٹیل پائپ","Tail Pipe",3);
 
-  /* ===== gas particles: dirty -> glowing -> clean ===== */
+  /* ===== gas particles: dirty -> glowing -> clean =====
+     Dark smoke is born in each cylinder, rushes down its manifold
+     runner, through downpipe/flex, glows clean inside the converter,
+     then resonator -> muffler -> out of the tail pipe. The stream is
+     X-ray visible (depthTest off in flowChem) so it never looks stuck
+     inside the closed pipes. */
   var runnerFlows=E.xs.map(function(x){
     var wx=-3.05+x*0.74;
-    return flowChem(curveOf([[wx,2.24,-0.3],[wx,1.85,-0.05],
+    return flowChem(curveOf([[wx,2.42,-0.42],[wx,2.1,-0.18],[wx,1.85,-0.05],
       [-2.45,1.5,-0.08],[-1.85,1.24,-0.16],[-1.52,1.14,-0.22]]),
-      5,0.045,0.55,root,0,[[0,0x4a3220],[1,0x2e2015]],0.95);
+      8,0.058,0.85,root,0,[[0,0x8a5a33],[0.4,0x5f3d22],[1,0x3d2817]],0.96);
   });
   var gasFlow=flowChem(curveOf([
       [-1.52,1.14,-0.22],[-1.1,1.04,0.02],[-0.82,1.02,0.06],
       [-0.3,1.02,0.08],[0.08,1.02,0.08],[0.55,1.02,0.08],[1.02,1.02,0.08],
       [1.58,1.02,0.08],[2.08,1.02,0.08],[2.72,1.03,0.08],[3.42,1.05,0.08],
-      [4.16,1.05,0.08],[4.68,1.1,0.08],[4.95,1.14,0.08]]),
-    30,0.058,0.14,root,1,
-    [[0,0x33241a],[0.27,0x33241a],[0.35,0xff7a1a],[0.43,0xffc46b],
-     [0.52,0x9fd8e8],[1,0xe8f4f8]],0.95);
-  gasFlow.group.traverse(function(o){
-    if(o.isMesh) o.renderOrder=5;
-  });
-  /* clean vapour puffs at the tail pipe */
+      [4.16,1.05,0.08],[4.68,1.1,0.08],[4.98,1.14,0.08]]),
+    46,0.072,0.24,root,1,
+    [[0,0x4a3018],[0.2,0x3d2817],[0.3,0x7a3c14],[0.36,0xff7a1a],
+     [0.44,0xffc46b],[0.54,0x9fd8e8],[1,0xe8f4f8]],0.96);
+  /* clean vapour plume puffing out of the tail pipe, expanding + fading */
   var puffs=[];
-  for(var p=0;p<7;p++){
-    var puff=sph(0.12,std(0xe8f4f8,0.9,0,{transparent:true,opacity:0.4}),
+  for(var p=0;p<11;p++){
+    var puff=sph(0.13,std(0xe8f4f8,0.9,0,{transparent:true,opacity:0.45,
+      depthTest:false,emissive:0x9fc3d4,emissiveIntensity:0.25}),
       0,0,0,root);
-    puff.castShadow=false; puff.userData.part=-1; puffs.push(puff);
+    puff.castShadow=false; puff.renderOrder=6;
+    puff.userData.part=-1; puffs.push(puff);
+  }
+  /* water droplets (H2O) spitting/dripping from the silencer tip */
+  var drops=[];
+  for(var dp=0;dp<9;dp++){
+    var drop=sph(0.045,std(0x38bdf8,0.15,0,{transparent:true,opacity:0.9,
+      depthTest:false,emissive:0x0284c7,emissiveIntensity:0.7}),
+      0,0,0,root);
+    drop.castShadow=false; drop.renderOrder=7;
+    drop.userData.part=-1; drops.push(drop);
   }
   return {group:root,dist:11.2,lookY:1.6,az:0.4,
     stepViews:[
       {look:new THREE.Vector3(-2.25,1.9,0),dist:10.4,az:0.42,polar:1.08},
       {look:new THREE.Vector3(0.3,1.3,0.1),dist:7.6,az:0.5,polar:1.1},
       {look:new THREE.Vector3(2.8,1.3,0.05),dist:8.6,az:0.45,polar:1.1},
-      {look:new THREE.Vector3(0.1,1.55,0),dist:12.0,az:0.4,polar:1.08}],
+      {look:new THREE.Vector3(2.4,1.45,0),dist:10.2,az:0.4,polar:1.08}],
     focus:[new THREE.Vector3(-2.9,2.0,0),new THREE.Vector3(0.55,1.2,0),
            new THREE.Vector3(3.2,1.25,0),new THREE.Vector3(4.2,1.25,0)],
     tick:function(t,dt,state){
       tickInline(E,t*2.4);
       E.group.position.y=1.28+Math.sin(t*21)*0.004;
-      runnerFlows.forEach(function(f){ f(t); });
-      gasFlow(t);
+      /* exhaust pulses with the firing rhythm: the stream surges on
+         each power stroke instead of sliding at one flat speed */
+      var pulse=t+0.055*Math.sin(t*9.6);
+      runnerFlows.forEach(function(f,i){
+        f(t+0.05*Math.sin(t*9.6-i*Math.PI/2));
+      });
+      gasFlow(pulse);
       glowCore.material.opacity=0.13+0.07*Math.sin(t*5.2);
       glowCore.material.emissiveIntensity=1.2+0.6*Math.sin(t*5.2);
       soundRings.forEach(function(ring,i){
@@ -14129,10 +14381,18 @@ function buildExhaust(){
         ring.material.opacity=0.55*(1-u);
       });
       puffs.forEach(function(puff,i){
-        var u=(t*0.5+i/puffs.length)%1;
-        puff.position.set(5.0+u*1.4,1.15+u*0.6,0.08+Math.sin(u*5+i)*0.08);
-        puff.scale.setScalar(0.55+u*2.1);
-        puff.material.opacity=0.4*(1-u);
+        var u=(pulse*0.62+i/puffs.length)%1;
+        puff.position.set(5.02+u*1.7,1.16+u*0.75,
+          0.08+Math.sin(u*5+i*1.3)*0.1);
+        puff.scale.setScalar(0.5+u*2.6);
+        puff.material.opacity=0.5*Math.sin(Math.min(1,u*3)*Math.PI/2)*(1-u);
+      });
+      drops.forEach(function(drop,i){
+        var u=(pulse*0.9+i/drops.length)%1;
+        drop.position.set(5.0+u*0.85,1.12+u*0.22-u*u*0.85,
+          0.08+Math.sin(i*2.7)*0.05);
+        drop.scale.set(0.8,1.25,0.8);
+        drop.material.opacity=0.9*(1-u*u);
       });
     }};
 }
