@@ -269,7 +269,7 @@ html[dir="ltr"] .audio-bar{padding:8px 18px 8px 10px}
   background:repeating-linear-gradient(90deg,var(--muted) 0 2px,transparent 2px 34px),
              repeating-linear-gradient(90deg,var(--muted) 0 2px,transparent 2px 170px);
   background-size:100% 7px,100% 14px; background-repeat:no-repeat}
-.engine-card{transition:transform .18s ease-out; transform-style:preserve-3d; will-change:transform; touch-action:pan-y}
+.engine-card{touch-action:pan-y}
 .engine-head .gear{width:34px; height:34px; flex:none; animation:gearspin 9s linear infinite}
 body.lite .gear{animation:none}
 @keyframes gearspin{to{transform:rotate(360deg)}}
@@ -299,11 +299,7 @@ html[dir="ltr"] .rpm-note{line-height:1.5}
   html[dir="rtl"] .rpm-title,html[dir="rtl"] .rpm-note{text-align:center}
 }
 .drag-hint{font-size:.82rem; color:#9fc3d4; margin:0; padding:0 18px}
-.tilt{transition:transform .18s ease,box-shadow .18s ease}
-@media(hover:hover){
-  body:not(.lite) .tilt:hover{transform:perspective(800px) rotateX(2.5deg) translateY(-4px);
-    box-shadow:7px 10px 0 rgba(16,34,46,.8)}
-}
+/* panels stay flat: no 3D tilt/parallax on any container */
 .tl-stop{box-shadow:3px 4px 0 rgba(16,34,46,.85),inset 0 2px 0 rgba(255,255,255,.65)}
 .tl-stop[aria-pressed="true"]{box-shadow:0 8px 14px rgba(16,34,46,.35),inset 0 2px 0 rgba(255,255,255,.25)}
 .sec-num{box-shadow:3px 3px 0 rgba(234,88,12,.85)}
@@ -7982,22 +7978,12 @@ for(var pi=0;pi<pills.length;pi++)(function(pill){
 })(pills[pi]);
 $("liteBtn").addEventListener("click",function(){
   lite=!lite;
-  if(lite) resetTilt();
   updateEngineLabels();
 });
 
-/* drag / hover tilt on the hero engine card (selected 3D touch) */
-var engineCard=$("engineCard"), tiltActive=false;
-function resetTilt(){ engineCard.style.transform=""; }
-engineCard.addEventListener("pointermove",function(e){
-  if(lite||reduced) return;
-  var r=engineCard.getBoundingClientRect();
-  var x=(e.clientX-r.left)/r.width-0.5, y=(e.clientY-r.top)/r.height-0.5;
-  engineCard.style.transform="perspective(900px) rotateY("+(x*10).toFixed(2)+"deg) rotateX("+(-y*8).toFixed(2)+"deg)";
-  tiltActive=true;
-});
-engineCard.addEventListener("pointerleave",function(){ tiltActive=false; resetTilt(); });
-engineCard.addEventListener("pointerup",function(){ tiltActive=false; resetTilt(); });
+/* The animation panel stays flat and still: no hover/drag tilt.
+   Only the student's own drag / zoom / pan inside the stage moves
+   the 3D camera; there is no automatic sway or drift. */
 
 function roundRect(x,y,w,h,r){
   ctx.beginPath();
@@ -11124,7 +11110,6 @@ var azimuth=0.85, azimuthTarget=0.85, polar=1.12, polarTarget=1.12;
 var dist=5.2, distTarget=5.2;
 var lookTarget=new THREE.Vector3(0,0.65,0), lookCurrent=lookTarget.clone();
 var dragging=false, lastX=0, lastY=0, userHold=0, userCam=false;
-var swayAmp=0, swayPhase=0;
 function resetView(){
   if(!curCar) return;
   userCam=false; userHold=performance.now()+4000;
@@ -11367,17 +11352,14 @@ function frame(ts){
   curCar.group.position.y=playingNow?Math.abs(Math.sin(tAcc*7))*curCar.bob:0;
   curCar.group.rotation.z=playingNow?Math.sin(tAcc*7)*curCar.bob*0.35:0;
   if(curCar.sway) curCar.sway.rotation.y=Math.sin(tAcc*0.7)*0.05;
-  swayPhase+=dt*0.16;
-  var swayOn=(!dragging&&!reduced&&performance.now()>userHold&&!userCam)
-    ?0.55:0;
-  swayAmp+=(swayOn-swayAmp)*Math.min(1,dt*1.2);
+  /* no idle camera sway: the view stays where the student leaves it */
   var dAz=Math.atan2(Math.sin(azimuthTarget-azimuth),
                      Math.cos(azimuthTarget-azimuth));
   azimuth+=dAz*Math.min(1,dt*3);
   polar+=(polarTarget-polar)*Math.min(1,dt*5);
   dist+=(distTarget-dist)*Math.min(1,dt*4);
   lookCurrent.lerp(lookTarget,Math.min(1,dt*4));
-  var azEff=azimuth+Math.sin(swayPhase)*swayAmp, sp=Math.sin(polar);
+  var azEff=azimuth, sp=Math.sin(polar);
   camera.position.set(lookCurrent.x+Math.cos(azEff)*sp*dist,
                       lookCurrent.y+Math.cos(polar)*dist,
                       lookCurrent.z+Math.sin(azEff)*sp*dist);
@@ -14039,7 +14021,9 @@ function buildIntake(){
    hot -> cool coolant): stops = [[u,hex],...] sorted by u */
 function flowChem(curve,count,size,speed,parent,part,stops,opacity){
   var g=grp(0,0,0,parent);
-  var cols=stops.map(function(s){ return {u:s[0],c:new THREE.Color(s[1])}; });
+  var cols=stops.map(function(s){ return {u:s[0],c:new THREE.Color(s[1]),
+    e:new THREE.Color(s[2]!==undefined?s[2]:s[1]),
+    ei:(s[3]!==undefined?s[3]:0.5)}; });
   var dots=[];
   var baseOpacity=opacity||0.92;
   for(var i=0;i<count;i++){
@@ -14049,7 +14033,7 @@ function flowChem(curve,count,size,speed,parent,part,stops,opacity){
     dots.push(d);
   }
   if(part!==undefined) reg(g,part,null);
-  var tmp=new THREE.Color();
+  var tmp=new THREE.Color(), tmpE=new THREE.Color();
   var fn=function(t){
     for(var i=0;i<dots.length;i++){
       var u=(t*speed+i/dots.length)%1;
@@ -14066,7 +14050,9 @@ function flowChem(curve,count,size,speed,parent,part,stops,opacity){
       var f=(b.u>a.u)?(u-a.u)/(b.u-a.u):0;
       tmp.copy(a.c).lerp(b.c,Math.max(0,Math.min(1,f)));
       dots[i].material.color.copy(tmp);
-      dots[i].material.emissive.copy(tmp);
+      tmpE.copy(a.e).lerp(b.e,Math.max(0,Math.min(1,f)));
+      dots[i].material.emissive.copy(tmpE);
+      dots[i].material.emissiveIntensity=a.ei+(b.ei-a.ei)*Math.max(0,Math.min(1,f));
       dots[i].scale.setScalar(0.8+0.5*Math.sin(u*Math.PI));
     }
   };
@@ -14326,21 +14312,25 @@ function buildExhaust(){
     var wx=-3.05+x*0.74;
     return flowChem(curveOf([[wx,2.42,-0.42],[wx,2.1,-0.18],[wx,1.85,-0.05],
       [-2.45,1.5,-0.08],[-1.85,1.24,-0.16],[-1.52,1.14,-0.22]]),
-      8,0.058,0.85,root,0,[[0,0x8a5a33],[0.4,0x5f3d22],[1,0x3d2817]],0.96);
+      9,0.068,0.85,root,0,[[0,0x160a06,0xcc2200,0.42],
+        [0.5,0x100705,0xb01c00,0.36],[1,0x0c0503,0x961800,0.32]],0.97);
   });
   var gasFlow=flowChem(curveOf([
       [-1.52,1.14,-0.22],[-1.1,1.04,0.02],[-0.82,1.02,0.06],
       [-0.3,1.02,0.08],[0.08,1.02,0.08],[0.55,1.02,0.08],[1.02,1.02,0.08],
       [1.58,1.02,0.08],[2.08,1.02,0.08],[2.72,1.03,0.08],[3.42,1.05,0.08],
       [4.16,1.05,0.08],[4.68,1.1,0.08],[4.98,1.14,0.08]]),
-    46,0.072,0.24,root,1,
-    [[0,0x4a3018],[0.2,0x3d2817],[0.3,0x7a3c14],[0.36,0xff7a1a],
-     [0.44,0xffc46b],[0.54,0x9fd8e8],[1,0xe8f4f8]],0.96);
+    52,0.088,0.24,root,1,
+    [[0,0x120705,0xb01c00,0.38],[0.17,0x120705,0xb01c00,0.38],
+     [0.23,0x571f08,0xff4400,1.0],[0.29,0xff6a00,0xff7a1a,1.35],
+     [0.35,0xffa02e,0xffb347,1.25],[0.41,0xffd9a0,0xffc46b,0.8],
+     [0.47,0xbfe8f2,0x9fd8e8,0.55],[0.6,0xe2f4fa,0xcfeef8,0.5],
+     [1,0xf2fafc,0xdff3fa,0.45]],0.97);
   /* clean vapour plume puffing out of the tail pipe, expanding + fading */
   var puffs=[];
   for(var p=0;p<11;p++){
-    var puff=sph(0.13,std(0xe8f4f8,0.9,0,{transparent:true,opacity:0.45,
-      depthTest:false,emissive:0x9fc3d4,emissiveIntensity:0.25}),
+    var puff=sph(0.14,std(0xeaf7fd,0.9,0,{transparent:true,opacity:0.5,
+      depthTest:false,emissive:0x7dd3fc,emissiveIntensity:0.45}),
       0,0,0,root);
     puff.castShadow=false; puff.renderOrder=6;
     puff.userData.part=-1; puffs.push(puff);
@@ -14348,8 +14338,8 @@ function buildExhaust(){
   /* water droplets (H2O) spitting/dripping from the silencer tip */
   var drops=[];
   for(var dp=0;dp<9;dp++){
-    var drop=sph(0.045,std(0x38bdf8,0.15,0,{transparent:true,opacity:0.9,
-      depthTest:false,emissive:0x0284c7,emissiveIntensity:0.7}),
+    var drop=sph(0.062,std(0x0ea5e9,0.15,0,{transparent:true,opacity:0.95,
+      depthTest:false,emissive:0x0284c7,emissiveIntensity:1.0}),
       0,0,0,root);
     drop.castShadow=false; drop.renderOrder=7;
     drop.userData.part=-1; drops.push(drop);
@@ -14372,8 +14362,8 @@ function buildExhaust(){
         f(t+0.05*Math.sin(t*9.6-i*Math.PI/2));
       });
       gasFlow(pulse);
-      glowCore.material.opacity=0.13+0.07*Math.sin(t*5.2);
-      glowCore.material.emissiveIntensity=1.2+0.6*Math.sin(t*5.2);
+      glowCore.material.opacity=0.17+0.08*Math.sin(t*5.2);
+      glowCore.material.emissiveIntensity=1.55+0.7*Math.sin(t*5.2);
       soundRings.forEach(function(ring,i){
         var u=(t*0.85+i/soundRings.length)%1;
         ring.position.x=-0.52+u*1.05;
@@ -15443,7 +15433,7 @@ var azimuth=0.55,azimuthTarget=0.55,polar=1.08,polarTarget=1.08;
 var dist=7.5,distTarget=7.5;
 var lookTarget=new THREE.Vector3(0,1.6,0),lookCurrent=lookTarget.clone();
 var explodeT=0,userHold=0,dragging=false,lastX=0,lastY=0;
-var userCam=false,swayAmp=0;
+var userCam=false;
 var rafId=null,lastTs=null,stageVisible=true;
 var forceFrames=0,lastW=0,lastH=0,lastRenderTs=0;
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -15671,18 +15661,15 @@ function frame(ts){
       }
     }
   }
-  /* camera */
-  var swayOn=(!dragging&&!reduced&&state.playing&&
-    performance.now()>userHold&&!userCam)?0.09:0;
-  swayAmp+=(swayOn-swayAmp)*Math.min(1,dt*1.5);
-  var sway=Math.sin(ts*0.00022)*swayAmp;
+  /* camera: no idle sway/drift — it moves only on the student's
+     own drag / zoom / pan (or a step/reset they tap) */
   polar+=(polarTarget-polar)*Math.min(1,dt*5);
   dist+=(distTarget-dist)*Math.min(1,dt*3.5);
   lookCurrent.lerp(lookTarget,Math.min(1,dt*3.5));
   var dAz=azimuthTarget-azimuth;
   dAz=Math.atan2(Math.sin(dAz),Math.cos(dAz));
   azimuth+=dAz*Math.min(1,dt*2.4);
-  var az=azimuth+sway, sp=Math.sin(polar);
+  var az=azimuth, sp=Math.sin(polar);
   camera.position.set(
     lookCurrent.x+Math.sin(az)*sp*dist,
     lookCurrent.y+Math.cos(polar)*dist,
