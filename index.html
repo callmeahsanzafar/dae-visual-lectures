@@ -1417,6 +1417,22 @@ body.topic-model .canvas-wrap{flex:none;height:clamp(360px,54dvh,560px);
   background:rgba(255,255,255,.75);transform:translateX(-50%)}
 .model-label.on{background:var(--amber);color:#1c1206;border-color:#1c1206;z-index:2}
 .model-label.on::after{background:var(--amber)}
+/* UI polish: clear keyboard focus everywhere + smooth control transitions.
+   The 3D flow itself is never frozen by these rules. */
+button:focus-visible,a:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible,
+[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button,a,input,select,textarea{transition:background-color .18s ease,
+  border-color .18s ease,color .18s ease,box-shadow .18s ease}
+.model-stage{background:linear-gradient(100deg,#b9d9ea 30%,#eef6ee 50%,#b9d9ea 70%);
+  background-size:220% 100%;animation:stageSkeleton 1.6s ease-in-out infinite}
+@keyframes stageSkeleton{0%{background-position:110% 0}100%{background-position:-110% 0}}
+.model-stage.ready{animation:none;
+  background:linear-gradient(180deg,#b9d9ea 0%,#e6efe4 62%,#d8c9a3 100%)}
+@media(prefers-reduced-motion:reduce){
+  button,a,input,select,textarea{transition:none}
+  .model-stage{animation:none}
+}
 .model-fallback{position:absolute;inset:0;z-index:6;overflow:auto;padding:44px 14px 14px;
   background:linear-gradient(180deg,#dceef7,#f3ecd4);color:#10222e;text-align:center}
 .model-fallback[hidden]{display:none}
@@ -8817,12 +8833,17 @@ var LESSONS = {
     ["TDC اوپر، BDC نیچے، فاصلہ = اسٹروک","کمپریشن ریشو ڈیزل میں زیادہ","CC = کل سویپٹ والیوم"]],
    ["اصطلاحات کی تعریفیں — Definitions", "TDC پسٹن کی سب سے اوپر والی پوزیشن اور BDC سب سے نیچے والی پوزیشن ہے؛ دونوں کا فاصلہ اسٹروک کہلاتا ہے۔ بور سلنڈر کا قطر ہے۔ سویپٹ والیوم وہ حجم ہے جو پسٹن ایک اسٹروک میں طے کرتا ہے اور تمام سلنڈروں کا مجموعہ انجن کی CC کہلاتا ہے۔ کمپریشن ریشو BDC پر کل حجم اور TDC پر کلیئرنس حجم کا تناسب ہے؛ پیٹرول میں تقریباً 8 تا 12:1 اور ڈیزل میں 16 تا 22:1 ہوتا ہے۔", ["TDC اوپر، BDC نیچے", "اسٹروک = TDC تا BDC فاصلہ", "CC = کل سویپٹ والیوم", "کمپریشن ریشو ڈیزل میں زیادہ"]],
    ["چار اسٹروک مرحلہ وار — The Four Strokes", "انٹیک میں انٹیک والو کھلا اور پسٹن نیچے جاتا ہے، مرکب یا ہوا اندر آتی ہے۔ کمپریشن میں دونوں والو بند اور پسٹن اوپر آ کر مرکب دباتا ہے۔ پاور اسٹروک میں اسپارک یا کمپریشن کی گرمی سے فیول جلتا ہے اور پسٹن زور سے نیچے جاتا ہے؛ یہی واحد اسٹروک طاقت دیتا ہے۔ ایگزاسٹ میں ایگزاسٹ والو کھلتا ہے اور پسٹن جلی گیسیں باہر نکالتا ہے۔ مکمل سائیکل میں کرینک شافٹ دو چکر یعنی 720 درجے گھومتی ہے۔", ["Intake, Compression, Power, Exhaust", "طاقت صرف Power اسٹروک میں", "مکمل سائیکل = 720 درجے", "پیٹرول: اسپارک، ڈیزل: کمپریشن گرمی"]],
+   ["کمبسشن چیمبر، کلیئرنس اور سویپٹ والیوم — فارمولے","کمبسشن چیمبر وہ جگہ ہے جہاں مرکب جلتا ہے: سلنڈر ہیڈ کے نیچے، والوز اور پسٹن کراؤن کے درمیان۔ پسٹن TDC پر ہو تو کراؤن کے اوپر بچ جانے والا حجم کلیئرنس والیوم (Vc) کہلاتا ہے — یہی اصل کمبسشن چیمبر کا حجم ہے۔ سویپٹ والیوم (Vs) وہ حجم ہے جو پسٹن TDC سے BDC تک طے کرتا ہے: Vs = (π/4) × بور² × اسٹروک۔ کل حجم = Vs + Vc، اور کمپریشن ریشو = (Vs + Vc) ÷ Vc۔ تمام سلنڈروں کے Vs کا مجموعہ انجن کی CC ہے۔ چیمبر کی عام شکلیں: ویج (Wedge)، ہیمسفیریکل (Hemispherical)، پینٹ روف (Pent-roof)؛ ڈیزل میں ڈائریکٹ انجیکشن چیمبر پسٹن کراؤن میں بنا ہوتا ہے۔",
+    ["کمبسشن چیمبر: ہیڈ + والو + کراؤن کے درمیان","Vc = TDC پر بچا حجم","Vs = (π/4) × بور² × اسٹروک","کمپریشن ریشو = (Vs+Vc) ÷ Vc"]],
+   ["والیومیٹرک ایفیشنسی — Volumetric Efficiency","والیومیٹرک ایفیشنسی بتاتی ہے کہ سلنڈر اصل میں کتنی ہوا (یا مرکب) بھر پایا، اس کے مقابلے میں جتنی سویپٹ والیوم کے حساب سے بھرنی چاہیے تھی: ηv = (اصل داخل ہوا حجم ÷ سویپٹ والیوم) × 100٪۔ قدرتی ہوا لینے والے (Naturally Aspirated) پیٹرول انجن میں یہ عام طور پر 80–90٪ ہوتی ہے؛ ٹربو/سپر چارجر دباؤ سے ہوا دھکیلتا ہے تو 100٪ سے بھی بڑھ سکتی ہے۔ اسے کم کرنے والے عوامل: گندا ایئر فلٹر، تنگ انٹیک/ایگزاسٹ راستے، غلط والو ٹائمنگ، ایگزاسٹ بیک پریشر اور گرم ہوا۔ زیادہ والیومیٹرک ایفیشنسی = زیادہ ہوا = زیادہ طاقت۔",
+    ["ηv = اصل حجم ÷ سویپٹ والیوم × 100٪","NA انجن: تقریباً 80–90٪","ٹربو/سپر چارجر: 100٪ سے زیادہ ممکن","گندا فلٹر اور بیک پریشر اسے گھٹاتے ہیں"]],
    ["پیٹرول بمقابلہ ڈیزل اور دو اسٹروک", "پیٹرول انجن میں ہوا اور فیول کا مرکب اندر آتا ہے اور اسپارک پلگ آگ لگاتا ہے؛ یہ ہلکا، تیز اور خاموش ہوتا ہے مگر فیول زیادہ کھاتا ہے۔ ڈیزل میں صرف ہوا دبتی ہے، پھر انجیکٹر ڈیزل چھڑکتا ہے جو گرم ہوا سے خود جلتا ہے؛ یہ مضبوط، کفایتی اور زیادہ ٹارک والا ہے مگر بھاری اور آواز دار ہے۔ دو اسٹروک انجن سادہ اور ہلکا ہے مگر فیول اور دھواں زیادہ دیتا ہے، اس لیے گاڑیوں میں تقریباً ختم ہو چکا ہے۔", ["پیٹرول: مرکب + اسپارک پلگ", "ڈیزل: ہوا + انجیکشن، پلگ نہیں", "دو اسٹروک: سادہ مگر دھواں زیادہ", "ٹارک ڈیزل میں زیادہ"]]],
   field:["کمپریشن ٹیسٹ سے انجن کی صحت معلوم ہوتی ہے؛ ایک سلنڈر کم ہو تو رنگ/والو چیک کریں۔","پیٹرول انجن میں ناکنگ (کھٹ کھٹ) اکثر غلط فیول یا زیادہ ایڈوانس ٹائمنگ سے ہوتی ہے۔","ڈیزل میں ہوا آ جائے تو انجن اسٹارٹ نہیں ہوتا — بلیڈنگ کرنا سیکھیں۔","CC دیکھ کر گاڑی نہ خریدیں؛ اصل طاقت ٹارک، گیئر اور حالت پر بھی منحصر ہے۔"],
-  board:["چار اسٹروک: Intake, Compression, Power, Exhaust — کرینک کے 720°۔","طاقت صرف پاور اسٹروک میں ملتی ہے۔","پیٹرول: مرکب + اسپارک؛ ڈیزل: صرف ہوا + کمپریشن + انجیکشن۔","کمپریشن ریشو: پیٹرول 8–12:1، ڈیزل 16–22:1 (تقریباً)۔","CC = تمام سلنڈروں کا سویپٹ والیوم۔"],
+  board:["چار اسٹروک: Intake, Compression, Power, Exhaust — کرینک کے 720°۔","طاقت صرف پاور اسٹروک میں ملتی ہے۔","پیٹرول: مرکب + اسپارک؛ ڈیزل: صرف ہوا + کمپریشن + انجیکشن۔","کمپریشن ریشو: پیٹرول 8–12:1، ڈیزل 16–22:1 (تقریباً)۔","CC = تمام سلنڈروں کا سویپٹ والیوم۔","Vs = (π/4) × بور² × اسٹروک؛ کمپریشن ریشو = (Vs+Vc) ÷ Vc۔","والیومیٹرک ایفیشنسی = اصل ہوا ÷ سویپٹ والیوم × 100٪ (NA: 80–90٪)۔"],
   qa:[["چار اسٹروک کے نام اور کرینک زاویہ بتائیں۔","Intake، Compression، Power، Exhaust؛ کرینک شافٹ 720° یعنی دو چکر لگاتی ہے۔"],
       ["ڈیزل انجن میں اسپارک پلگ کیوں نہیں؟","ہوا کمپریشن سے اتنی گرم ہو جاتی ہے کہ چھڑکا ہوا ڈیزل خود جل اٹھتا ہے۔"],
-      ["کمپریشن ریشو کی تعریف کریں۔","سلنڈر کے کل والیوم (BDC پر) اور کلیئرنس والیوم (TDC پر) کا تناسب۔"]],
+      ["کمپریشن ریشو کی تعریف کریں۔","سلنڈر کے کل والیوم (BDC پر) اور کلیئرنس والیوم (TDC پر) کا تناسب: (Vs+Vc) ÷ Vc۔"],
+      ["والیومیٹرک ایفیشنسی کیا ہے؟","اصل داخل ہوا حجم ÷ سویپٹ والیوم × 100٪؛ NA انجن میں تقریباً 80–90٪، ٹربو میں 100٪ سے زیادہ ممکن۔"]],
   flash:[["سوال: طاقت کس اسٹروک میں ملتی ہے؟","صرف Power اسٹروک میں؛ باقی تین اس کی تیاری اور صفائی ہیں۔"],
          ["سوال: TDC اور BDC کیا ہیں؟","TDC پسٹن کی سب سے اوپر، BDC سب سے نیچے والی پوزیشن؛ فاصلہ اسٹروک ہے۔"],
          ["سوال: دو اسٹروک کا نقصان؟","فیول زیادہ، دھواں زیادہ اور آئل بھی فیول کے ساتھ جلتا ہے۔"]],
@@ -8843,12 +8864,17 @@ var LESSONS = {
     ["TDC top, BDC bottom, distance = stroke","Compression ratio higher in diesel","CC = total swept volume"]],
    ["Definitions", "TDC is the piston's topmost position and BDC its lowest; the distance between them is the stroke. Bore is the cylinder diameter. Swept volume is the volume the piston sweeps in one stroke, and the total of all cylinders is the engine CC. Compression ratio is total volume at BDC divided by clearance volume at TDC; about 8 to 12:1 in petrol and 16 to 22:1 in diesel.", ["TDC top, BDC bottom", "Stroke = TDC to BDC distance", "CC = total swept volume", "Compression ratio higher in diesel"]],
    ["The Four Strokes Step by Step", "In intake the intake valve is open and the piston descends, drawing in mixture or air. In compression both valves are closed and the rising piston squeezes the charge. In the power stroke the spark or compression heat ignites the fuel and pushes the piston down hard; this is the only stroke that gives power. In exhaust the exhaust valve opens and the piston pushes burnt gases out. A full cycle takes two crankshaft revolutions, 720 degrees.", ["Intake, Compression, Power, Exhaust", "Power only in the power stroke", "Full cycle = 720 degrees", "Petrol: spark; diesel: compression heat"]],
+   ["Combustion Chamber, Clearance and Swept Volume — Formulas","The combustion chamber is the space where the charge burns: under the cylinder head, between the valves and the piston crown. With the piston at TDC, the volume left above the crown is the clearance volume (Vc) — that is the chamber volume. Swept volume (Vs) is the volume the piston sweeps from TDC to BDC: Vs = (π/4) × bore² × stroke. Total volume = Vs + Vc, and compression ratio = (Vs + Vc) ÷ Vc. The sum of Vs over all cylinders is the engine CC. Common chamber shapes: wedge, hemispherical and pent-roof; in a direct-injection diesel the chamber is formed in the piston crown.",
+    ["Chamber: head + valves + crown","Vc = volume left at TDC","Vs = (π/4) × bore² × stroke","Compression ratio = (Vs+Vc) ÷ Vc"]],
+   ["Volumetric Efficiency","Volumetric efficiency tells how much air (or mixture) the cylinder actually drew in compared with what its swept volume should hold: ηv = (actual inducted volume ÷ swept volume) × 100%. A naturally aspirated petrol engine is typically 80–90%; a turbocharger or supercharger pushes air in under pressure, so it can exceed 100%. Things that reduce it: a dirty air filter, restrictive intake/exhaust passages, wrong valve timing, exhaust back pressure and hot intake air. Higher volumetric efficiency means more air, and more air means more power.",
+    ["ηv = actual ÷ swept volume × 100%","Naturally aspirated: about 80–90%","Turbo/supercharged: can exceed 100%","Dirty filter and back pressure reduce it"]],
    ["Petrol vs Diesel and Two-Stroke", "A petrol engine draws in an air-fuel mixture ignited by a spark plug; it is light, fast and quiet but uses more fuel. A diesel compresses air only, then injects fuel which ignites in the hot air; it is strong, economical and torquey but heavy and noisy. A two-stroke is simple and light but uses more fuel and smokes more, so it has nearly vanished from cars.", ["Petrol: mixture + spark plug", "Diesel: air + injection, no plug", "Two-stroke: simple but more smoke", "More torque in diesel"]]],
   field:["A compression test reveals engine health; one low cylinder means check rings/valves.","Knocking in a petrol engine often comes from wrong fuel or over-advanced timing.","Air in a diesel fuel line stops starting — learn bleeding.","Do not buy by CC alone; real power also depends on torque, gearing and condition."],
-  board:["Four strokes: Intake, Compression, Power, Exhaust — 720° of crank.","Power comes only in the power stroke.","Petrol: mixture + spark; Diesel: air only + compression + injection.","Compression ratio: petrol 8–12:1, diesel 16–22:1 (approx.).","CC = swept volume of all cylinders."],
+  board:["Four strokes: Intake, Compression, Power, Exhaust — 720° of crank.","Power comes only in the power stroke.","Petrol: mixture + spark; Diesel: air only + compression + injection.","Compression ratio: petrol 8–12:1, diesel 16–22:1 (approx.).","CC = swept volume of all cylinders.","Vs = (π/4) × bore² × stroke; compression ratio = (Vs+Vc) ÷ Vc.","Volumetric efficiency = actual air ÷ swept volume × 100% (NA: 80–90%)."],
   qa:[["Name the four strokes and crank angle.","Intake, Compression, Power, Exhaust; the crankshaft turns 720°, two revolutions."],
       ["Why has a diesel no spark plug?","Compression heats the air so much that injected diesel ignites by itself."],
-      ["Define compression ratio.","Ratio of total cylinder volume (at BDC) to clearance volume (at TDC)."]],
+      ["Define compression ratio.","Ratio of total cylinder volume (at BDC) to clearance volume (at TDC): (Vs+Vc) ÷ Vc."],
+      ["What is volumetric efficiency?","Actual inducted volume ÷ swept volume × 100%; about 80–90% naturally aspirated, over 100% possible when turbocharged."]],
   flash:[["Q: Which stroke gives power?","Only the Power stroke; the other three prepare and clean up."],
          ["Q: What are TDC and BDC?","TDC is piston topmost, BDC lowest; distance between them is the stroke."],
          ["Q: Disadvantage of two-stroke?","More fuel, more smoke, and oil burns with the fuel."]],
@@ -14512,12 +14538,26 @@ function buildFourStroke(){
   label(headG,-0.62,2.72,0.3,"انٹیک والو","Intake Valve",0);
   label(headG,0,3.22,0.3,"اسپارک پلگ","Spark Plug",2);
   label(headG,0.62,2.72,0.3,"ایگزاسٹ والو","Exhaust Valve",3);
-  /* TDC / BDC crown-height markers (compression step) */
-  [1.73,1.05].forEach(function(y){
-    var mk=tor(0.47,0.014,MAT.yellow(),0,y,-0.02,blockG);
-    mk.rotation.x=Math.PI/2; mk.castShadow=false;
-  });
-  label(blockG,0.92,1.42,0.3,"TDC اوپر · BDC نیچے","TDC top · BDC bottom",1);
+  /* TDC / BDC crown-height markers: each ring lights up as the piston
+     crown reaches it, so the two dead centres are seen, not just named */
+  function deadCentreRing(y,color){
+    var mk=tor(0.48,0.022,std(color,0.35,0.2,{transparent:true,opacity:0.85,
+      emissive:color,emissiveIntensity:0.5}),0,y,-0.02,blockG);
+    mk.rotation.x=Math.PI/2; mk.castShadow=false; mk.renderOrder=6;
+    return mk;
+  }
+  var tdcRing=deadCentreRing(1.73,0xf2b01e);
+  var bdcRing=deadCentreRing(1.05,0x38bdf8);
+  /* swept-volume bracket (TDC→BDC) and clearance bracket (crown→head) */
+  tube([[0.66,1.05,0.3],[0.66,1.73,0.3]],0.016,MAT.yellow(),blockG,8);
+  [1.05,1.73].forEach(function(y){ box(0.16,0.03,0.03,MAT.yellow(),0.66,y,0.3,blockG); });
+  tube([[-0.66,1.73,0.3],[-0.66,1.9,0.3]],0.016,MAT.red(),blockG,8);
+  [1.73,1.9].forEach(function(y){ box(0.16,0.03,0.03,MAT.red(),-0.66,y,0.3,blockG); });
+  label(blockG,0.95,1.86,0.35,"TDC — سب سے اوپر","TDC — Top Dead Centre",1);
+  label(blockG,0.95,0.92,0.35,"BDC — سب سے نیچے","BDC — Bottom Dead Centre",1);
+  label(blockG,1.05,1.4,0.35,"سویپٹ والیوم Vs","Swept Volume Vs",1);
+  label(blockG,-1.0,1.82,0.35,"کلیئرنس والیوم Vc","Clearance Volume Vc",1);
+  label(headG,0,1.98,0.55,"کمبسشن چیمبر","Combustion Chamber",1);
   label(pistonG,0.62,1.15,0.2,"پسٹن + رنگ","Piston + Rings",1);
   label(pistonG,0.62,0.35,0.35,"کنیکٹنگ راڈ","Connecting Rod",2);
   label(crankG,0.35,-0.55,0.35,"کرینک شافٹ","Crankshaft",2);
@@ -14562,6 +14602,14 @@ function buildFourStroke(){
       gasMat.color.setHex(strokeColors[stroke]);
       gasMat.emissive.setHex(strokeColors[stroke]);
       gasMat.opacity=stroke===2?0.72:0.45;
+      var nearTdc=Math.max(0,1-Math.abs(crownY-1.73)/0.22);
+      var nearBdc=Math.max(0,1-Math.abs(crownY-1.05)/0.22);
+      tdcRing.scale.setScalar(1+nearTdc*0.14);
+      bdcRing.scale.setScalar(1+nearBdc*0.14);
+      tdcRing.material.emissiveIntensity=0.4+nearTdc*2.2;
+      bdcRing.material.emissiveIntensity=0.4+nearBdc*2.2;
+      tdcRing.material.opacity=0.55+nearTdc*0.45;
+      bdcRing.material.opacity=0.55+nearBdc*0.45;
       flame.material.opacity=(stroke===2&&phase<0.4)?(1-phase/0.4)*0.9:0;
       flame.scale.setScalar(0.7+phase*1.5);
       flame.position.y=crownY+gasH*0.55;
@@ -16554,15 +16602,23 @@ function buildFuel(){
   var root=grp(0,0,0,scene);
   var st=stand(root,5.4,0.5); reg(st,-1,null);
   /* fuel tank cutaway with pump module */
-  var tankG=grp(-2.45,1.25,0,root);
-  box(1.7,0.95,0.1,MAT.plastic(),0,0,-0.62,tankG);
-  box(0.1,0.95,1.25,MAT.plastic(),-0.8,0,0,tankG);
-  box(0.1,0.95,1.25,MAT.plastic(),0.8,0,0,tankG);
-  box(1.7,0.1,1.25,MAT.plastic(),0,-0.48,0,tankG);
-  box(1.74,0.12,1.3,MAT.black(),0,0.52,-0.1,tankG);
-  var fuelLevel=box(1.5,0.5,1.0,MAT.fuel(),0,-0.18,0.02,tankG);
+  var tankG=grp(-2.5,1.3,-0.15,root);
+  /* rounded moulded tank body (scaled sphere), straps and a front
+     cutaway window so the fuel and pump module read inside it */
+  var tankBody=sph(0.62,paint(0x33566b),0,0,-0.12,tankG);
+  tankBody.scale.set(1.45,0.82,0.95);
+  var tankWindow=sph(0.56,std(0xbfe3f2,0.08,0,{transparent:true,opacity:0.28,
+    side:THREE.DoubleSide}),0,-0.02,0.3,tankG);
+  tankWindow.scale.set(1.35,0.72,0.42); tankWindow.castShadow=false;
+  [-0.45,0.45].forEach(function(dx){
+    var strap=tor(0.56,0.035,MAT.steelDark(),dx,0,-0.1,tankG);
+    strap.rotation.y=Math.PI/2; strap.scale.set(1,0.92,1);
+  });
+  cyl(0.3,0.34,0.14,MAT.black(),0.25,0.5,0.1,tankG,26);
+  var fuelLevel=sph(0.52,MAT.fuel(),0,-0.2,0.3,tankG);
+  fuelLevel.scale.set(1.35,0.5,0.4);
   fuelLevel.castShadow=false;
-  var pumpModule=grp(0.25,0.1,0.42,tankG);
+  var pumpModule=grp(0.25,0.08,0.48,tankG); pumpModule.scale.setScalar(1.15);
   cyl(0.2,0.2,0.1,MAT.ceramic(),0,0.48,0,pumpModule,24);
   cyl(0.11,0.13,0.62,MAT.aluDark(),0,0.05,0,pumpModule,20);
   cyl(0.16,0.16,0.12,MAT.plastic(),0,-0.32,0,pumpModule,20);
@@ -16575,19 +16631,20 @@ function buildFuel(){
   cyl(0.11,0.11,0.08,MAT.black(),-1.05,1.36,-0.4,tankG,18);
   /* fuel line + filter */
   var lineG=grp(0,0,0,root);
-  var fuelLine=tube([[-1.5,2.05,0.4],[-0.9,1.75,0.55],[-0.35,1.7,0.55]],
-    0.045,MAT.rubber(),lineG,28);
-  var filterG=grp(0.05,1.7,0.55,root);
-  var fcan=cyl(0.19,0.19,0.62,MAT.alu(),0,0,0,filterG,28); fcan.rotation.z=Math.PI/2;
-  var fpleat=cyl(0.14,0.14,0.5,new THREE.MeshStandardMaterial({map:pleatTex,roughness:0.9}),
-    0,0,0.13,filterG,24);
+  var fuelLine=tube([[-1.62,2.1,0.35],[-1.15,1.92,0.55],[-0.82,1.88,0.55]],
+    0.05,MAT.rubber(),lineG,28);
+  var filterG=grp(-0.42,1.88,0.55,root);
+  var fcan=cyl(0.24,0.24,0.72,MAT.blue(),0,0,0,filterG,30); fcan.rotation.z=Math.PI/2;
+  var fband=cyl(0.245,0.245,0.16,MAT.ceramic(),0,0,0,filterG,30); fband.rotation.z=Math.PI/2;
+  var fpleat=cyl(0.16,0.16,0.56,new THREE.MeshStandardMaterial({map:pleatTex,roughness:0.9}),
+    0,0,0.17,filterG,24);
   fpleat.rotation.z=Math.PI/2;
-  [-0.36,0.36].forEach(function(dx){
-    var nip=cyl(0.045,0.045,0.16,MAT.brass(),dx,0,0,filterG,12);
+  [-0.43,0.43].forEach(function(dx){
+    var nip=cyl(0.05,0.05,0.18,MAT.brass(),dx,0,0,filterG,12);
     nip.rotation.z=Math.PI/2;
   });
-  var line2=tube([[0.45,1.7,0.55],[0.95,1.85,0.5],[1.35,2.25,0.4]],
-    0.045,MAT.rubber(),lineG,26);
+  var line2=tube([[0.05,1.88,0.55],[0.75,2.05,0.5],[1.35,2.4,0.4]],
+    0.05,MAT.rubber(),lineG,26);
   /* fuel rail + injectors + throttle + manifold */
   var railG=grp(0,0,0,root);
   var rail=cyl(0.07,0.07,1.9,MAT.aluDark(),2.15,2.62,0.35,railG,20);
@@ -16613,15 +16670,24 @@ function buildFuel(){
   var bfPlate12=cyl(0.21,0.21,0.025,MAT.brass(),0,0,0,butterfly,28);
   bfPlate12.rotation.z=Math.PI/2;
   cyl(0.02,0.02,0.5,MAT.steel(),0,0,0,butterfly,10).rotation.x=Math.PI/2;
-  tube([[0.85,2.15,-0.25],[0.35,2.35,-0.45],[-0.2,2.5,-0.6]],0.19,MAT.rubber(),railG,24);
-  var airBox=box(0.75,0.55,0.8,MAT.plastic(),-0.55,2.62,-0.65,railG);
+  var throttleLever=grp(0,0,0.34,throttle);
+  box(0.3,0.055,0.04,MAT.brass(),0.13,0,0,throttleLever);
+  sph(0.055,MAT.red(),0.28,0,0,throttleLever);
+  cyl(0.06,0.06,0.08,MAT.steelDark(),0,0,0,throttleLever,14).rotation.x=Math.PI/2;
+  tube([[0.85,2.15,-0.25],[0.3,2.45,-0.55],[-0.25,2.72,-0.7]],0.19,MAT.rubber(),railG,24);
+  var airBox=sph(0.42,MAT.plastic(),-0.62,2.82,-0.72,railG);
+  airBox.scale.set(1.05,0.72,0.95);
+  var airLid=sph(0.4,MAT.aluDark(),-0.62,2.94,-0.72,railG);
+  airLid.scale.set(1.0,0.34,0.9);
+  tube([[-0.95,2.95,-0.72],[-1.25,3.15,-0.8],[-1.5,3.1,-0.85]],0.11,MAT.rubber(),railG,18);
   /* carburetor (classic alternative) */
-  var carbG=grp(-0.55,1.15,0.75,root);
+  var carbG=grp(-1.25,0.92,0.85,root); carbG.scale.setScalar(1.18);
   box(0.52,0.34,0.52,MAT.alu(),0,0,0,carbG);
   var venturi=cyl(0.17,0.2,0.42,MAT.aluDark(),0,0.36,0,carbG,24);
   var choke=cyl(0.15,0.15,0.025,MAT.brass(),0,0.52,0,carbG,24);
   choke.rotation.x=0.7;
-  box(0.34,0.3,0.4,MAT.aluDark(),0.42,-0.05,0,carbG);            /* float bowl */
+  var bowlBody=sph(0.24,MAT.aluDark(),0.42,-0.08,0,carbG);   /* float bowl */
+  bowlBody.scale.set(0.85,0.75,0.95);
   tube([[0.42,0.14,0],[0.2,0.3,0],[0,0.34,0]],0.03,MAT.brass(),carbG,18);
   var jet=cyl(0.035,0.05,0.18,MAT.brass(),0,0.28,0,carbG,12);
   /* cylinder head / combustion */
@@ -16662,14 +16728,14 @@ function buildFuel(){
     var coilW=spring(0.05,0.16,6,MAT.copper(),railG);
     coilW.position.set(x,2.42,0.35);
     for(var d=0;d<5;d++){
-      var drop=sph(0.028,std(0xffc766,0.2,0,{transparent:true,opacity:0.9,
+      var drop=sph(0.042,std(0xffc766,0.2,0,{transparent:true,opacity:0.9,
         emissive:0xcc7a00,emissiveIntensity:0.9}),x,2.1,0.35,railG);
       drop.castShadow=false;
       drops.push({m:drop,x:x,off:d/5,inj:i});
     }
     var dx=[-0.6,0,0.6][i];
     mixtureFlows.push(flowChem(curveOf([[x,1.82,0.32],[x,1.55,0.22],
-      [2.15+dx,1.28,0.16],[2.15+dx,1.02,0.14]]),6,0.04,0.85,root,3,
+      [2.15+dx,1.28,0.16],[2.15+dx,1.02,0.14]]),6,0.08,0.45,root,3,
       [[0,0xffc766],[1,0x9fd8e8]],0.9));
   });
   var carbGlass=box(0.46,0.32,0.035,std(0xbfe3f2,0.08,0,{transparent:true,
@@ -16678,20 +16744,17 @@ function buildFuel(){
   var bowlFuel=box(0.3,0.18,0.34,MAT.fuel(),0.42,-0.1,0.02,carbG);
   bowlFuel.castShadow=false;
   var carbJet=flow(curveOf([[0.42,0.02,0],[0.2,0.26,0],[0,0.34,0],
-    [0,0.58,0]]),0xffc766,7,0.045,1.05,carbG,2);
+    [0,0.58,0]]),0xffc766,6,0.08,0.5,carbG,2);
   carbJet.group.traverse(function(o){
     if(o.isMesh){ o.material.color.set(0xffc766);
       o.material.emissive.set(0xcc7a00); } });
-  label(railG,2.75,2.02,0.72,"انجیکٹر کے اندر: سوئی + کوائل","Inside Injector: Needle + Coil",2);
-  label(root,1.55,1.28,0.72,"مرکب سلنڈر کی طرف","Mixture to Cylinder",3);
-  label(carbG,0.42,-0.5,0.45,"فلوٹ باؤل کے اندر فیول","Fuel in Float Bowl",2);
   var regulator12=grp(3.22,2.62,0.35,railG);
   cyl(0.12,0.12,0.18,MAT.steelDark(),0,0,0,regulator12,20).rotation.z=Math.PI/2;
   cyl(0.06,0.08,0.14,MAT.brass(),0,0.14,0,regulator12,14);
   tube([[0,0.22,0],[0.15,0.5,-0.2],[0.05,0.85,-0.45]],0.028,MAT.rubber(),regulator12,16);
   var returnLine=tube([[3.22,2.45,0.35],[2.2,2.1,-0.35],[0.6,1.95,-0.55],[-1.45,2.0,-0.3]],
     0.04,MAT.rubber(),lineG,40);
-  var flowReturn=flow(returnLine.userData.curve,0xe8a33d,9,0.05,0.75,lineG,1);
+  var flowReturn=flow(returnLine.userData.curve,0xe8a33d,9,0.11,0.34,lineG,1);
   [1.35,2.95].forEach(function(x){ bolt(x,2.74,0.35,railG,0.04); });
   label(railG,3.22,3.15,0.35,"پریشر ریگولیٹر","Pressure Regulator",2);
   reg(tankG,0,new THREE.Vector3(-0.45,0.3,0));
@@ -16701,31 +16764,39 @@ function buildFuel(){
   reg(railG,2,new THREE.Vector3(0,0.55,-0.25));
   reg(carbG,2,new THREE.Vector3(-0.3,-0.2,0.6));
   reg(headG,3,new THREE.Vector3(0,-0.25,0.45));
-  label(tankG,-0.7,1.28,0.2,"فیول ٹینک","Fuel Tank",0);
-  label(filterG,0,0.5,0.2,"فیول فلٹر","Fuel Filter",1);
+  label(tankG,-0.55,0.95,0.2,"فیول ٹینک","Fuel Tank",0);
+  label(filterG,0,0.62,0.2,"فیول فلٹر","Fuel Filter",1);
   label(railG,2.15,3.05,0.35,"فیول ریل + انجیکٹر","Fuel Rail + Injectors",2);
   label(carbG,0,0.85,0.2,"کاربوریٹر","Carburetor",2);
-  label(tankG,0.55,0.78,0.6,"فیول پمپ","Fuel Pump",0);
-  label(headG,0,1.0,0.3,"سلنڈر میں مرکب","Mixture in Cylinder",3);
-  var flowLine=flow(fuelLine.userData.curve,0xffb703,10,0.055,0.85,lineG,1);
-  var flowLine2=flow(line2.userData.curve,0xffb703,10,0.055,0.85,lineG,1);
-  return {group:root,dist:10.8,lookY:1.8,az:0.5,
+  label(tankG,0.75,0.15,0.75,"فیول پمپ","Fuel Pump",0);
+  label(headG,0.55,-0.85,0.55,"سلنڈر میں مرکب","Mixture in Cylinder",3);
+  var flowLine=flow(fuelLine.userData.curve,0xffb703,8,0.11,0.42,lineG,1);
+  var flowLine2=flow(line2.userData.curve,0xffb703,8,0.11,0.42,lineG,1);
+  /* air stream into the throttle so intake movement reads too */
+  var flowAir12=flow(curveOf([[-1.45,3.08,-0.82],[-0.7,2.9,-0.7],
+    [0.1,2.5,-0.5],[0.95,2.18,-0.28],[1.6,2.15,-0.25]]),
+    0x7dd3fc,8,0.11,0.4,railG,2);
+  return {group:root,dist:9.0,lookY:1.8,az:0.5,
     focus:[new THREE.Vector3(-2.3,1.6,0),new THREE.Vector3(-0.2,1.8,0.3),
            new THREE.Vector3(1.5,2.2,0),new THREE.Vector3(2.15,1.3,0)],
     tick:function(t,dt,state){
-      butterfly.rotation.z=0.4+Math.sin(t*0.8)*0.5;
+      butterfly.rotation.z=0.4+Math.sin(t*0.9)*0.55;
+      throttleLever.rotation.z=-0.5+Math.sin(t*0.9)*0.55;
+      floatArm.rotation.z=-0.25+Math.sin(t*1.7)*0.16;
+      float1.position.y=0.1+Math.sin(t*1.7)*0.05;
+      pumpModule.position.y=0.08+Math.sin(t*3.4)*0.012;
       sprays.forEach(function(s,i){
         var pulse=Math.max(0,Math.sin(t*4.4+i*2.1));
         s.material.opacity=0.08+pulse*0.45;
         s.scale.set(0.8+pulse*0.4,0.8+pulse*0.5,0.8+pulse*0.4);
       });
       pistons.forEach(function(p,i){
-        p.position.y=-0.42+Math.sin(t*2.2+i*2.1)*0.13;
+        p.position.y=-0.42+Math.sin(t*2.2+i*2.1)*0.2;
         flames[i].material.opacity=Math.max(0,Math.sin(t*2.2+i*2.1+1.2))*0.75;
         flames[i].scale.setScalar(0.8+Math.max(0,Math.sin(t*2.2+i*2.1+1.2))*0.7);
       });
-      fuelLevel.position.y=-0.18+Math.sin(t*1.7)*0.012;
-      flowLine(t); flowLine2(t); flowReturn(t); carbJet(t);
+      fuelLevel.position.y=-0.2+Math.sin(t*1.7)*0.03; fuelLevel.rotation.z=Math.sin(t*1.7)*0.05;
+      flowLine(t); flowLine2(t); flowReturn(t); carbJet(t); flowAir12(t);
       mixtureFlows.forEach(function(f){f(t);});
       needles.forEach(function(n,i){
         n.position.y=2.36+Math.max(0,Math.sin(t*4.4+i*2.1))*0.045; });
@@ -16756,8 +16827,10 @@ function buildIgnition(){
   tube([[-2.2,1.62,0.1],[-1.9,1.2,-0.2],[-1.4,0.85,-0.35]],0.045,MAT.black(),root,24);
   /* ignition coil */
   var coilG=grp(-0.55,1.75,0.35,root);
-  var coilBody=cyl(0.3,0.3,0.85,MAT.black(),0,0,0,coilG,32);
-  var coilBand=cyl(0.305,0.305,0.3,MAT.yellow(),0,-0.05,0,coilG,32);
+  var coilBody=cyl(0.3,0.3,0.85,std(0x23272c,0.5,0.2,{transparent:true,
+    opacity:0.38,side:THREE.DoubleSide}),0,0,0,coilG,32);
+  coilBody.castShadow=false;
+  var coilBand=cyl(0.305,0.305,0.16,MAT.yellow(),0,-0.34,0,coilG,32);
   cyl(0.31,0.31,0.08,MAT.plastic(),0,0.46,0,coilG,32);
   cyl(0.07,0.09,0.22,MAT.plastic(),0,0.6,0,coilG,16);
   [-0.18,0.18].forEach(function(dx){
@@ -16767,25 +16840,36 @@ function buildIgnition(){
   box(0.68,0.1,0.2,MAT.steelDark(),0,-0.48,0,coilG);
   tube([[-1.4,2.05,0.55],[-1.0,2.15,0.5],[-0.73,2.32,0.35]],0.035,MAT.red(),root,22);
   /* distributor + ECU */
-  var distG=grp(0.75,1.65,0.35,root);
+  var distG=grp(0.72,1.62,0.62,root); distG.scale.setScalar(1.32);
   cyl(0.16,0.2,0.55,MAT.aluDark(),0,-0.35,0,distG,22);
-  var cap=cyl(0.42,0.46,0.34,MAT.plastic(),0,0.12,0,distG,32);
-  var rotor=grp(0,0.32,0,distG);
-  box(0.62,0.05,0.14,MAT.brass(),0.12,0,0,rotor);
-  cyl(0.08,0.08,0.12,MAT.plastic(),0,0.03,0,rotor,16);
+  var cap=cyl(0.42,0.46,0.36,std(0x2a2e33,0.45,0.1,{transparent:true,
+    opacity:0.16,side:THREE.DoubleSide}),0,0.12,0,distG,32);
+  cap.castShadow=false;
+  var capRim=tor(0.45,0.035,MAT.plastic(),0,-0.05,0,distG);
+  capRim.rotation.x=Math.PI/2;
+  var rotor=grp(0,0.3,0,distG);
+  box(0.66,0.07,0.17,MAT.brass(),0.13,0,0,rotor);
+  box(0.16,0.09,0.2,MAT.red(),0.42,0,0,rotor);
+  cyl(0.09,0.09,0.14,MAT.plastic(),0,0.03,0,rotor,16);
   var towers=[];
   for(var i=0;i<4;i++){
     var a=i/4*Math.PI*2+0.4;
     var tw=cyl(0.055,0.065,0.2,MAT.plastic(),Math.cos(a)*0.3,0.38,Math.sin(a)*0.3,distG,12);
-    towers.push([0.75+Math.cos(a)*0.3,2.13,0.35+Math.sin(a)*0.3]);
+    towers.push([0.72+Math.cos(a)*0.4,2.16,0.62+Math.sin(a)*0.4]);
   }
   cyl(0.065,0.075,0.22,MAT.plastic(),0,0.4,0,distG,12);
-  tube([[-0.55,2.42,0.35],[0.05,2.55,0.35],[0.75,2.2,0.35]],0.04,MAT.black(),root,26);
-  var ecuG=grp(0.75,2.75,-0.75,root);
-  box(0.95,0.22,0.75,MAT.aluDark(),0,0,0,ecuG);
-  for(var f=0;f<6;f++) box(0.85,0.05,0.06,MAT.alu(),0,0.14,-0.3+f*0.12,ecuG);
-  box(0.5,0.14,0.2,MAT.plastic(),0,0.02,0.45,ecuG);
-  tube([[0.75,2.62,-0.4],[0.75,2.3,-0.05],[0.75,2.05,0.15]],0.035,MAT.black(),root,20);
+  tube([[-0.55,2.42,0.35],[0.05,2.6,0.55],[0.72,2.24,0.62]],0.04,MAT.black(),root,26);
+  var ecuPanel=box(1.5,1.05,0.08,MAT.steelDark(),0.55,2.95,-0.72,root);
+  box(0.08,1.5,0.08,MAT.steelDark(),-0.05,2.2,-0.72,root);
+  box(0.08,1.5,0.08,MAT.steelDark(),1.15,2.2,-0.72,root);
+  var ecuG=grp(0.55,2.95,-0.5,root); ecuG.rotation.x=-0.12;
+  box(1.05,0.62,0.2,MAT.aluDark(),0,0,0,ecuG);
+  for(var f=0;f<5;f++) box(0.92,0.055,0.05,MAT.alu(),0,-0.2+f*0.11,0.12,ecuG);
+  box(0.62,0.16,0.14,MAT.plastic(),0,-0.42,0.05,ecuG);
+  var ecuLamp=sph(0.045,std(0x7dff8a,0.3,0,{emissive:0x1fae4b,
+    emissiveIntensity:1.6}),0.4,0.22,0.13,ecuG);
+  ecuLamp.castShadow=false;
+  tube([[0.55,2.6,-0.42],[0.66,2.35,0.1],[0.72,2.15,0.5]],0.035,MAT.black(),root,20);
   /* engine head with plugs + HT leads + sparks */
   var headG=grp(2.45,1.15,0,root);
   box(1.9,0.45,0.95,MAT.alu(),0,0.55,0,headG);
@@ -16801,11 +16885,11 @@ function buildIgnition(){
   box(1.9,0.9,0.4,MAT.castBlue(),0,-0.1,-0.3,headG);
   box(0.2,0.9,0.9,MAT.castBlue(),-0.9,-0.1,0,headG);
   box(0.2,0.9,0.9,MAT.castBlue(),0.9,-0.1,0,headG);
-  var plugs=[],sparks=[],leadCurves=[],leadMats=[0xb4232a,0x1d5fa8,0xf2b01e,0x2e7d46];
+  var plugs=[],sparks=[],pistons13=[],leadCurves=[],leadMats=[0xb4232a,0x1d5fa8,0xf2b01e,0x2e7d46];
   [-0.66,-0.22,0.22,0.66].forEach(function(dx,i){
     var bore=cyl(0.2,0.2,0.7,std(0x9fb2bd,0.3,0.9,{side:THREE.DoubleSide}),
       dx,-0.15,0.08,headG,26);
-    var p=pistonUnit(headG,0.18); p.position.set(dx,-0.3,0.08);
+    var p=pistonUnit(headG,0.18); p.position.set(dx,-0.3,0.08); pistons13.push(p);
     var plug=sparkPlug(headG,1.25);
     plug.position.set(dx,0.78,0.32); plug.rotation.x=0.35;
     plugs.push(plug);
@@ -16817,7 +16901,7 @@ function buildIgnition(){
       0.038,paint(leadMats[i]),root,30);
     reg(lead,3,null); leadCurves.push(lead.userData.curve);
     var spark=tube([[dx,0.62,0.28],[dx+0.05,0.5,0.28],[dx-0.03,0.42,0.28],[dx+0.03,0.32,0.28]],
-      0.018,std(0xfff3a0,0.2,0,{emissive:0xffe14d,emissiveIntensity:3.2}),headG,12);
+      0.032,std(0xfff3a0,0.2,0,{emissive:0xffe14d,emissiveIntensity:3.2}),headG,12);
     spark.visible=false; spark.castShadow=false;
     sparks.push(spark);
   });
@@ -16828,7 +16912,6 @@ function buildIgnition(){
     box(0.08,0.16,0.34,MAT.plastic(),x,2.42,0.52,root);
   });
   bolt(-0.28,-0.4,0.12,coilG,0.04); bolt(0.28,-0.4,0.12,coilG,0.04);
-  label(distG,-0.55,-0.45,0.35,"ویکیوم ایڈوانس","Vacuum Advance",2);
 
   /* --- inside view: coil windings, distributor pickup, current pulses --- */
   var coilGlass=mesh(new THREE.CylinderGeometry(0.308,0.308,0.84,30,1,
@@ -16840,75 +16923,83 @@ function buildIgnition(){
   primaryW.position.set(0,-0.31,0.1);
   var secondaryW=spring(0.145,0.66,22,std(0xd88a4a,0.35,0.9),coilG);
   secondaryW.position.set(0,-0.33,0.1);
-  label(coilG,0,-0.85,0.55,"کوائل کے اندر: وائنڈنگ + کور","Inside Coil: Windings + Core",1);
   var reluctor=gear(0.24,0.07,4,MAT.steel(),distG);
   reluctor.position.set(0,-0.06,0.1); reluctor.rotation.x=Math.PI/2;
   box(0.14,0.18,0.14,MAT.plastic(),0.34,-0.06,0.1,distG);      /* pickup */
   var condenser=cyl(0.07,0.07,0.24,MAT.alu(),-0.34,-0.1,0.18,distG,16);
   tube([[-0.34,0.03,0.18],[-0.15,0.16,0.22],[0.05,0.2,0.18]],
     0.02,MAT.red(),distG,14);
-  label(distG,0.45,-0.5,0.55,"پک اپ + ریلیکٹر","Pickup + Reluctor",2);
   function pulseFlow(points,part,count){
-    var f=flow(curveOf(points),0xffe14d,count||7,0.04,1.15,root,part);
+    var f=flow(curveOf(points),0xffe14d,count||7,0.11,0.48,root,part);
     f.group.traverse(function(o){
       if(o.isMesh){ o.material.depthTest=false; o.renderOrder=6; } });
     return f;
   }
   var pulseBatt=pulseFlow([[-2.75,1.66,0.18],[-2.2,2.02,0.45],
-    [-1.72,2.08,0.55]],0,6);
+    [-1.72,2.08,0.55]],0,5);
   var pulseCoil=pulseFlow([[-1.4,2.08,0.58],[-1.0,2.18,0.52],
-    [-0.73,2.36,0.4]],1,6);
-  var pulseDist=pulseFlow([[-0.55,2.46,0.4],[0.05,2.6,0.4],
-    [0.75,2.28,0.4]],2,7);
+    [-0.73,2.36,0.4]],1,5);
+  var pulseDist=pulseFlow([[-0.55,2.46,0.4],[0.05,2.64,0.58],
+    [0.72,2.3,0.62]],2,6);
   var pulseLeads=leadCurves.map(function(c){
-    var f=flow(c,0xffe14d,6,0.04,1.3,root,3);
+    var f=flow(c,0xffe14d,6,0.11,0.52,root,3);
     f.group.traverse(function(o){
       if(o.isMesh){ o.material.depthTest=false; o.renderOrder=6; } });
     return f;
   });
   /* enlarged spark plug cutaway inset */
-  var plugCut=grp(3.62,2.72,0.62,root);
-  var cutPlug=sparkPlug(plugCut,1.9);
-  var insulHalf=mesh(new THREE.CylinderGeometry(0.085,0.085,0.34,20,1,
-    true,-0.4,Math.PI*1.25),MAT.ceramic(),0,0.34,0.02,plugCut);
-  box(0.03,0.36,0.03,std(0xf59e0b,0.4,0.6,{emissive:0x7a3c00,
-    emissiveIntensity:0.6}),0.085,0.34,0.02,plugCut);
-  var cutSpark=tube([[0,-0.2,0.03],[0.05,-0.3,0.03],[-0.03,-0.38,0.03],
-    [0.04,-0.48,0.03]],0.02,std(0xfff3a0,0.2,0,{emissive:0xffe14d,
+  var plugCut=grp(3.35,2.65,1.05,root);
+  var cutBack=cyl(0.42,0.42,0.06,MAT.steelDark(),0,0.05,-0.16,plugCut,36);
+  cutBack.rotation.x=Math.PI/2;
+  var cutRing=tor(0.42,0.03,MAT.brass(),0,0.05,-0.12,plugCut);
+  var cutPlug=sparkPlug(plugCut,2.7);
+  var insulHalf=mesh(new THREE.CylinderGeometry(0.12,0.12,0.48,20,1,
+    true,-0.4,Math.PI*1.25),MAT.ceramic(),0,0.48,0.02,plugCut);
+  box(0.04,0.5,0.04,std(0xf59e0b,0.4,0.6,{emissive:0x7a3c00,
+    emissiveIntensity:0.6}),0.12,0.48,0.02,plugCut);
+  var cutSpark=tube([[0,-0.28,0.05],[0.07,-0.4,0.05],[-0.04,-0.5,0.05],
+    [0.05,-0.62,0.05]],0.035,std(0xfff3a0,0.2,0,{emissive:0xffe14d,
     emissiveIntensity:3.2}),plugCut,12);
+  var cutGlow=sph(0.13,std(0xffe14d,0.2,0,{transparent:true,opacity:0.55,
+    emissive:0xffc400,emissiveIntensity:2.2,depthTest:false}),0,-0.45,0.06,plugCut);
+  cutGlow.castShadow=false; cutGlow.renderOrder=8;
   cutSpark.castShadow=false;
   reg(plugCut,3,new THREE.Vector3(0.3,0.35,0.3));
-  label(plugCut,0,0.85,0.25,"پلگ کٹا ہوا: الیکٹروڈ گیپ","Plug Cutaway: Electrode Gap",3);
+  label(plugCut,0,1.05,0.25,"پلگ کٹا ہوا: الیکٹروڈ گیپ","Plug Cutaway: Electrode Gap",3);
   reg(battG,0,new THREE.Vector3(-0.45,0.25,0.3));
   reg(switchG,0,new THREE.Vector3(0,0.55,0.4));
   reg(coilG,1,new THREE.Vector3(0,0.55,0.45));
   reg(distG,2,new THREE.Vector3(0,0.4,0.55));
-  reg(ecuG,2,new THREE.Vector3(0,0.6,-0.35));
+  reg(ecuG,2,new THREE.Vector3(0,0.45,0.35)); reg(ecuPanel,2,null);
   reg(headG,3,new THREE.Vector3(0.45,0.2,0.3));
   label(battG,-0.25,0.82,0.25,"بیٹری 12V","Battery 12V",0);
   label(switchG,0.15,0.68,0.35,"اگنیشن سوئچ","Ignition Switch",0);
   label(coilG,0,1.0,0.2,"کوائل: 12V ← 20,000V","Coil: 12V → 20,000V",1);
-  label(distG,0,0.85,0.3,"ڈسٹری بیوٹر","Distributor",2);
-  label(ecuG,0,0.55,0,"ECU","ECU",2);
+  label(distG,0,0.78,0.3,"ڈسٹری بیوٹر + روٹر","Distributor + Rotor",2);
+  label(ecuG,-0.15,0.62,0.2,"ECU","ECU",2);
   label(headG,0,1.45,0.35,"اسپارک پلگ","Spark Plugs",3);
-  label(headG,0,0.12,0.75,"فائرنگ آرڈر 1-3-4-2","Firing Order 1-3-4-2",3);
-  label(root,1.55,2.85,0.6,"ایچ ٹی لیڈز","HT Leads",3);
-  label(distG,0,0.15,0.65,"روٹر","Rotor",2);
+  label(headG,0,-0.72,0.75,"فائرنگ آرڈر 1-3-4-2","Firing Order 1-3-4-2",3);
   var order=[0,2,3,1], lastFire=-1;
-  return {group:root,dist:10.6,lookY:1.75,az:0.5,
+  return {group:root,dist:9.0,lookY:1.8,az:0.5,
     focus:[new THREE.Vector3(-2.1,1.6,0.2),new THREE.Vector3(-0.55,1.95,0.2),
            new THREE.Vector3(0.75,2.0,0),new THREE.Vector3(2.4,1.7,0.2)],
     tick:function(t,dt,state){
       /* one firing per quarter-turn of the rotor, spark at tower contact */
-      var fireFloat=t*2.6, fire=Math.floor(fireFloat)%4;
+      var fireFloat=t*1.35, fire=Math.floor(fireFloat)%4;
       var frac=fireFloat-Math.floor(fireFloat);
       rotor.rotation.y=-(0.4+fireFloat*Math.PI/2);
       key.rotation.z=0.5+Math.sin(t*0.6)*0.12;
-      var sparking=frac<0.35;
+      var sparking=frac<0.5;
       pulseBatt(t); pulseCoil(t); pulseDist(t);
       pulseLeads.forEach(function(f){f(t);});
       reluctor.rotation.z=-(0.4+fireFloat*Math.PI/2);
-      cutSpark.visible=sparking;
+      cutSpark.visible=sparking; cutGlow.visible=sparking;
+      if(sparking) cutGlow.scale.setScalar(1+0.35*Math.sin(t*22));
+      ecuLamp.material.emissiveIntensity=sparking?2.6:0.7;
+      primaryW.material.emissive=new THREE.Color(0x7a3c00);
+      primaryW.material.emissiveIntensity=sparking?0.9:0.25;
+      pistons13.forEach(function(pp,i){
+        pp.position.y=-0.3+Math.sin(t*2.7+i*1.7)*0.14; });
       sparks.forEach(function(s,i){ s.visible=sparking&&(order[fire]===i); });
       if(fire!==lastFire){
         lastFire=fire;
@@ -16950,14 +17041,18 @@ function buildMotorcycle(){
   tube([[0.62,0.85,-0.42],[0.3,1.05,-0.5],[-0.2,1.0,-0.45]],0.03,MAT.red(),caseG,16);
   /* finned cylinder + head (inclined, cut front) */
   var cylG=grp(0.28,0.85,0,g); cylG.rotation.z=-0.32;
-  var barrel=cyl(0.34,0.38,1.05,MAT.castIron(),0,0.52,0,cylG,32);
+  var barrel=mesh(new THREE.CylinderGeometry(0.36,0.4,1.05,36,1,true,
+    Math.PI*0.72,Math.PI*1.55),MAT.castIron(),0,0.52,0,cylG);
+  barrel.material=std(0x3c4147,0.6,0.6,{side:THREE.DoubleSide});
   for(var f=0;f<8;f++){
     var fin=mesh(new THREE.CylinderGeometry(0.52,0.52,0.05,36,1,false,
       Math.PI*0.72,Math.PI*1.55),MAT.castIron(),0,0.12+f*0.12,0,cylG);
   }
-  var bore=cyl(0.27,0.27,1.0,std(0x9fb2bd,0.3,0.9,{side:THREE.DoubleSide}),
-    0,0.55,0.06,cylG,30);
+  var bore=cyl(0.27,0.27,1.0,std(0xbfe3f2,0.08,0,{transparent:true,
+    opacity:0.18,side:THREE.DoubleSide}),0,0.55,0.06,cylG,30);
+  bore.castShadow=false;
   var piston=pistonUnit(cylG,0.255);
+  var pistonMark=box(0.3,0.07,0.05,MAT.red(),0,0.1,0.24,piston);
   var headG=grp(0,1.12,0,cylG);
   box(0.95,0.34,0.95,MAT.alu(),0,0.16,0,headG);
   for(var hf=0;hf<3;hf++) box(1.05,0.05,1.05,MAT.aluDark(),0,0.02+hf*0.13,0,headG);
@@ -16971,20 +17066,31 @@ function buildMotorcycle(){
     v.position.set(dx,-0.05,0.18); v.scale.setScalar(0.8);
     valves.push(v);
   });
-  var rod=rodUnit(g,0.85);
+  var rod=rodUnit(g,0.85); rod.scale.set(1.25,1,1.25);
   /* motorcycle crankshaft axis runs across the bike (Z), so the crank pin
      travels in the same XY plane as the piston and connecting rod */
   var crankSpin=grp(0,0.35,0.1,g);
   var crank=crankshaft(crankSpin,[0],0.24);
   crank.rotation.y=Math.PI/2;
   /* carburetor + air filter */
-  var carbG=grp(-0.85,1.95,-0.15,g);
-  box(0.42,0.5,0.42,MAT.alu(),0,0,0,carbG);
-  cyl(0.16,0.19,0.4,MAT.aluDark(),0,0.42,0,carbG,22);
-  box(0.3,0.26,0.34,MAT.aluDark(),0,-0.38,0,carbG);
-  tube([[-0.6,1.95,-0.15],[-0.25,2.05,-0.05],[0.05,1.95,0.05]],0.14,MAT.rubber(),g,22);
-  var airBox=box(0.7,0.62,0.6,MAT.plastic(),-1.55,2.05,-0.2,g);
-  tube([[-1.2,2.05,-0.2],[-1.0,2.0,-0.18],[-0.85,1.98,-0.15]],0.15,MAT.rubber(),g,18);
+  var carbG=grp(-0.88,1.95,-0.1,g); carbG.scale.setScalar(1.15);
+  var carbBody=cyl(0.21,0.23,0.52,MAT.alu(),0,0,0,carbG,26);
+  var carbBell=cyl(0.26,0.19,0.18,MAT.aluDark(),-0.28,0.08,0,carbG,24);
+  carbBell.rotation.z=Math.PI/2;
+  cyl(0.13,0.15,0.22,MAT.steelDark(),0,0.36,0,carbG,20);   /* slide cap */
+  var carbBowl=sph(0.2,MAT.aluDark(),0,-0.36,0,carbG);      /* float bowl */
+  carbBowl.scale.set(0.9,0.72,0.9);
+  tube([[-0.62,1.98,-0.1],[-0.28,2.08,-0.02],[0.02,1.98,0.05]],0.14,MAT.rubber(),g,22);
+  var airBox=sph(0.42,MAT.plastic(),-1.62,2.12,-0.18,g);
+  airBox.scale.set(0.95,0.82,0.78);
+  var airLid14=sph(0.4,MAT.aluDark(),-1.62,2.3,-0.18,g);
+  airLid14.scale.set(0.92,0.36,0.75);
+  [-0.18,0,0.18].forEach(function(dy){
+    var rib=tor(0.4,0.022,MAT.steelDark(),-1.62,2.12+dy,-0.18,g);
+    rib.rotation.x=Math.PI/2; rib.scale.set(0.95,0.78,1);
+  });
+  tube([[-1.95,2.42,-0.18],[-2.2,2.62,-0.25],[-2.42,2.55,-0.3]],0.1,MAT.rubber(),g,18);
+  tube([[-1.28,2.08,-0.15],[-1.08,2.03,-0.12],[-0.95,2.0,-0.1]],0.15,MAT.rubber(),g,18);
   /* exhaust */
   var exhaustG=grp(0,0,0,g);
   var exPipe=tube([[0.85,1.75,0.3],[1.35,1.35,0.45],[1.55,0.75,0.5],[1.2,0.25,0.55]],
@@ -17022,10 +17128,13 @@ function buildMotorcycle(){
   var chainTube=mesh(new THREE.TubeGeometry(chainCurve,90,0.035,8,true),
     MAT.steelDark(),0,0,0,chainG);
   var chainLinks=[];
-  for(var li=0;li<36;li++){
-    var link=box(0.11,0.055,0.05,MAT.steel(),0,0,0,chainG);
+  for(var li=0;li<34;li++){
+    var link=box(0.13,0.075,0.07,li%2?MAT.brass():MAT.chrome(),0,0,0,chainG);
     chainLinks.push(link);
   }
+  var frontMark=sph(0.055,MAT.red(),0.14,0,0.07,frontSprocket);
+  var rearMark=sph(0.07,MAT.red(),0.4,0,0.07,rearSprocket);
+  var wheelMark=box(0.1,0.3,0.06,MAT.yellow(),0,0.52,0.16,rearWheel);
   /* kick + gear levers */
   var cdiG=grp(-0.78,0.72,0.58,g);
   box(0.42,0.3,0.14,MAT.plastic(),0,0,0,cdiG);
@@ -17100,11 +17209,13 @@ function buildMotorcycle(){
   });
   var mufPerf=cyl(0.085,0.085,1.05,MAT.steel(),0.55,0.12,0.58,exhaustG,18);
   mufPerf.rotation.z=Math.PI/2-0.12;
-  label(gearG,0.12,1.12,0.35,"گیئر جوڑے + شفٹ ڈرم","Gear Pairs + Shift Drum",2);
-  label(gearG,-0.55,0.62,0.55,"گیلی کلچ پلیٹیں (آئل میں)","Wet Clutch Plates in Oil",2);
-  label(exhaustG,0.55,-0.32,0.85,"مفلر کے اندر خانے","Inside Muffler: Baffles",0);
-  label(g,-1.55,2.72,-0.2,"ایئر فلٹر","Air Filter",0);
-  label(chainG,-1.85,1.28,0.85,"چین گارڈ","Chain Guard",3);
+  var flowIntake14=flow(curveOf([[-2.38,2.56,-0.28],[-1.85,2.3,-0.15],
+    [-1.15,2.06,-0.08],[-0.55,2.02,0],[0.0,1.98,0.08]]),
+    0x7dd3fc,8,0.11,0.42,g,0);
+  var flowExhaust14=flow(exPipe.userData.curve,0xfb923c,8,0.11,0.46,exhaustG,0);
+  var flowMuffler14=flow(curveOf([[1.05,0.18,0.58],[0.55,0.12,0.58],
+    [0.0,0.05,0.58],[-0.35,0.02,0.58]]),0xd6d3cd,6,0.105,0.5,exhaustG,0);
+  label(g,-1.62,2.85,-0.18,"ایئر فلٹر","Air Filter",0);
   reg(cylG,0,new THREE.Vector3(0.25,0.65,0));
   reg(caseG,1,new THREE.Vector3(0,-0.2,0.45));
   reg(gearG,2,new THREE.Vector3(-0.3,0,0.75));
@@ -17114,18 +17225,17 @@ function buildMotorcycle(){
   reg(kickG,3,new THREE.Vector3(0.4,-0.2,0.5));
   reg(cdiG,1,new THREE.Vector3(-0.3,0.25,0.6));
   label(cylG,0,1.75,0.3,"فنز والا سلنڈر","Finned Cylinder",0);
-  label(caseG,0.2,-0.35,0.75,"کرینک کیس","Crankcase",1);
+  label(caseG,0.85,-0.05,0.75,"کرینک کیس","Crankcase",1);
   label(gearG,0,0.85,0.3,"ویٹ کلچ + گیئر","Wet Clutch + Gears",2);
-  label(chainG,-1.85,1.95,0.72,"چین ڈرائیو","Chain Drive",3);
+  label(chainG,-1.7,1.95,0.72,"چین ڈرائیو","Chain Drive",3);
   label(carbG,0,0.85,0.2,"کاربوریٹر","Carburetor",0);
-  label(exhaustG,0.55,-0.35,0.75,"ایگزاسٹ مفلر","Exhaust Muffler",0);
-  label(cylG,0.55,1.55,0.4,"اسپارک پلگ","Spark Plug",0);
+  label(exhaustG,0.55,0.52,0.85,"ایگزاسٹ مفلر","Exhaust Muffler",0);
   label(g,0.15,1.15,0.65,"پسٹن + کرینک شافٹ","Piston + Crankshaft",1);
   label(chainG,-2.55,2.05,0.6,"پچھلا پہیہ","Rear Wheel",3);
-  label(kickG,0.35,-0.95,0.25,"کک اسٹارٹر","Kick Starter",3);
+  label(kickG,0.75,-0.55,0.3,"کک اسٹارٹر","Kick Starter",3);
   label(cdiG,0,0.42,0.25,"CDI یونٹ","CDI Unit",1);
   var lastStroke=-1;
-  return {group:root,dist:8.6,lookY:1.85,az:0.55,
+  return {group:root,dist:7.6,lookY:1.85,az:0.55,
     focus:[new THREE.Vector3(0.4,2.6,0),new THREE.Vector3(0,1.6,0.2),
            new THREE.Vector3(-0.5,1.5,0.4),new THREE.Vector3(-1.8,1.5,0.4)],
     tick:function(t,dt,state){
@@ -17133,7 +17243,7 @@ function buildMotorcycle(){
       crankSpin.rotation.z=ang;
       /* piston slides along inclined cylinder axis; rod joins piston pin
          to the crank pin (pin travels in the XY plane, axis across bike) */
-      var slide=0.62+Math.cos(ang)*0.2;
+      var slide=0.62+Math.cos(ang)*0.27;
       piston.position.set(0,slide,0.06);
       var pistX=0.28+Math.sin(0.32)*slide, pistY=0.85+Math.cos(0.32)*slide;
       var pinX=-Math.sin(ang)*0.24, pinY=0.35+Math.cos(ang)*0.24;
@@ -17161,13 +17271,14 @@ function buildMotorcycle(){
       rearSprocket.rotation.z=t*1.31;  /* 3.4 x 0.20/0.52 sprocket ratio */
       rearWheel.rotation.z=t*1.31;   /* same axle, same sense as rear sprocket */
       chainLinks.forEach(function(link,i){
-        var u=((t*0.15+i/chainLinks.length)%1+1)%1;  /* chain surface speed = sprocket rim speed */
+        var u=((t*0.23+i/chainLinks.length)%1+1)%1;  /* chain surface speed = sprocket rim speed */
         var p=chainCurve.getPointAt(u);
         var tan=chainCurve.getTangentAt(u);
         link.position.copy(p);
         link.rotation.z=Math.atan2(tan.y,tan.x);
       });
-      kickG.rotation.z=Math.sin(t*0.9)*0.08;
+      kickG.rotation.z=Math.sin(t*0.9)*0.14;
+      flowIntake14(t); flowExhaust14(t); flowMuffler14(t);
       state.crankDeg=ang*180/Math.PI;
       var stroke=Math.floor(((ang%(Math.PI*4))+Math.PI*4)%(Math.PI*4)/Math.PI)%4;
       if(stroke!==lastStroke){
@@ -17305,24 +17416,27 @@ function updateLabels(){
     if(it.behind||(narrow&&!it.active&&!it.lb.always)){ el.style.display="none"; return; }
     el.style.display="";
     var lw=el.offsetWidth||90, lh=el.offsetHeight||26;
-    var x=Math.min(Math.max(it.x,lw/2+10),Math.max(lw/2+10,w-lw/2-10));
-    var y=Math.min(Math.max(it.y,lh+48),h-8);
-    for(var pass=0;pass<3;pass++){
-      var moved=false;
+    /* try spots around the anchor (above first, then below / sides /
+       further rows) and keep the first that overlaps nothing already
+       placed; if none is free, keep the least-overlapping spot */
+    var rows=[0,-(lh+10),lh+10,-2*(lh+10),2*(lh+10),-3*(lh+10),3*(lh+10)];
+    var cols=[0,-(lw/2+14),lw/2+14,-(lw+18),lw+18];
+    var best=null,bestScore=1e18;
+    for(var r=0;r<rows.length;r++)for(var cix=0;cix<cols.length;cix++){
+      var x=Math.min(Math.max(it.x+cols[cix],lw/2+8),Math.max(lw/2+8,w-lw/2-8));
+      var y=Math.min(Math.max(it.y+rows[r],lh+16),Math.max(lh+16,h-10));
+      var score=Math.abs(rows[r])*1.4+Math.abs(cols[cix]);
       for(var i=0;i<placed.length;i++){
         var q=placed[i];
-        if(Math.abs(x-q.x)<(lw+q.w)/2+4&&Math.abs(y-q.y)<lh+4){
-          y=q.y+lh+6; moved=true;
-          if(y>h-8) y=Math.max(lh+14,q.y-lh-6);
-        }
+        var ox=(lw+q.w)/2+6-Math.abs(x-q.x), oy=lh+6-Math.abs(y-q.y);
+        if(ox>0&&oy>0) score+=ox*oy*40;
       }
-      if(!moved) break;
+      if(score<bestScore){ bestScore=score; best={x:x,y:y}; }
+      if(bestScore===0) break;
     }
-    x=Math.min(Math.max(x,lw/2+10),Math.max(lw/2+10,w-lw/2-10));
-    y=Math.min(Math.max(y,lh+14),Math.max(lh+14,h-8));
-    placed.push({x:x,y:y,w:lw});
+    placed.push({x:best.x,y:best.y,w:lw});
     el.style.transform="translate(-50%,-135%) translate("+
-      x.toFixed(1)+"px,"+y.toFixed(1)+"px)";
+      best.x.toFixed(1)+"px,"+best.y.toFixed(1)+"px)";
   });
 }
 /* RPM dial (Topics 3/4/14) driven by the model's real crank angle */
@@ -17457,6 +17571,7 @@ function frame(ts){
   camera.lookAt(lookCurrent);
   if(state.topic!==4&&state.topic!==13) glowLight.intensity=0;
   renderer.render(scene,camera);
+  if(!stage.classList.contains("ready")) stage.classList.add("ready");
   window.__model3dRenderedAt=Date.now();
   if(window.__daeModelOk) window.__daeModelOk();
   updateLabels();
