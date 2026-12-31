@@ -13072,34 +13072,32 @@ function pulley(r,mat,parent){
   return g;
 }
 /* flowing particles along a curve (air / coolant / oil / fuel / exhaust) */
-/* Unequal particle spacing: evenly spaced identical dots can look
-   frozen between frames (each dot sits where its neighbour was).
-   Irregular gaps + varied sizes + a fading trail behind every dot
-   make the direction and speed of flow unmistakable at a glance. */
+/* Small single dots, near-even spacing, on the pipe centreline:
+   clear of each other and of the parts around them, so the moving
+   stream reads as flow inside the mechanism, not beads on top. */
 function flowPhases(count){
-  var gaps=[1,0.45,1.6,0.7,1.25,0.55,1.45,0.85,1.15,0.6],sum=0,ph=[],acc=0;
+  /* near-even gaps: regular spacing, never bunched or overlapping */
+  var gaps=[1,0.94,1.06,0.97,1.03,0.95,1.05,0.98,1.02,0.96],sum=0,ph=[],acc=0;
   for(var i=0;i<count;i++) sum+=gaps[i%gaps.length];
   for(var j=0;j<count;j++){ ph.push(acc/sum); acc+=gaps[j%gaps.length]; }
   return ph;
 }
 function flow(curve,color,count,size,speed,parent,part){
+  /* small, well-spaced particles: radius halved and count capped by
+     path length so centres stay >= ~9 radii apart — dots never
+     overlap each other along the path, however short it is */
+  size=size*0.48;
+  var pathLen=curve.getLength?curve.getLength():1;
+  count=Math.max(2,Math.min(count,Math.floor(pathLen/(size*9))));
   var g=grp(0,0,0,parent);
   /* X-ray stream: particles stay visible inside closed pipes/hoses,
      so the flow itself is what the student watches (Topic 8 style) */
   var mat=std(color,0.3,0,{transparent:true,opacity:0.95,depthTest:false,
     emissive:color,emissiveIntensity:1.15});
-  var trailMat=std(color,0.3,0,{transparent:true,opacity:0.42,depthTest:false,
-    emissive:color,emissiveIntensity:0.9});
   var phases=flowPhases(count), dots=[];
   for(var i=0;i<count;i++){
     var d=sph(size,mat,0,0,0,g); d.castShadow=false; d.renderOrder=7;
-    var trails=[];
-    for(var k=0;k<3;k++){
-      var tr=sph(size*(0.58-k*0.14),trailMat,0,0,0,g);
-      tr.castShadow=false; tr.renderOrder=6; trails.push(tr);
-    }
-    dots.push({head:d,trails:trails,
-      mul:[1.15,0.72,0.95,0.58,1.05,0.82][i%6]});
+    dots.push({head:d,mul:[1,0.9,0.96,0.86,1,0.93][i%6]});
   }
   if(part!==undefined) reg(g,part,null);
   var off=Math.random();
@@ -13107,13 +13105,8 @@ function flow(curve,color,count,size,speed,parent,part){
     for(var i=0;i<dots.length;i++){
       var u=((off+t*speed+phases[i])%1+1)%1;
       dots[i].head.position.copy(curve.getPointAt(u));
-      var s=(0.9+0.5*Math.sin(u*Math.PI))*dots[i].mul;
+      var s=(0.97+0.06*Math.sin(u*Math.PI))*dots[i].mul;
       dots[i].head.scale.setScalar(s);
-      for(var k=0;k<dots[i].trails.length;k++){
-        var tu=((u-(k+1)*0.016)%1+1)%1;
-        dots[i].trails[k].position.copy(curve.getPointAt(tu));
-        dots[i].trails[k].scale.setScalar(s);
-      }
     }
   };
   fn.group=g;
@@ -15673,6 +15666,11 @@ function buildIntake(){
 /* particles whose colour changes along the path (dirty -> clean gas,
    hot -> cool coolant): stops = [[u,hex],...] sorted by u */
 function flowChem(curve,count,size,speed,parent,part,stops,opacity){
+  /* small, well-spaced particles (see flow): centres >= ~9 radii
+     apart along the path, single dots with no trail beads */
+  size=size*0.48;
+  var pathLen=curve.getLength?curve.getLength():1;
+  count=Math.max(2,Math.min(count,Math.floor(pathLen/(size*9))));
   var g=grp(0,0,0,parent);
   var cols=stops.map(function(s){ return {u:s[0],c:new THREE.Color(s[1]),
     e:new THREE.Color(s[2]!==undefined?s[2]:s[1]),
@@ -15683,15 +15681,7 @@ function flowChem(curve,count,size,speed,parent,part,stops,opacity){
     var m=std(0xffffff,0.35,0,{transparent:true,opacity:baseOpacity,
       depthTest:false,emissive:0xffffff,emissiveIntensity:0.5});
     var d=sph(size,m,0,0,0,g); d.castShadow=false; d.renderOrder=7;
-    var trails=[];
-    for(var tk=0;tk<3;tk++){
-      var tm=std(0xffffff,0.35,0,{transparent:true,opacity:baseOpacity*0.4,
-        depthTest:false,emissive:0xffffff,emissiveIntensity:0.5});
-      var tr=sph(size*(0.58-tk*0.14),tm,0,0,0,g);
-      tr.castShadow=false; tr.renderOrder=6; trails.push(tr);
-    }
-    dots.push({head:d,trails:trails,
-      mul:[1.15,0.72,0.95,0.58,1.05,0.82][i%6]});
+    dots.push({head:d,mul:[1,0.9,0.96,0.86,1,0.93][i%6]});
   }
   if(part!==undefined) reg(g,part,null);
   var tmp=new THREE.Color(), tmpE=new THREE.Color();
@@ -15699,10 +15689,8 @@ function flowChem(curve,count,size,speed,parent,part,stops,opacity){
     for(var i=0;i<dots.length;i++){
       var u=((t*speed+phases[i])%1+1)%1;
       var head=dots[i].head;
+      /* exactly on the pipe centreline: no random up/down drift */
       head.position.copy(curve.getPointAt(u));
-      /* slight swirl so the stream reads as moving gas/fluid, not beads */
-      head.position.y+=Math.sin(u*46+i*2.4)*0.022;
-      head.position.z+=Math.cos(u*38+i*1.7)*0.022;
       var headOpacity=baseOpacity*
         Math.max(0.15,Math.min(1,Math.min(u,1-u)/0.035));
       head.material.opacity=headOpacity;
@@ -15716,21 +15704,8 @@ function flowChem(curve,count,size,speed,parent,part,stops,opacity){
       tmpE.copy(a.e).lerp(b.e,Math.max(0,Math.min(1,f)));
       head.material.emissive.copy(tmpE);
       head.material.emissiveIntensity=a.ei+(b.ei-a.ei)*Math.max(0,Math.min(1,f));
-      var sc=(0.85+0.5*Math.sin(u*Math.PI))*dots[i].mul;
+      var sc=(0.97+0.06*Math.sin(u*Math.PI))*dots[i].mul;
       head.scale.setScalar(sc);
-      /* fading streak behind the dot, same hot->cool colour */
-      for(var tk=0;tk<dots[i].trails.length;tk++){
-        var tu=((u-(tk+1)*0.016)%1+1)%1;
-        var tr=dots[i].trails[tk];
-        tr.position.copy(curve.getPointAt(tu));
-        tr.position.y+=Math.sin(tu*46+i*2.4)*0.022;
-        tr.position.z+=Math.cos(tu*38+i*1.7)*0.022;
-        tr.material.color.copy(tmp);
-        tr.material.emissive.copy(tmpE);
-        tr.material.emissiveIntensity=head.material.emissiveIntensity;
-        tr.material.opacity=headOpacity*(0.45-tk*0.13);
-        tr.scale.setScalar(sc);
-      }
     }
   };
   fn.group=g;
@@ -16367,7 +16342,7 @@ function buildLubrication(){
       [[0,0xffd166,0xffb703,1.1],[0.6,0xf59e0b,0xd97706,1.0],
        [1,0xff6a1f,0xea580c,1.1]],0.97)];
   xs.forEach(function(x){
-    var up=tube([[-0.55+x,1.55,0.55],[-0.55+x,2.35,0.45],[-0.55+x,3.0,0.3]],
+    var up=tube([[-0.55+x,1.55,0.55],[-0.55+x,2.35,0.42],[-0.55+x,3.05,0.24]],
       0.04,MAT.oil(),galleryG,24);
     galleryFlows.push(flowChem(up.userData.curve,7,0.058,0.95,galleryG,3,
       [[0,0xffd166,0xffb703,1.1],[1,0xff5a1f,0xdc2626,1.15]],0.97));
@@ -16381,38 +16356,45 @@ function buildLubrication(){
   /* sump + strainer */
   var sumpG=grp(-0.55,0.55,0,root);
   var pan11=oilPan(sumpG,2.55,0.92); pan11.position.y=0.28; pan11.scale.y=0.8;
-  var oilSurf=box(2.35,0.06,0.8,MAT.oil(),0,0.16,0,sumpG);
-  var strainer=grp(0.75,0.32,0.25,sumpG);
-  var mesh1=cyl(0.2,0.24,0.14,std(0xb9c4cc,0.5,0.7,{map:honeyTex}),0,0,0,strainer,24);
-  tube([[0.75,0.42,0.25],[1.05,0.65,0.35],[1.45,0.85,0.45]],0.055,MAT.steelDark(),sumpG,20);
+  var oilSurf=box(2.28,0.04,0.68,MAT.oil(),0,0.14,0.14,sumpG);
   bolt(-0.4,-0.52,0.3,sumpG,0.055);
   /* oil pump with gears */
   var pumpG=grp(1.55,1.35,0.5,root);
   var pumpBody=cyl(0.42,0.42,0.3,MAT.aluDark(),0,0,0,pumpG,34);
   pumpBody.rotation.x=Math.PI/2;
-  var gearA=gear(0.2,0.12,12,MAT.steel(),pumpG); gearA.position.set(-0.14,0.05,0.18);
-  var gearB=gear(0.2,0.12,12,MAT.brass(),pumpG); gearB.position.set(0.2,-0.12,0.18);
-  var relief=cyl(0.07,0.07,0.3,MAT.brass(),0.38,0.3,0.1,pumpG,14);
+  /* gear centres one pitch diameter apart, teeth meshing, both
+     clear of the housing rim; front ring frames the cutaway */
+  var gearA=gear(0.17,0.12,12,MAT.steel(),pumpG); gearA.position.set(-0.16,0.03,0.18);
+  var gearB=gear(0.17,0.12,12,MAT.brass(),pumpG); gearB.position.set(0.18,-0.03,0.18);
+  tor(0.42,0.032,MAT.aluDark(),0,0,0.17,pumpG);
+  var relief=cyl(0.07,0.07,0.3,MAT.brass(),0.28,0.3,0.1,pumpG,14);
   relief.rotation.z=-0.5;
-  var pickup=tube([[1.45,1.05,0.45],[1.2,0.85,0.4],[0.85,0.82,0.3]],
-    0.06,MAT.steelDark(),root,22);
-  var pressure=tube([[1.75,1.55,0.55],[1.2,1.7,0.58],[0.68,1.58,0.55]],
-    0.055,MAT.oil(),root,26);
+  /* pickup tube: strainer neck (inside sump) up to the pump inlet,
+     passing below the block, clear of every part on the way */
+  var pickup=tube([[-0.2,0.72,0.16],[0.1,0.88,0.28],[0.65,0.98,0.38],
+      [1.12,1.18,0.47],[1.42,1.3,0.5]],0.055,MAT.steelDark(),root,26);
+  var pressure=tube([[1.68,1.55,0.55],[1.95,1.62,0.58],[2.15,1.45,0.6]],
+    0.055,MAT.oil(),root,22);
   /* oil filter cutaway */
   var filterG=grp(2.35,2.15,0.55,root);
-  var can=cyl(0.34,0.34,0.85,paint(0x1d5fa8),0,0,0,filterG,34);
+  var canMat=paint(0x1d5fa8); canMat.side=THREE.DoubleSide;
+  var can=mesh(new THREE.CylinderGeometry(0.34,0.34,0.85,34,1,true,
+    0.85,Math.PI*2-1.7),canMat,0,0,0,filterG);
   var dome=sph(0.34,paint(0x1d5fa8),0,0.43,0,filterG); dome.scale.y=0.4;
-  var pleats=cyl(0.26,0.26,0.68,new THREE.MeshStandardMaterial({map:pleatTex,roughness:0.9}),
-    0,-0.02,0.2,filterG,30);
-  cyl(0.09,0.09,0.72,MAT.steelDark(),0,-0.02,0.2,filterG,16);
+  /* pleated element centred in the can, clear of its wall all round */
+  var pleats=cyl(0.25,0.25,0.66,new THREE.MeshStandardMaterial({map:pleatTex,roughness:0.9}),
+    0,-0.02,0,filterG,30);
+  cyl(0.25,0.25,0.04,MAT.steelDark(),0,0.33,0,filterG,30);
+  cyl(0.25,0.25,0.04,MAT.steelDark(),0,-0.37,0,filterG,30);
+  cyl(0.085,0.085,0.72,MAT.steelDark(),0,-0.02,0,filterG,16);
   cyl(0.35,0.35,0.07,MAT.steelDark(),0,-0.46,0,filterG,34);
-  var filterIn=tube([[1.85,1.62,0.55],[2.15,1.8,0.55],[2.3,1.72,0.55]],
-    0.055,MAT.oil(),root,22);
-  var filterOut=tube([[2.45,1.72,0.55],[1.6,1.9,0.6],[0.68,1.66,0.58]],
-    0.055,MAT.oil(),root,26);
+  var filterIn=tube([[2.55,1.4,0.55],[2.55,1.62,0.55],[2.45,1.74,0.55]],
+    0.055,MAT.oil(),root,18);
+  var filterOut=tube([[2.05,2.32,0.58],[1.5,2.05,0.62],[0.95,1.72,0.6],
+      [0.68,1.57,0.57]],0.055,MAT.oil(),root,26);
   /* dipstick + pressure switch */
-  tube([[0.75,1.5,0.55],[0.95,2.3,0.6],[1.0,3.05,0.55]],0.035,MAT.steelDark(),root,22);
-  tor(0.07,0.02,MAT.yellow(),1.0,3.14,0.55,root);
+  tube([[0.6,1.35,0.3],[0.82,2.25,0.32],[0.88,3.02,0.32]],0.035,MAT.steelDark(),root,22);
+  tor(0.07,0.02,MAT.yellow(),0.88,3.12,0.32,root);
   var switch1=cyl(0.06,0.07,0.18,MAT.brass(),0.68,1.82,0.58,root,14);
   for(var sb=0;sb<7;sb++) bolt(-1.25+sb*0.42,0.36,0.5,sumpG,0.035);
   box(2.9,0.05,1.08,std(0x8a4a3a,0.7,0.2),0,0.31,0,sumpG);
@@ -16420,24 +16402,41 @@ function buildLubrication(){
   box(0.72,0.5,0.16,new THREE.MeshStandardMaterial({map:coreTex,roughness:0.55,metalness:0.65}),0,0,0,coolerG);
   box(0.78,0.08,0.2,MAT.aluDark(),0,0.29,0,coolerG);
   box(0.78,0.08,0.2,MAT.aluDark(),0,-0.29,0,coolerG);
-  tube([[2.15,1.42,0.55],[2.3,1.7,0.55]],0.045,MAT.rubber(),root,10);
-  tube([[2.55,1.42,0.55],[2.45,1.72,0.55]],0.045,MAT.rubber(),root,10);
+  cyl(0.05,0.05,0.14,MAT.steelDark(),-0.2,0.36,0,coolerG,14);
+  cyl(0.05,0.05,0.14,MAT.steelDark(),0.2,0.36,0,coolerG,14);
   reg(coolerG,2,new THREE.Vector3(0.4,-0.3,0.4));
   label(coolerG,0,-0.62,0.2,"آئل کولر","Oil Cooler",2);
 
   /* --- inside view: sump window, oil jets, drain-back, cam film --- */
-  var sumpOil=box(2.3,0.36,0.62,MAT.oil(),0,-0.03,0.2,sumpG);
+  /* oil body inside the pan walls; framed window just proud of the
+     pan face so the inside reads as a cutaway, not a loose slab */
+  var sumpOilMat=MAT.oil(); sumpOilMat.opacity=0.55;
+  var sumpOil=box(2.28,0.36,0.68,sumpOilMat,0,-0.03,0.14,sumpG);
   sumpOil.castShadow=false;
-  var sumpGlass=box(2.34,0.46,0.035,std(0xbfe3f2,0.08,0,{transparent:true,
-    opacity:0.22,side:THREE.DoubleSide}),0,-0.02,0.53,sumpG);
+  var sumpGlass=box(2.32,0.46,0.03,std(0xbfe3f2,0.08,0,{transparent:true,
+    opacity:0.2,side:THREE.DoubleSide}),0,-0.02,0.505,sumpG);
   sumpGlass.castShadow=false;
   [[0,0.23],[0,-0.27]].forEach(function(p){
-    box(2.4,0.04,0.04,std(0xf59e0b,0.4,0.6,{emissive:0x7a3c00,
-      emissiveIntensity:0.6}),p[0],p[1],0.53,sumpG);
+    box(2.38,0.04,0.04,std(0xf59e0b,0.4,0.6,{emissive:0x7a3c00,
+      emissiveIntensity:0.6}),p[0],p[1],0.505,sumpG);
   });
-  var strainerIn=cyl(0.19,0.23,0.16,new THREE.MeshStandardMaterial(
-    {map:honeyTex,roughness:0.7,metalness:0.4}),0.75,-0.06,0.3,sumpG,24);
-  tube([[0.75,0.02,0.3],[0.75,0.24,0.28]],0.05,MAT.steelDark(),sumpG,10);
+  /* oil strainer at the pickup inlet, inside the sump: shallow oval
+     bell, mesh screen underside, steel rim, neck rising to the
+     pickup tube. Clear of pan walls, window and sump floor, and
+     submerged below the oil surface. */
+  var strainerG=grp(0.35,-0.08,0.16,sumpG);
+  var bell=sph(0.3,MAT.steel(),0,0,0,strainerG);
+  bell.scale.set(1.15,0.42,0.78);
+  var screen=cyl(0.29,0.29,0.028,new THREE.MeshStandardMaterial(
+    {map:honeyTex,roughness:0.7,metalness:0.4}),0,-0.1,0,strainerG,30);
+  screen.scale.set(1.12,1,0.76);
+  var rim=tor(0.3,0.022,MAT.steelDark(),0,-0.09,0,strainerG);
+  rim.rotation.x=Math.PI/2; rim.scale.set(1.15,0.78,1);
+  cyl(0.105,0.105,0.035,MAT.steelDark(),0,0.12,0,strainerG,20);
+  cyl(0.055,0.09,0.2,MAT.steelDark(),0,0.2,0,strainerG,18);
+  [-0.07,0.07].forEach(function(dx){
+    cyl(0.02,0.02,0.03,MAT.steel(),dx,0.145,0,strainerG,6);
+  });
   var jetFlows=[],camFilms=[];
   xs.forEach(function(x){
     var nozzle=cyl(0.03,0.045,0.16,MAT.brass(),x,0.4,0.32,blockG,12);
@@ -16451,51 +16450,53 @@ function buildLubrication(){
     film.rotation.z=Math.PI/2; film.castShadow=false; camFilms.push(film);
   });
   var drainFlows=[
-    flowChem(curveOf([[0.5,3.25,0.35],[0.78,2.45,0.52],[0.62,1.4,0.45],
-        [0.3,0.72,0.4]]),9,0.062,0.85,root,3,
+    flowChem(curveOf([[0.6,3.25,0.18],[0.62,2.45,0.2],[0.6,1.4,0.2],
+        [0.45,0.74,0.3]]),9,0.062,0.85,root,3,
       [[0,0xff3d00,0xdc2626,1.2],[1,0xff7a1f,0xea580c,1.1]],0.97),
-    flowChem(curveOf([[-1.62,3.2,0.3],[-1.85,2.25,0.48],[-1.62,1.35,0.42],
-        [-1.55,0.72,0.4]]),9,0.062,0.85,root,3,
+    flowChem(curveOf([[-1.68,3.2,0.18],[-1.7,2.25,0.2],[-1.68,1.35,0.2],
+        [-1.55,0.72,0.32]]),9,0.062,0.85,root,3,
       [[0,0xff3d00,0xdc2626,1.2],[1,0xff7a1f,0xea580c,1.1]],0.97)];
   var filterGlass=mesh(new THREE.CylinderGeometry(0.348,0.348,0.82,30,1,
     true,-0.85,1.7),std(0xbfe3f2,0.08,0,{transparent:true,opacity:0.2,
     side:THREE.DoubleSide}),0,0,0,filterG);
   filterGlass.castShadow=false;
-  var flowFilterIn=flowChem(curveOf([[0.24,-0.32,0.22],[0.12,-0.05,0.24],
-      [0,0.3,0.2],[0,0.48,0.12]]),8,0.062,0.95,filterG,2,
+  var flowFilterIn=flowChem(curveOf([[0.15,-0.4,0.1],[0.1,-0.1,0.12],
+      [0,0.25,0.08],[0,0.46,0.04]]),8,0.062,0.95,filterG,2,
     [[0,0xff7a1f,0xea580c,1.1],[1,0xffd166,0xffb703,1.1]],0.97);
-  label(sumpG,0.75,-0.42,0.65,"سمپ کے اندر: آئل + اسٹرینر","Inside Sump: Oil + Strainer",0);
-  label(root,0,1.72,0.72,"آئل جیٹ — پسٹن کے نیچے","Oil Jets Under Pistons",3);
-  label(root,0.95,2.7,0.65,"واپسی آئل سمپ میں","Oil Drains Back to Sump",3);
-  label(filterG,0,-0.85,0.45,"فلٹر کے اندر: پلیٹڈ کاغذ","Inside Filter: Pleated Paper",2);
+  label(sumpG,0.35,-0.66,0.6,"آئل اسٹرینر (پک اپ)","Oil Strainer (Pickup)",0);
+  label(root,-0.55,1.3,0.72,"آئل جیٹ — پسٹن کے نیچے","Oil Jets Under Pistons",3);
+  label(root,-1.68,2.62,0.65,"واپسی آئل سمپ میں","Oil Drains Back to Sump",3);
+  label(filterG,0.72,0.05,0.4,"فلٹر کے اندر: پلیٹڈ کاغذ","Inside Filter: Pleated Paper",2);
   reg(sumpG,0,new THREE.Vector3(0,-0.6,0.3));
   reg(pumpG,1,new THREE.Vector3(0.55,-0.15,0.45));
   reg(filterG,2,new THREE.Vector3(0.5,0.45,0.4));
   reg(galleryG,3,new THREE.Vector3(0,0.25,0.65));
   reg(blockG,3,null);
-  label(sumpG,-0.4,-0.15,0.6,"آئل سمپ + اسٹرینر","Oil Sump + Strainer",0);
+  label(sumpG,-1.02,-0.42,0.62,"آئل سمپ","Oil Sump",0);
   label(pumpG,0,0.72,0.3,"آئل پمپ","Oil Pump",1);
-  label(pumpG,0.55,0.15,0.45,"پریشر ریلیف والو","Pressure Relief Valve",1);
+  label(pumpG,0.62,0.44,0.45,"پریشر ریلیف والو","Pressure Relief Valve",1);
   label(filterG,0,0.85,0.2,"آئل فلٹر","Oil Filter",2);
-  label(galleryG,-0.55,1.95,0.65,"آئل گیلریاں","Oil Galleries",3);
+  label(galleryG,-1.78,1.5,0.7,"آئل گیلریاں","Oil Galleries",3);
   label(blockG,0,2.55,0.3,"کیم + راکر تک آئل","Oil to Cam + Rocker",3);
-  label(root,0.68,2.18,0.62,"آئل پریشر سوئچ","Oil Pressure Switch",3);
-  /* full circuit: sump -> strainer -> pump -> filter -> galleries ->
-     bearings/cam -> drain back to sump; hot orange-red cools to gold */
-  var flowSump=flowChem(curveOf([[-1.55,0.66,0.4],[-0.7,0.52,0.44],
-      [0.2,0.54,0.38]]),10,0.068,0.75,root,0,
+  label(root,0.42,2.02,0.65,"آئل پریشر سوئچ","Oil Pressure Switch",3);
+  /* full circuit: sump -> strainer -> pump -> cooler -> filter ->
+     galleries -> bearings/cam -> drain back to sump; the oil leaves
+     the engine hot red-orange and returns cooled gold */
+  var flowSump=flowChem(curveOf([[-1.55,0.66,0.36],[-0.7,0.5,0.38],
+      [-0.2,0.42,0.3]]),10,0.068,0.75,root,0,
     [[0,0xff5a1f,0xdc2626,1.15],[1,0xff8a1f,0xea580c,1.1]],0.97);
-  var flowPickup=flowChem(curveOf([[0.2,0.56,0.38],[0.55,0.95,0.42],
-      [0.95,1.12,0.46],[1.42,1.3,0.5]]),9,0.07,0.9,root,1,
+  var flowPickup=flowChem(curveOf([[-0.2,0.5,0.16],[-0.2,0.74,0.16],
+      [0.1,0.9,0.28],[0.65,1.0,0.38],[1.12,1.19,0.47],[1.42,1.3,0.5]]),
+    9,0.07,0.9,root,1,
     [[0,0xff8a1f,0xea580c,1.1],[1,0xf59e0b,0xd97706,1.05]],0.97);
-  var flowPressure=flowChem(curveOf([[1.68,1.5,0.55],[1.9,1.62,0.55],
-      [2.15,1.8,0.55],[2.3,1.72,0.55]]),9,0.07,0.9,root,1,
+  var flowPressure=flowChem(curveOf([[1.68,1.55,0.58],[1.95,1.62,0.6],
+      [2.15,1.45,0.62]]),5,0.07,0.9,root,1,
     [[0,0xff3d00,0xdc2626,1.2],[1,0xff7a1f,0xea580c,1.1]],0.97);
   /* through the oil cooler: hot red-orange in at the top, cooled
      gold/amber out at the bottom, on its way back into the engine */
-  var flowCooler=flowChem(curveOf([[2.18,1.66,0.62],[2.2,1.38,0.66],
-      [2.35,1.12,0.68],[2.5,0.88,0.66],[2.52,1.2,0.62],[2.45,1.68,0.6]]),
-    12,0.068,0.8,root,2,
+  var flowCooler=flowChem(curveOf([[2.15,1.45,0.64],[2.18,1.12,0.66],
+      [2.35,0.92,0.66],[2.5,1.12,0.64],[2.55,1.45,0.58],[2.5,1.68,0.56]]),
+    9,0.068,0.8,root,2,
     [[0,0xff3d00,0xdc2626,1.25],[0.45,0xff7a1f,0xea580c,1.15],
      [0.75,0xf59e0b,0xd97706,1.1],[1,0xffd166,0xffb703,1.15]],0.97);
   var flowFilter=flowChem(filterOut.userData.curve,10,0.07,0.85,root,2,
@@ -17170,7 +17171,7 @@ var rafId=null,lastTs=null,lastFrameAt=0;
 var forceFrames=0,lastW=0,lastH=0,lastRenderTs=0;
 /* wall-clock anchor for state.time: particle position is a function of
    real elapsed time, not of how many frames the device managed to draw */
-var wallAnchor=null,timeAnchor=0,tickErrLogged=false;
+var tickErrLogged=false,frameCount=0,watchdogId=null;
 /* No reduced-motion freeze here: it left the oil dots standing still
    even after tapping Play. Playing is the default; Pause stops it. */
 
@@ -17359,23 +17360,21 @@ function frame(ts){
   lastRenderTs=lastFrameAt;
   if(stage.clientWidth&&stage.clientHeight&&
      (stage.clientWidth!==lastW||stage.clientHeight!==lastH)) resize();
-  /* Time comes from the wall clock (performance.now), never from the
-     rAF timestamp alone: after a long synchronous topic build, the
-     pending rAF timestamp predates kick()'s performance.now() by up
-     to ~0.5s, which made dt negative, state.time negative, the oil
-     flow u negative, getPointAt throw — and the old catch nulled
-     cur.tick forever, freezing every dot while Pause/Slow showed.
-     dt is clamped to [0,0.25] and state.time is anchored to real
-     elapsed time, so dots circulate at Slow even at low frame rates. */
+  /* Time ACCUMULATES from the wall clock, frame by frame. The old
+     wall-anchor scheme re-anchored whenever the gap since the last
+     frame exceeded 1s and discarded that whole gap: on a phone
+     where one heavy 3D frame takes over a second, EVERY frame
+     re-anchored, state.time never advanced, and the oil dots stood
+     frozen while drag-rotate and Pause/Play still worked. Now each
+     frame adds its real gap (capped at 0.5s so returning from a
+     hidden tab does not teleport the dots), so circulation moves
+     visibly at any frame rate. dt for camera easing caps at 0.25. */
   var nowMs=performance.now();
-  var dt=lastTs===null?0.016:Math.max(0,Math.min((nowMs-lastTs)/1000,0.25));
-  if(state.playing){
-    if(wallAnchor===null||(lastTs!==null&&nowMs-lastTs>1000)){
-      wallAnchor=nowMs; timeAnchor=state.time;
-    }
-    state.time=timeAnchor+Math.max(0,(nowMs-wallAnchor)/1000)*state.speed;
-  }else wallAnchor=null;
+  var gapSec=lastTs===null?0.016:Math.max(0,(nowMs-lastTs)/1000);
+  var dt=Math.min(gapSec,0.25);
+  if(state.playing) state.time+=Math.min(gapSec,0.5)*state.speed;
   lastTs=nowMs;
+  frameCount++;
   if(cur.tick){ try{ cur.tick(state.time,dt,state); }
     catch(e){ /* never kill the tick: one bad frame must not freeze
                  the model for the rest of the lesson */
@@ -17642,16 +17641,30 @@ canvas.addEventListener("wheel",function(e){
   var factor=Math.exp(Math.max(-0.7,Math.min(0.7,e.deltaY*unit)));
   zoomAt(e.clientX,e.clientY,factor);
 },{passive:false});
-/* Watchdog: if rAF stalls over 200ms (occluded stage, throttled or
-   backgrounded webview, panel partly offscreen) a plain timer drives
-   the same frame. state.time is wall-clock anchored, so the dots
-   advance by real elapsed time at Slow and Fast alike. */
-setInterval(function(){
-  if(state.active&&performance.now()-lastFrameAt>200){
-    if(rafId!==null){ cancelAnimationFrame(rafId); rafId=null; }
-    frame(performance.now());
-  }
-},50);
+/* Watchdog interval: renders the frame itself whenever rAF has not
+   fired for 90ms (occluded stage, throttled webview, panel partly
+   offscreen). ensureWatchdog() is called at load AND unconditionally
+   on every topic open / activation, so the loop can never be left
+   unstarted. state.time accumulates per frame, so timer-driven
+   frames circulate the oil exactly like rAF frames. */
+function ensureWatchdog(){
+  if(watchdogId!==null) return;
+  watchdogId=setInterval(function(){
+    if(state.active&&performance.now()-lastFrameAt>90){
+      if(rafId!==null){ cancelAnimationFrame(rafId); rafId=null; }
+      frame(performance.now());
+    }
+  },50);
+}
+ensureWatchdog();
+window.__model3dDebug=function(){
+  return {active:state.active,playing:state.playing,speed:state.speed,
+    topic:state.topic,step:state.step,time:+state.time.toFixed(3),
+    frames:frameCount,lastFrameAgoMs:Math.round(performance.now()-lastFrameAt),
+    rafPending:rafId!==null,watchdog:watchdogId!==null,
+    drawCalls:renderer.info.render.calls,
+    triangles:renderer.info.render.triangles};
+};
 window.addEventListener("resize",function(){
   if(state.active){ resize(); startLoop(); }
 });
@@ -17660,8 +17673,9 @@ window.__model3d={
   setTopic:function(topic,lang){
     state.lang=lang||state.lang;
     state.active=true; stage.hidden=false;
-    wallAnchor=null; lastTs=null;
-    if(topic===state.topic&&cur){ applyHighlight(); kick(); return; }
+    lastTs=null;
+    ensureWatchdog();
+    if(topic===state.topic&&cur){ applyHighlight(); kick(); startLoop(); return; }
     state.topic=topic;
     state.autoStep=-1;
     try{ buildTopic(topic); }
@@ -17672,6 +17686,7 @@ window.__model3d={
       return;
     }
     kick();
+    startLoop();
     requestAnimationFrame(function(){ kick(); });
   },
   retry:function(topic,lang){
@@ -17708,15 +17723,16 @@ window.__model3d={
   setPlaying:function(playing,speed,lite){
     state.playing=!!playing;
     state.speed=speed||1;
-    wallAnchor=null; /* re-anchor: no time jump on pause/speed change */
+    lastTs=null; /* no time jump on pause/speed change */
     if(lite!==undefined&&lite!==state.lite){ state.lite=!!lite; resize(); }
     startLoop();
   },
   setActive:function(on){
     state.active=!!on;
-    wallAnchor=null; lastTs=null;
-    if(state.active) kick();
-  }
+    lastTs=null;
+    if(state.active){ ensureWatchdog(); kick(); startLoop(); }
+  },
+  debug:function(){ return window.__model3dDebug(); }
 };
 /* restored session: main script already opened a lesson before we loaded */
 if(!stage.hidden){
@@ -17733,7 +17749,9 @@ if(!stage.hidden){
     catch(e){ if(window.console) console.error(e); cur=null;
       if(window.__daeModelFailed) window.__daeModelFailed("build"); return; }
     state.active=true;
+    ensureWatchdog();
     kick();
+    startLoop();
   }
 }
 })();
