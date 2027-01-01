@@ -1444,6 +1444,26 @@ body.topic-model .canvas-wrap{flex:none;height:clamp(360px,54dvh,560px);
   background:rgba(10,34,51,.72);color:#eaf4f8;font:inherit;font-size:.8rem;
   font-weight:700;line-height:1.6;backdrop-filter:blur(4px)}
 .view-reset:hover,.view-reset:focus-visible{background:var(--amber);color:#1c1206}
+.elec-switch{position:absolute;bottom:10px;inset-inline-start:10px;z-index:6;
+  display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:4px 16px 4px 8px;
+  border-radius:999px;border:2px solid rgba(255,255,255,.7);cursor:pointer;
+  background:rgba(10,34,51,.82);color:#eaf4f8;font:inherit;font-size:.92rem;
+  font-weight:800;line-height:1.55;backdrop-filter:blur(4px);
+  box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.elec-switch[hidden]{display:none}
+.elec-switch .es-track{flex:none;width:52px;height:30px;border-radius:999px;position:relative;
+  background:#b4232a;border:2px solid rgba(255,255,255,.75);transition:background .18s}
+.elec-switch .es-knob{position:absolute;top:2px;inset-inline-start:2px;width:22px;height:22px;
+  border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.45);transition:transform .18s}
+.elec-switch.on .es-track{background:#1e9e57}
+.elec-switch.on .es-knob{transform:translateX(22px)}
+html[dir="rtl"] .elec-switch.on .es-knob{transform:translateX(-22px)}
+.elec-switch .es-state{color:#7dffb0}
+.elec-switch:not(.on) .es-state{color:#ff9d94}
+@media(max-width:759px){
+  .elec-switch{bottom:8px;inset-inline-start:8px;min-height:48px;font-size:.84rem;padding:3px 13px 3px 7px}
+  .model-hint{max-width:calc(100% - 190px)}
+}
 .history-stage .view-reset{display:none}
 .history-stage.three-on .view-reset{display:inline-flex}
 .model-labels{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
@@ -2015,6 +2035,7 @@ html[dir="ltr"] .reel-body p{line-height:1.6}
             <div class="model-labels" id="modelLabels" aria-hidden="true"></div>
             <span class="model-hint" id="modelHint" aria-hidden="true"></span>
             <button type="button" class="view-reset" id="resetViewBtn"></button>
+            <button type="button" class="elec-switch on" id="elecSwitchBtn" hidden aria-pressed="true"><span class="es-track" aria-hidden="true"><span class="es-knob"></span></span><span id="elecSwitchLbl"></span></button>
             <div class="model-fallback" id="modelFallback" hidden>
               <div class="mf-diagram" id="mfDiagram"></div>
               <p class="mf-text" id="mfText"></p>
@@ -17530,20 +17551,47 @@ function eWire(ctx,pts,color,r,part,opts){
     }
     eReg(g,part);
     var speed=opts.speed||0.14, rev=opts.reverse||0;
+    if(m.material&&m.material.emissive) m.material.emissive=new THREE.Color(color);
     ctx.anims.push(function(t){
-      var dir=rev?(Math.sin(t*Math.PI*2/rev)>0?1:-1):1;
+      var pw=ctx.power, ft=ctx.flowT;
+      var dir=rev?(Math.sin(ft*Math.PI*2/rev)>0?1:-1):1;
       var active=(typeof state!=="undefined"&&state.step===part);
+      mat.opacity=0.96*pw;
+      if(m.material&&m.material.emissiveIntensity!==undefined)
+        m.material.emissiveIntensity=0.16*pw;
       for(var i=0;i<dots.length;i++){
-        var u=((t*speed*dir+i/count)%1+1)%1;
+        dots[i].visible=pw>0.03;
+        if(!dots[i].visible) continue;
+        var u=((ft*speed*dir+i/count)%1+1)%1;
         dots[i].position.copy(curve.getPointAt(u));
-        dots[i].scale.setScalar(active?1.45:1);
+        dots[i].scale.setScalar((active?1.45:1)*(0.45+0.55*pw));
       }
     });
   }
   return m;
 }
-/* smooth cable route: from terminal A up/over to terminal B */
-function eRoute(a,b,lift,z){
+/* neat loom route: terminal -> out-stub -> straight along the cable
+   tray in its own lane -> up to the other terminal */
+var ECTX=null;
+function eRoute(a,b){
+  var ctx=ECTX, lane=ctx?(ctx.lane++):0;
+  if(Math.abs(a[0]-b[0])<0.34&&Math.abs(a[1]-b[1])<0.5){
+    var mz=Math.max(a[2],b[2])+0.22;
+    return [a,[a[0],a[1]+0.1,mz],[(a[0]+b[0])/2,Math.max(a[1],b[1])+0.16,mz],
+            [b[0],b[1]+0.1,mz],b];
+  }
+  var back=(a[2]<0.12&&b[2]<0.12);
+  var laneZ=back?(-0.66-0.08*(lane%3)):(0.76+0.08*(lane%3));
+  var laneY=back?(1.02+0.1*(lane%3)):(0.865+0.04*(lane%3));
+  var stubA=back?Math.min(a[2]-0.32,-0.52):Math.max(a[2]+0.3,0.5);
+  var stubB=back?Math.min(b[2]-0.32,-0.52):Math.max(b[2]+0.3,0.5);
+  return [a,[a[0],a[1]+0.04,stubA],
+          [a[0],(a[1]+laneY)/2,laneZ],[a[0],laneY,laneZ],
+          [b[0],laneY,laneZ],[b[0],(b[1]+laneY)/2,laneZ],
+          [b[0],b[1]+0.04,stubB],b];
+}
+/* HT ignition leads keep their real top arc, tower to tower */
+function eArc(a,b,lift,z){
   z=(z===undefined?Math.max(a[2],b[2])+0.12:z);
   lift=lift||0.22;
   return [a,[a[0],a[1]+lift,z],[(a[0]+b[0])/2,Math.max(a[1],b[1])+lift+0.08,z],
@@ -17613,7 +17661,7 @@ function eFuseSwitch(ctx,x,z,part,switchKind){
     box(0.035,0.3,0.015,MAT.steel(),0,-0.12,0,key);
     var bow=tor(0.075,0.022,MAT.plastic(),0,0.1,0,key);
     ePlate(g,0.34,0.14,["IGNITION"],"#123a4f","#ffffff",0.38,0.5,0.02);
-    ctx.anims.push(function(t){ key.rotation.z=0.5+0.28*Math.sin(t*1.1); });
+    ctx.anims.push(function(){ key.rotation.z=-0.55+1.1*ctx.power; });
   }else{
     box(0.3,0.42,0.16,MAT.plastic(),0.38,0.82,-0.02,g);                /* toggle switch */
     cyl(0.07,0.07,0.05,MAT.chrome(),0.38,0.9,0.08,g,18).rotation.x=Math.PI/2;
@@ -17622,7 +17670,7 @@ function eFuseSwitch(ctx,x,z,part,switchKind){
     arm.rotation.x=0.35;
     sph(0.06,MAT.red(),0,0.3,0.11,lever);
     ePlate(g,0.3,0.14,["ON · OFF"],"#123a4f","#ffffff",0.38,0.52,0.02);
-    ctx.anims.push(function(t){ lever.rotation.x=(Math.sin(t*1.4)>0?-0.32:0.32); });
+    ctx.anims.push(function(){ lever.rotation.x=0.42-0.84*ctx.power; });
   }
   /* terminals under the plate: in (from battery) and out (to load) */
   [-0.42,0.38].forEach(function(dx){
@@ -17631,6 +17679,16 @@ function eFuseSwitch(ctx,x,z,part,switchKind){
   });
   box(0.09,0.5,0.09,MAT.steelDark(),-0.5,0.25,-0.18,g);
   box(0.09,0.5,0.09,MAT.steelDark(),0.5,0.25,-0.18,g);
+  var indLamp=sph(0.055,elecGlow(0x37e08b,2.2),0.38,1.08,0.06,g);
+  indLamp.castShadow=false;
+  tor(0.062,0.018,MAT.chrome(),0.38,1.08,0.06,g);
+  ePlate(g,0.44,0.15,["TAP SWITCH"],"#b4232a","#ffffff",0.38,0.3,0.02);
+  ctx.anims.push(function(){
+    indLamp.material.emissiveIntensity=0.12+2.6*ctx.power;
+    indLamp.material.emissive=new THREE.Color(ctx.on?0x37e08b:0xff4444);
+  });
+  g.userData.elecSwitch=true;
+  g.traverse(function(o){ o.userData.elecSwitch=true; });
   eReg(g,part);
   return {g:g,inT:[x-0.42,ELEC_BENCH+0.14,z+0.05],outT:[x+0.38,ELEC_BENCH+0.14,z+0.05]};
 }
@@ -17655,10 +17713,15 @@ function eBulb(ctx,x,z,part){
     cyl(0.032,0.032,0.12,MAT.brass(),dx,0.14,0.2,g,12);
     cyl(0.052,0.052,0.04,MAT.steelDark(),dx,0.2,0.2,g,6);
   });
+  ctx.bulbPos=new THREE.Vector3(x,ELEC_BENCH+1.18,z+0.15);
   ctx.anims.push(function(t){
-    var p=0.9+0.1*Math.sin(t*3.4);
+    var pw=ctx.power, p=(0.55+0.45*pw)*(0.94+0.06*Math.sin(t*3.4));
     halo.scale.setScalar(p);
-    bulb.material.emissiveIntensity=1.05+0.25*Math.sin(t*3.4);
+    halo.material.opacity=0.2*pw;
+    halo.visible=pw>0.02;
+    bulb.material.emissiveIntensity=0.04+1.25*pw*(0.92+0.08*Math.sin(t*3.4));
+    bulb.material.opacity=0.34+0.38*pw;
+    fil.material.emissiveIntensity=0.08+2.8*pw;
   });
   eReg(g,part);
   return {g:g,inT:[x-0.16,ELEC_BENCH+0.14,z+0.2],outT:[x+0.16,ELEC_BENCH+0.14,z+0.2]};
@@ -17692,6 +17755,21 @@ function eMultimeter(ctx,x,z,part,reading){
     box(0.02,0.05,0.015,MAT.ceramic(),Math.cos(a)*0.24,-0.14+Math.sin(a)*0.24,0.135,body).rotation.z=a-Math.PI/2; }
   cyl(0.045,0.045,0.06,MAT.red(),-0.16,-0.42,0.12,body,14).rotation.x=Math.PI/2;
   cyl(0.045,0.045,0.06,MAT.black(),0.16,-0.42,0.12,body,14).rotation.x=Math.PI/2;
+  var barLeds=[];
+  for(var bi2=0;bi2<5;bi2++){
+    var bl3=sph(0.032,elecGlow(bi2<3?0x37e08b:0xffb020,2),
+      -0.16+bi2*0.08,0.47,0.14,body);
+    bl3.castShadow=false; barLeds.push(bl3);
+  }
+  var pointer=grp(0,-0.14,0.18,body);
+  box(0.028,0.15,0.02,MAT.red(),0,0.06,0,pointer);
+  ctx.anims.push(function(t){
+    barLeds.forEach(function(bl3,i){
+      bl3.material.emissiveIntensity=
+        ctx.power>(i+0.5)/5?2.6:0.08;
+    });
+    pointer.rotation.z=0.9-1.5*ctx.power*(0.94+0.06*Math.sin(t*2.2));
+  });
   eReg(g,part);
   return {g:g,
     redJack:[x-0.16,ELEC_BENCH+0.2,z+0.16],
@@ -17701,15 +17779,19 @@ function eRelay(ctx,x,z,part,label){
   var g=grp(x,ELEC_BENCH,z,ctx.root);
   box(0.62,0.1,0.62,MAT.plastic(),0,0.05,0,g);                          /* socket base */
   box(0.52,0.62,0.52,MAT.plastic(),0,0.42,0,g);                         /* relay body */
-  box(0.54,0.07,0.54,MAT.black(),0,0.76,0,g);
+  box(0.46,0.09,0.46,MAT.black(),0,0.76,0,g);                           /* bevelled cap */
+  box(0.34,0.05,0.34,MAT.plastic(),0,0.82,0,g);
+  [-0.29,0.29].forEach(function(dx){ box(0.05,0.3,0.4,MAT.steelDark(),dx,0.24,0,g); });
   ePlate(g,0.42,0.34,[label||"RELAY","12V · 30A"],"#123a4f","#ffffff",0,0.44,0.27);
   var ledM=sph(0.045,elecGlow(0x37e08b,1.8),0.17,0.66,0.27,g); ledM.castShadow=false;
   [-0.2,-0.07,0.07,0.2].forEach(function(dx){                           /* socket terminals */
     cyl(0.03,0.03,0.12,MAT.brass(),dx,0.06,0.36,g,10);
   });
   ctx.anims.push(function(t){
-    ledM.material.emissiveIntensity=(Math.sin(t*2.4)>0)?2.6:0.3;
+    ledM.material.emissiveIntensity=ctx.power*((Math.sin(ctx.spinT*2.4)>0)?2.6:0.5);
   });
+  g.userData.elecSwitch=true;
+  g.traverse(function(o){ o.userData.elecSwitch=true; });
   eReg(g,part);
   return {g:g,
     t30:[x-0.2,ELEC_BENCH+0.06,z+0.36], t86:[x-0.07,ELEC_BENCH+0.06,z+0.36],
@@ -17723,9 +17805,15 @@ function eECU(ctx,x,z,part,label,open){
   box(0.68,0.2,0.22,MAT.plastic(),0,0.12,0.06,g);                       /* connector */
   for(var p=0;p<8;p++) box(0.045,0.1,0.03,MAT.brass(),-0.28+p*0.08,0.12,0.18,g);
   box(0.8,0.08,0.45,MAT.steelDark(),0,0.04,0,g);
+  [-0.56,0.56].forEach(function(dx){
+    box(0.18,0.05,0.3,MAT.aluDark(),dx,0.1,0,g);
+    cyl(0.045,0.045,0.07,MAT.black(),dx,0.11,0,g,14);
+    cyl(0.035,0.035,0.05,MAT.steelDark(),dx,0.15,0,g,6);
+  });
+  box(0.3,0.07,0.08,MAT.red(),0,0.26,0.14,g);                           /* connector latch */
   var ledM=sph(0.04,elecGlow(0x37e08b,1.8),0.36,0.82,0.17,g); ledM.castShadow=false;
   ctx.anims.push(function(t){
-    ledM.material.emissiveIntensity=(Math.sin(t*5)>0)?2.8:0.3;
+    ledM.material.emissiveIntensity=ctx.power*((Math.sin(ctx.spinT*5)>0)?2.8:0.5);
   });
   eReg(g,part);
   return {g:g,conn:[x,ELEC_BENCH+0.12,z+0.2],
@@ -17756,7 +17844,7 @@ function eSpark(ctx,x,y,z,part){
     emissive:0xffc400,emissiveIntensity:2,depthTest:false}),x,y-0.2,z,ctx.root);
   glow.castShadow=false; glow.renderOrder=6; eReg(glow,part);
   ctx.anims.push(function(t){
-    var on=(t*2.4)%1<0.45; s.visible=on; glow.visible=on;
+    var on=ctx.power>0.5&&(ctx.spinT*2.4)%1<0.45; s.visible=on; glow.visible=on;
     if(on) glow.scale.setScalar(1+0.3*Math.sin(t*26));
   });
 }
@@ -17775,11 +17863,17 @@ function eAlternator(ctx,x,z,part){
   tor(0.245,0.035,MAT.black(),0,0,0,pul);
   var hub=cyl(0.08,0.08,0.18,MAT.steel(),0,0,0,pul,16); hub.rotation.x=Math.PI/2;
   cyl(0.055,0.055,0.05,MAT.steelDark(),0,0,0.1,pul,6).rotation.x=Math.PI/2;
+  for(var fb2=0;fb2<9;fb2++){ var fa3=fb2/9*Math.PI*2;
+    var fblade=box(0.09,0.3,0.03,MAT.steelDark(),
+      Math.cos(fa3)*0.3,Math.sin(fa3)*0.3,0.47,g);
+    fblade.rotation.z=fa3-Math.PI/2; fblade.rotation.y=0.6; }
   box(0.16,0.34,0.2,MAT.aluDark(),-0.3,-0.52,0,g);                      /* mounting foot */
   box(0.16,0.34,0.2,MAT.aluDark(),0.3,-0.52,0,g);
+  cyl(0.05,0.05,0.24,MAT.black(),-0.3,-0.62,0,g,14).rotation.x=Math.PI/2;
+  cyl(0.05,0.05,0.24,MAT.black(),0.3,-0.62,0,g,14).rotation.x=Math.PI/2;
   cyl(0.04,0.04,0.16,MAT.brass(),0.3,0.34,-0.42,g,12).rotation.x=Math.PI/2; /* B+ stud */
   box(0.2,0.13,0.12,MAT.plastic(),-0.28,0.3,-0.44,g);                   /* regulator plug */
-  ctx.anims.push(function(t){ pul.rotation.z=-t*7; });
+  ctx.anims.push(function(){ pul.rotation.z=-ctx.spinT*7; });
   eReg(g,part);
   return {g:g,pulley:[x,ELEC_BENCH+0.62,z+0.58],
     bPlus:[x+0.3,ELEC_BENCH+0.96,z-0.5],plug:[x-0.28,ELEC_BENCH+0.92,z-0.5],
@@ -17822,10 +17916,19 @@ function eHeadlamp(ctx,x,z,part){
     0,0.62,0.72,g);
   beam.rotation.x=-Math.PI/2-0.14; beam.castShadow=false; beam.renderOrder=4;
   box(0.24,0.16,0.14,MAT.plastic(),0,0.72,-0.36,g);                     /* connector */
-  ctx.anims.push(function(t){ beam.material.opacity=0.13+0.05*Math.sin(t*3); });
+  [-0.16,0.16].forEach(function(dx){
+    cyl(0.032,0.032,0.12,MAT.brass(),dx,0.14,0.34,g,12);
+    cyl(0.052,0.052,0.04,MAT.steelDark(),dx,0.2,0.34,g,6);
+  });
+  ctx.bulbPos=new THREE.Vector3(x,ELEC_BENCH+0.72,z+0.5);
+  ctx.anims.push(function(t){
+    beam.material.opacity=ctx.power*(0.13+0.05*Math.sin(t*3));
+    beam.visible=ctx.power>0.02;
+    lens.material.emissiveIntensity=0.05+1.05*ctx.power;
+  });
   eReg(g,part);
   return {g:g,conn:[x,ELEC_BENCH+0.72,z-0.44],
-    inT:[x-0.1,ELEC_BENCH+0.6,z-0.44],gnd:[x+0.1,ELEC_BENCH+0.6,z-0.44]};
+    inT:[x-0.16,ELEC_BENCH+0.14,z+0.34],gnd:[x+0.16,ELEC_BENCH+0.14,z+0.34]};
 }
 function eTailLamp(ctx,x,z,part){
   var g=grp(x,ELEC_BENCH,z,ctx.root);
@@ -17836,15 +17939,19 @@ function eTailLamp(ctx,x,z,part){
   box(0.3,0.44,0.07,elecGlow(0xf59e0b,1.05),0.3,0.72,0.09,g).castShadow=false;
   for(var i=0;i<5;i++) box(0.035,0.42,0.025,MAT.black(),-0.42+i*0.12,0.72,0.14,g);
   box(0.24,0.15,0.12,MAT.plastic(),0,0.72,-0.23,g);
+  [-0.16,0.16].forEach(function(dx){
+    cyl(0.032,0.032,0.12,MAT.brass(),dx,0.14,0.3,g,12);
+    cyl(0.052,0.052,0.04,MAT.steelDark(),dx,0.2,0.3,g,6);
+  });
   ctx.anims.push(function(t){
     g.children.forEach(function(c){
       if(c.material&&c.material.emissiveIntensity!==undefined&&
          c.geometry&&c.geometry.type==="BoxGeometry"&&c.material.emissive)
-        c.material.emissiveIntensity=0.95+0.55*Math.max(0,Math.sin(t*2.8));
+        c.material.emissiveIntensity=0.06+ctx.power*(0.95+0.55*Math.max(0,Math.sin(ctx.spinT*2.8)));
     });
   });
   eReg(g,part);
-  return {g:g,inT:[x-0.09,ELEC_BENCH+0.62,z-0.3],gnd:[x+0.09,ELEC_BENCH+0.62,z-0.3]};
+  return {g:g,inT:[x-0.16,ELEC_BENCH+0.14,z+0.3],gnd:[x+0.16,ELEC_BENCH+0.14,z+0.3]};
 }
 function eGroundBolt(ctx,x,z,part){
   var g=grp(x,ELEC_BENCH+0.02,z,ctx.root);
@@ -17864,14 +17971,26 @@ function eBench(ctx,title){
   for(var i=0;i<26;i++)for(var j=0;j<7;j++)
     cyl(0.016,0.016,0.02,MAT.black(),-3.05+i*0.245,1.05+j*0.27,-0.88,root,8).rotation.x=Math.PI/2;
   box(6.7,0.09,0.12,MAT.steelDark(),0,2.98,-0.92,root);
-  var plate=ePlate(root,3.3,0.34,["AFM-133 · "+title],"#0e2a3a","#fcd34d",0,2.78,-0.86);
+  /* cable trays the loom runs in: front bench edge + pegboard back */
+  box(6.5,0.05,0.3,MAT.steelDark(),0,0.815,0.83,root);
+  box(6.5,0.09,0.04,MAT.steelDark(),0,0.85,0.97,root);
+  for(var ci2=0;ci2<9;ci2++)
+    box(0.05,0.1,0.3,MAT.black(),-3.1+ci2*0.78,0.86,0.83,root);
+  box(6.5,0.05,0.34,MAT.steelDark(),0,0.97,-0.72,root);
+  box(6.5,0.3,0.04,MAT.steelDark(),0,1.12,-0.88,root);
+  var plate=ePlate(root,3.0,0.24,["AFM-133 · "+title],"#0e2a3a","#fcd34d",0,2.84,-0.86);
   eReg(plate,-1);
   root.traverse(function(o){ if(o.isMesh&&o.userData.part===undefined) eReg(o,-1); });
 }
 function buildElec(topic){
   var n=topic-100, labels=ELEC_LABELS[n-1];
   var root=grp(0,0,0,scene);
-  var ctx={root:root,anims:[]};
+  /* live circuit state: click/tap the switch (3D part or the stage
+     button) and power eases 1<->0 in real time — bulb, current dots,
+     meters and loads all follow ctx.power / ctx.flowT / ctx.spinT */
+  var ctx={root:root,anims:[],on:true,power:1,flowT:0,spinT:0,lane:0,
+           bulbPos:null};
+  ECTX=ctx;
   var xs=[-2.32,-0.78,0.78,2.32], Z=0.05;
   eBench(ctx,["BASIC ELECTRICITY","MAGNETISM","STORAGE BATTERY","BATTERY TESTING",
     "CHARGING SYSTEM","IGNITION I","IGNITION II","STARTING SYSTEM","LIGHTING",
@@ -17887,8 +18006,7 @@ function buildElec(topic){
     var cp=eClamp(ctx,bat.plus,0xb4232a,0), cn=eClamp(ctx,bat.minus,0x1d2023,0);
     eWire(ctx,eRoute(cp,fs.inT,0.16,0.42),0xb4232a,0.042,0);
     eWire(ctx,eRoute(fs.outT,bulb.inT,0.1,0.5),0xb4232a,0.042,1);
-    eWire(ctx,[bulb.outT,[bulb.outT[0],0.95,0.62],[cn[0]+0.3,0.95,0.62],cn],
-      0x1d2023,0.042,2,{flowColor:0x38bdf8});
+    eWire(ctx,eRoute(bulb.outT,cn),0x1d2023,0.042,2,{flowColor:0x38bdf8});
     eWire(ctx,eRoute(meter.redJack,bulb.inT,0.3,0.72),0xd92d20,0.024,3,{speed:0.2});
     eWire(ctx,eRoute(meter.blackJack,bulb.outT,0.42,0.8),0x1d2023,0.024,3,
       {flowColor:0x38bdf8,speed:0.2});
@@ -17914,9 +18032,9 @@ function buildElec(topic){
     cyl(0.3,0.3,0.08,MAT.plastic(),0,1.02,0,em,24);
     var plate2=box(0.55,0.07,0.4,MAT.steel(),0,1.22,0,em);             /* lifted iron plate */
     ctx.anims.push(function(t){
-      plate2.position.y=1.16+0.09*(0.5+0.5*Math.sin(t*2.6));
+      plate2.position.y=1.1+ctx.power*(0.06+0.09*(0.5+0.5*Math.sin(ctx.spinT*2.6)));
       wind.material.emissive=new THREE.Color(0x7a3c00);
-      wind.material.emissiveIntensity=0.4+0.3*Math.sin(t*5);
+      wind.material.emissiveIntensity=ctx.power*(0.4+0.3*Math.sin(ctx.spinT*5));
     });
     eReg(em,1);
     var cp2=eClamp(ctx,bat2.plus,0xb4232a,1), cn2=eClamp(ctx,bat2.minus,0x1d2023,1);
@@ -17947,13 +18065,13 @@ function buildElec(topic){
     ePlate(db,0.56,0.18,["─▶|─ DIODE"],"#0d2b1d","#7dffb0",-0.1,0.78,0.16);
     var ledB=sph(0.11,elecGlow(0x37e08b,2),0.32,0.55,0.1,db); ledB.castShadow=false;
     cyl(0.07,0.09,0.12,MAT.plastic(),0.32,0.42,0.1,db,16);
-    ctx.anims.push(function(t){ ledB.material.emissiveIntensity=(Math.sin(t*3)>0)?2.6:0.5; });
+    ctx.anims.push(function(t){ ledB.material.emissiveIntensity=ctx.power*((Math.sin(ctx.spinT*3)>0)?2.6:0.6); });
     eReg(db,3);
     eWire(ctx,[[cableMid[0]+0.28,cableMid[1]-0.04,cableMid[2]],
       [xs[3]-0.55,ELEC_BENCH+0.48,0.45],[xs[3]-0.36,ELEC_BENCH+0.48,Z+0.1]],
       0x1d5fa8,0.04,2);
-    eWire(ctx,[[xs[3]+0.32,ELEC_BENCH+0.36,Z+0.1],[xs[3]+0.1,0.92,0.62],
-      [cn2[0]+0.2,0.92,0.62],cn2],0x1d2023,0.036,3,{flowColor:0x38bdf8});
+    eWire(ctx,eRoute([xs[3]+0.32,ELEC_BENCH+0.36,Z+0.1],cn2),
+      0x1d2023,0.036,3,{flowColor:0x38bdf8});
     break; }
   case 3: { /* battery cutaway: case / plates / electrolyte / charge-discharge */
     var cg=grp(xs[0]+0.82,ELEC_BENCH,Z,root);
@@ -17988,7 +18106,7 @@ function buildElec(topic){
         -1.1+bi*0.17,0.2,0.28,elecG); bb.castShadow=false; bubbles.push(bb);
     }
     ctx.anims.push(function(t){
-      bubbles.forEach(function(bb,i){ bb.position.y=0.16+((t*0.18+i*0.09)%0.58); });
+      bubbles.forEach(function(bb,i){ bb.visible=ctx.power>0.05; bb.position.y=0.16+((ctx.spinT*0.18+i*0.09)%0.58); });
     });
     eReg(elecG,2);
     var plus3=[xs[0]+0.82-1.05,ELEC_BENCH+1.2,Z-0.18];
@@ -17996,9 +18114,8 @@ function buildElec(topic){
     var bulb3=eBulb(ctx,xs[3],Z,3);
     var cp3=eClamp(ctx,plus3,0xb4232a,3), cn3=eClamp(ctx,minus3,0x1d2023,3);
     eWire(ctx,eRoute(cp3,bulb3.inT,0.34,0.55),0xb4232a,0.042,3,{reverse:8});
-    eWire(ctx,[bulb3.outT,[bulb3.outT[0],0.95,0.66],[cn3[0],0.95,0.66],cn3],
-      0x1d2023,0.042,3,{flowColor:0x38bdf8,reverse:8});
-    ePlate(root,1.15,0.24,["CHARGE ⇄ DISCHARGE"],"#0e2a3a","#fcd34d",xs[3],2.42,0.3);
+    eWire(ctx,eRoute(bulb3.outT,cn3),0x1d2023,0.042,3,{flowColor:0x38bdf8,reverse:8});
+    ePlate(root,1.15,0.24,["CHARGE ⇄ DISCHARGE"],"#0e2a3a","#fcd34d",xs[3],2.3,-0.84);
     break; }
   case 4: { /* hydrometer in cell, charger + load tester + meter on one battery */
     var bat4=eBattery(ctx,xs[0]+0.3,Z,0);
@@ -18022,11 +18139,16 @@ function buildElec(topic){
       var d=eDial(g,0.23,0,0.72,0.28,reading);
       var l1=sph(0.04,elecGlow(0xff4444,1.6),-0.2,0.3,0.28,g); l1.castShadow=false;
       var l2=sph(0.04,elecGlow(0x37e08b,1.6),0.2,0.3,0.28,g); l2.castShadow=false;
+      var handle2=tor(0.24,0.03,MAT.black(),0,1.02,0,g,Math.PI);
+      handle2.scale.y=0.6;
+      for(var vt=0;vt<4;vt++) box(0.5,0.03,0.02,MAT.black(),0,0.14+vt*0.07,0.27,g);
+      cyl(0.07,0.07,0.07,MAT.black(),0,0.42,0.28,g,18).rotation.x=Math.PI/2;
       ePlate(g,0.6,0.17,[title],"#0e2a3a","#fcd34d",0,1.12,0.1);
       box(0.7,0.08,0.55,MAT.steelDark(),0,0.04,0,g);
       ctx.anims.push(function(t){
-        d.userData.needle.rotation.z=-0.85+1.15*(0.5+0.5*Math.sin(t*0.8+part));
-        l2.material.emissiveIntensity=(Math.sin(t*3+part)>0)?2.4:0.4;
+        d.userData.needle.rotation.z=-0.95+ctx.power*(0.35+1.0*(0.5+0.5*Math.sin(ctx.spinT*0.8+part)));
+        l1.material.emissiveIntensity=0.1+1.6*(1-ctx.power);
+        l2.material.emissiveIntensity=ctx.power*((Math.sin(ctx.spinT*3+part)>0)?2.4:0.6);
       });
       eReg(g,part);
       return {red:[x-0.22,ELEC_BENCH+0.12,Z+0.26],black:[x+0.22,ELEC_BENCH+0.12,Z+0.26]};
@@ -18052,7 +18174,7 @@ function buildElec(topic){
     cyl(0.1,0.1,0.2,MAT.steel(),0,0,0,crankSpin,16).rotation.x=Math.PI/2;
     box(0.08,0.6,0.05,MAT.steelDark(),0,0,0.07,crankSpin);
     ePlate(crank,0.62,0.18,["CRANK PULLEY"],"#123a4f","#ffffff",0,-0.55,0.1);
-    ctx.anims.push(function(t){ crankSpin.rotation.z=-t*3.5; });
+    ctx.anims.push(function(t){ crankSpin.rotation.z=-ctx.spinT*3.5; });
     eReg(crank,0);
     var alt=eAlternator(ctx,xs[1]+0.35,Z,1);
     /* belt joining crank pulley to alternator pulley */
@@ -18080,16 +18202,15 @@ function buildElec(topic){
     });
     eWire(ctx,eRoute([xs[2]+0.3,ELEC_BENCH+0.9,Z+0.05],reg5.connL,0.3,0.5),
       0xb4232a,0.036,3);
-    eWire(ctx,[alt.bPlus,[alt.bPlus[0],2.35,0.35],[cp5[0]+0.4,2.35,0.35],cp5],
-      0xb4232a,0.05,1);
+    eWire(ctx,eRoute(alt.bPlus,cp5),0xb4232a,0.05,1);
     eWire(ctx,eRoute(reg5.connR,cp5,0.75,0.72),0xf2b01e,0.026,3,{speed:0.2});
-    eWire(ctx,[[xs[1]+0.35,ELEC_BENCH+0.12,Z+0.2],[xs[1]-0.6,0.92,0.66],
-      [cn5[0]+0.2,0.92,0.66],cn5],0x1d2023,0.045,1,{flowColor:0x38bdf8});
+    eWire(ctx,eRoute([xs[1]+0.35,ELEC_BENCH+0.12,Z+0.2],cn5),
+      0x1d2023,0.045,1,{flowColor:0x38bdf8});
     break; }
   case 6: { /* CB ignition: battery/switch -> coil -> points -> distributor/plugs */
-    var bat6=eBattery(ctx,xs[0]-0.25,Z,0,0.88);
-    var sw6=eFuseSwitch(ctx,xs[0]+0.62,Z-0.25,0,"key");
-    sw6.g.scale.setScalar(0.72); sw6.g.position.y=ELEC_BENCH+0.18;
+    var bat6=eBattery(ctx,xs[0]-0.34,Z,0,0.84);
+    var sw6=eFuseSwitch(ctx,xs[0]+0.66,Z-0.25,0,"key");
+    sw6.g.scale.setScalar(0.66); sw6.g.position.y=ELEC_BENCH+0.18;
     var coil6=eCoil(ctx,xs[1],Z,1);
     /* distributor with cap lifted beside it so points are visible */
     var dist=grp(xs[2],ELEC_BENCH,Z,root);
@@ -18102,10 +18223,15 @@ function buildElec(topic){
     cyl(0.055,0.055,0.05,MAT.chrome(),0.55,0.045,0,arm6,14);
     cyl(0.055,0.055,0.05,MAT.chrome(),0.55,-0.06,0.14,dist,14);
     var cond6=cyl(0.09,0.09,0.3,MAT.alu(),-0.34,1.02,-0.12,dist,16);
+    var rotor6=grp(0,1.08,0,dist);
+    box(0.52,0.07,0.16,MAT.plastic(),0.1,0,0,rotor6);
+    box(0.12,0.05,0.1,MAT.brass(),0.36,0.05,0,rotor6);
+    cyl(0.07,0.09,0.14,MAT.plastic(),0,0.05,0,rotor6,14);
+    ctx.anims.push(function(){ rotor6.rotation.y=-ctx.spinT*3.4; });
     ePlate(dist,0.66,0.18,["CB POINTS + CONDENSER"],"#123a4f","#ffffff",0,0.32,0.42);
     ctx.anims.push(function(t){
-      cam6.rotation.z=t*3.4;
-      arm6.rotation.z=Math.max(0,Math.sin(t*6.8))*0.15;
+      cam6.rotation.z=ctx.spinT*3.4;
+      arm6.rotation.z=Math.max(0,Math.sin(ctx.spinT*6.8))*0.15*ctx.power;
     });
     eReg(dist,2);
     var cap6=grp(xs[2]+0.05,ELEC_BENCH+1.62,Z-0.3,root);
@@ -18122,12 +18248,12 @@ function buildElec(topic){
     eWire(ctx,eRoute([xs[0]+0.9,ELEC_BENCH+0.3,Z-0.1],coil6.plus,0.3,0.55),0xb4232a,0.036,0);
     eWire(ctx,eRoute(coil6.minus,[xs[2]-0.32,ELEC_BENCH+0.98,Z+0.14],0.18,0.5),
       0x2e7d46,0.03,2,{speed:0.26});
-    eWire(ctx,[[xs[2]+0.23,ELEC_BENCH+0.86,Z+0.14],[xs[2]+0.3,0.92,0.6],
-      [cn6[0]+0.2,0.92,0.6],cn6],0x1d2023,0.036,2,{flowColor:0x38bdf8});
-    eWire(ctx,eRoute(coil6.ht,[xs[2]+0.05,ELEC_BENCH+1.95,Z-0.3],0.32,0.3),
+    eWire(ctx,eRoute([xs[2]+0.23,ELEC_BENCH+0.86,Z+0.14],cn6),
+      0x1d2023,0.036,2,{flowColor:0x38bdf8});
+    eWire(ctx,eArc(coil6.ht,[xs[2]+0.05,ELEC_BENCH+1.95,Z-0.3],0.32,0.3),
       0xd92d20,0.045,3,{speed:0.3});
     capTerms.forEach(function(ct,i){
-      eWire(ctx,eRoute(ct,head6.terms[i],0.22,0.42),0x1d2023,0.04,3,{speed:0.3});
+      eWire(ctx,eArc(ct,head6.terms[i],0.22,0.42),0x1d2023,0.04,3,{speed:0.3});
     });
     eSpark(ctx,xs[3]-0.51,ELEC_BENCH+0.62,Z+0.34,3);
     break; }
@@ -18136,16 +18262,16 @@ function buildElec(topic){
     var tw=gear(0.46,0.1,24,MAT.steelDark(),wheel7);
     cyl(0.15,0.15,0.18,MAT.alu(),0,0,0,wheel7,20).rotation.x=Math.PI/2;
     ePlate(wheel7,0.7,0.18,["CRANK WHEEL"],"#123a4f","#ffffff",0,-0.72,0.12);
-    ctx.anims.push(function(t){ tw.rotation.z=-t*4.2; });
+    ctx.anims.push(function(t){ tw.rotation.z=-ctx.spinT*4.2; });
     eReg(wheel7,0);
     var probe7=grp(xs[0]+0.52,ELEC_BENCH+1.02,Z,root);
     var pr=cyl(0.065,0.085,0.46,MAT.plastic(),0,0,0,probe7,14); pr.rotation.z=0.85;
     box(0.2,0.15,0.17,MAT.plastic(),0.2,0.18,0,probe7);
     var pl7=sph(0.042,elecGlow(0xffb020,1.8),0.2,0.18,0.1,probe7); pl7.castShadow=false;
-    ctx.anims.push(function(t){ pl7.material.emissiveIntensity=(Math.sin(t*16)>0)?2.8:0.2; });
+    ctx.anims.push(function(t){ pl7.material.emissiveIntensity=ctx.power*((Math.sin(ctx.spinT*16)>0)?2.8:0.3); });
     eReg(probe7,0);
-    var bat7=eBattery(ctx,xs[1]-0.48,Z-0.42,1,0.58);
-    var ecu7=eECU(ctx,xs[1]+0.3,Z,1,"IGNITER · ECU");
+    var bat7=eBattery(ctx,xs[1]-0.58,Z-0.42,1,0.54);
+    var ecu7=eECU(ctx,xs[1]+0.38,Z,1,"IGNITER · ECU");
     var pack=grp(xs[2],ELEC_BENCH,Z,root);
     box(1.05,0.34,0.5,MAT.plastic(),0,0.42,0,pack);                      /* coil pack */
     box(0.95,0.08,0.6,MAT.steelDark(),0,0.06,0,pack);
@@ -18157,7 +18283,8 @@ function buildElec(topic){
       cyl(0.05,0.05,0.1,MAT.rubber(),px2,0.92,0,pack,12);
       packTerms.push([xs[2]+px2,ELEC_BENCH+0.97,Z]);
     }
-    ePlate(pack,0.7,0.18,["COIL PACK"],"#123a4f","#ffffff",0,0.42,0.27);
+    for(var rb=0;rb<5;rb++) box(0.04,0.3,0.54,MAT.black(),-0.44+rb*0.22,0.42,0,pack);
+    ePlate(pack,0.7,0.18,["COIL PACK"],"#123a4f","#ffffff",0,0.42,0.29);
     eReg(pack,2);
     var head7=ePlugHead(ctx,xs[3],Z,3,4);
     var cp7=eClamp(ctx,bat7.plus,0xb4232a,1), cn7=eClamp(ctx,bat7.minus,0x1d2023,1);
@@ -18167,16 +18294,16 @@ function buildElec(topic){
     eWire(ctx,eRoute(ecu7.connR,[xs[2]-0.72,ELEC_BENCH+0.42,Z],0.16,0.5),
       0x2e7d46,0.032,2,{speed:0.3});
     packTerms.forEach(function(pt,i){
-      eWire(ctx,eRoute(pt,head7.terms[i],0.26,0.45),0xd92d20,0.042,3,{speed:0.32});
+      eWire(ctx,eArc(pt,head7.terms[i],0.26,0.45),0xd92d20,0.042,3,{speed:0.32});
     });
-    eWire(ctx,[[xs[3],ELEC_BENCH+0.14,Z+0.3],[xs[3]-0.4,0.92,0.66],
-      [cn7[0]+0.2,0.92,0.66],cn7],0x1d2023,0.04,3,{flowColor:0x38bdf8});
+    eWire(ctx,eRoute([xs[3],ELEC_BENCH+0.14,Z+0.3],cn7),
+      0x1d2023,0.04,3,{flowColor:0x38bdf8});
     eSpark(ctx,xs[3]+0.17,ELEC_BENCH+0.62,Z+0.34,3);
     break; }
   case 8: { /* battery/switch -> solenoid -> starter -> pinion/flywheel */
-    var bat8=eBattery(ctx,xs[0]-0.2,Z,0,0.95);
-    var sw8=eFuseSwitch(ctx,xs[0]+0.68,Z-0.3,0,"key");
-    sw8.g.scale.setScalar(0.66); sw8.g.position.y=ELEC_BENCH+0.22;
+    var bat8=eBattery(ctx,xs[0]-0.34,Z,0,0.88);
+    var sw8=eFuseSwitch(ctx,xs[0]+0.7,Z-0.3,0,"key");
+    sw8.g.scale.setScalar(0.6); sw8.g.position.y=ELEC_BENCH+0.22;
     /* starter assembly centre: solenoid (step1) on motor (step2) */
     var starter=grp(1.15,ELEC_BENCH+0.58,Z,root);
     var motorG=grp(0,0,0,starter);
@@ -18186,6 +18313,13 @@ function buildElec(topic){
     var rear8=cyl(0.3,0.36,0.18,MAT.aluDark(),-0.72,0,0,motorG,26); rear8.rotation.z=Math.PI/2;
     var nose8=cyl(0.17,0.32,0.4,MAT.aluDark(),0.52,0,0,motorG,26); nose8.rotation.z=Math.PI/2;
     box(0.9,0.34,0.5,MAT.steelDark(),-0.1,-0.5,0,motorG);
+    [-0.55,0.28].forEach(function(dx){
+      var band2=cyl(0.375,0.375,0.09,MAT.steelDark(),dx,0,0,motorG,30);
+      band2.rotation.z=Math.PI/2; });
+    for(var tb=0;tb<4;tb++){ var ta2=tb/4*Math.PI*2+0.4;
+      var bolt2=cyl(0.022,0.022,1.15,MAT.steel(),-0.15,
+        Math.cos(ta2)*0.34,Math.sin(ta2)*0.34,motorG,8);
+      bolt2.rotation.z=Math.PI/2; }
     ePlate(motorG,0.66,0.18,["STARTER MOTOR"],"#123a4f","#ffffff",-0.15,0,0.38);
     eReg(motorG,2);
     var solG=grp(-0.05,0.52,0,starter);
@@ -18196,13 +18330,13 @@ function buildElec(topic){
     cyl(0.03,0.03,0.12,MAT.brass(),-0.6,0.24,0.05,solG,10).rotation.x=Math.PI/2;
     ePlate(solG,0.56,0.17,["SOLENOID"],"#123a4f","#fcd34d",0,0.02,0.21);
     var fork=box(0.07,0.5,0.07,MAT.steelDark(),0.62,-0.3,0,starter);
-    ctx.anims.push(function(t){ fork.position.x=0.62+0.07*Math.sin(t*2.2); });
+    ctx.anims.push(function(t){ fork.position.x=0.55+0.14*ctx.power+0.03*Math.sin(ctx.spinT*2.2)*ctx.power; });
     eReg(solG,1);
     var pinG=grp(0.85,0,0,starter);
     var pin=gear(0.19,0.16,9,MAT.steel(),pinG); pin.rotation.y=Math.PI/2;
     ctx.anims.push(function(t){
-      pin.rotation.x=t*10;
-      pinG.position.x=0.85+0.07*Math.sin(t*2.2);
+      pin.rotation.x=ctx.spinT*10;
+      pinG.position.x=0.78+0.14*ctx.power+0.03*Math.sin(ctx.spinT*2.2)*ctx.power;
     });
     eReg(pinG,3);
     var fly=grp(2.0,ELEC_BENCH+1.24,Z,root);
@@ -18217,20 +18351,20 @@ function buildElec(topic){
         .rotation.z=Math.PI/2; }
     box(0.12,1.1,0.4,MAT.steelDark(),-0.18,-0.75,0,fly);
     ePlate(fly,0.95,0.18,["FLYWHEEL RING GEAR"],"#123a4f","#ffffff",0,-1.32,0.3);
-    ctx.anims.push(function(t){ flySpin.rotation.x=-t*2.6; });
+    ctx.anims.push(function(t){ flySpin.rotation.x=-ctx.spinT*2.6; });
     eReg(fly,3);
     var cp8=eClamp(ctx,bat8.plus,0xb4232a,0), cn8=eClamp(ctx,bat8.minus,0x1d2023,0);
     var solB=[0.5,ELEC_BENCH+1.2,Z+0.18];
     var solM=[0.5,ELEC_BENCH+0.98,Z+0.18];
     var solS=[0.5,ELEC_BENCH+1.34,Z+0.1];
-    eWire(ctx,[cp8,[cp8[0]+0.5,2.3,0.5],[solB[0]-0.3,2.3,0.5],solB],0xb4232a,0.06,1);
+    eWire(ctx,eRoute(cp8,solB),0xb4232a,0.06,1);
     eWire(ctx,eRoute([xs[0]+0.95,ELEC_BENCH+0.35,Z-0.15],solS,0.4,0.62),
       0xf2b01e,0.026,1,{speed:0.28});
     eWire(ctx,eRoute(cp8,[xs[0]+0.42,ELEC_BENCH+0.35,Z-0.15],0.2,0.5),0xb4232a,0.034,0);
     eWire(ctx,[solM,[solM[0]-0.25,ELEC_BENCH+0.72,0.45],
       [0.75,ELEC_BENCH+0.6,0.42]],0xb56a3c,0.05,2);
-    eWire(ctx,[[0.9,ELEC_BENCH+0.2,Z+0.25],[-0.5,0.92,0.68],
-      [cn8[0]+0.2,0.92,0.68],cn8],0x1d2023,0.055,2,{flowColor:0x38bdf8});
+    eWire(ctx,eRoute([0.9,ELEC_BENCH+0.2,Z+0.25],cn8),
+      0x1d2023,0.055,2,{flowColor:0x38bdf8});
     break; }
   case 9: case 10: { /* battery/switch -> relay -> lamps / horn+wiper */
     var bat9=eBattery(ctx,xs[0],Z,0,0.92);
@@ -18238,24 +18372,22 @@ function buildElec(topic){
     var cp9=eClamp(ctx,bat9.plus,0xb4232a,0), cn9=eClamp(ctx,bat9.minus,0x1d2023,0);
     eWire(ctx,eRoute(cp9,relay9.t30,0.2,0.55),0xb4232a,0.045,1);
     eWire(ctx,eRoute(cp9,relay9.t86,0.42,0.72),0xf2b01e,0.026,1,{speed:0.24});
-    eWire(ctx,[relay9.t85,[relay9.t85[0],0.92,0.66],[cn9[0]+0.2,0.92,0.66],cn9],
-      0x1d2023,0.03,1,{flowColor:0x38bdf8});
+    eWire(ctx,eRoute(relay9.t85,cn9),0x1d2023,0.03,1,{flowColor:0x38bdf8});
     if(n===9){
       var head9=eHeadlamp(ctx,xs[2],Z,2);
       var tail9=eTailLamp(ctx,xs[3],Z,3);
-      eWire(ctx,[relay9.t87,[relay9.t87[0]+0.4,1.05,0.55],
-        [head9.inT[0]-0.3,1.35,0.3],head9.inT],0x1d5fa8,0.042,2);
+      eWire(ctx,eRoute(relay9.t87,head9.inT),0x1d5fa8,0.042,2);
       eWire(ctx,eRoute(head9.inT,tail9.inT,0.55,0.35),0xe86a17,0.034,3);
-      eWire(ctx,[head9.gnd,[head9.gnd[0],0.92,0.7],[cn9[0]+0.3,0.92,0.7],cn9],
-        0x1d2023,0.04,2,{flowColor:0x38bdf8});
-      eWire(ctx,[tail9.gnd,[tail9.gnd[0],0.92,0.78],[cn9[0]+0.4,0.92,0.78],cn9],
-        0x1d2023,0.034,3,{flowColor:0x38bdf8});
+      eWire(ctx,eRoute(head9.gnd,cn9),0x1d2023,0.04,2,{flowColor:0x38bdf8});
+      eWire(ctx,eRoute(tail9.gnd,cn9),0x1d2023,0.034,3,{flowColor:0x38bdf8});
     }else{
       var horn=grp(xs[2],ELEC_BENCH,Z,root);
       box(0.6,0.09,0.55,MAT.steelDark(),0,0.045,0,horn);
       box(0.13,0.5,0.06,MAT.steelDark(),-0.18,0.32,0,horn);
-      tor(0.3,0.14,MAT.black(),-0.12,0.72,0,horn);
-      cyl(0.2,0.2,0.1,MAT.steelDark(),-0.12,0.72,0.08,horn,24).rotation.x=Math.PI/2;
+      tor(0.3,0.15,MAT.black(),-0.12,0.72,0,horn);
+      tor(0.19,0.11,MAT.plastic(),-0.12,0.72,0.05,horn);
+      cyl(0.13,0.15,0.12,MAT.steelDark(),-0.12,0.72,0.1,horn,24).rotation.x=Math.PI/2;
+      cyl(0.045,0.045,0.06,MAT.steelDark(),-0.12,0.72,0.18,horn,6).rotation.x=Math.PI/2;
       var trump=mesh(new THREE.ConeGeometry(0.3,0.55,26,1,true),MAT.red(),0.34,0.72,0,horn);
       trump.rotation.z=Math.PI/2;
       cyl(0.08,0.08,0.3,MAT.steelDark(),0.02,0.72,0,horn,14).rotation.z=Math.PI/2;
@@ -18267,8 +18399,11 @@ function buildElec(topic){
         wv.rotation.z=-Math.PI*0.45; wv.castShadow=false; waves.push(wv);
       }
       ctx.anims.push(function(t){
-        waves.forEach(function(wv,i){ wv.scale.setScalar(0.8+0.4*((t*0.9+i/3)%1)); });
-        horn.position.x=xs[2]+Math.sin(t*42)*0.006;
+        waves.forEach(function(wv,i){
+          wv.visible=ctx.power>0.05;
+          wv.scale.setScalar(0.8+0.4*((ctx.spinT*0.9+i/3)%1));
+          wv.material.emissiveIntensity=1.3*ctx.power; });
+        horn.position.x=xs[2]+Math.sin(ctx.spinT*42)*0.006*ctx.power;
       });
       eReg(horn,2);
       var wiper=grp(xs[3],ELEC_BENCH,Z-0.1,root);
@@ -18285,21 +18420,24 @@ function buildElec(topic){
       var blade=box(0.78,0.055,0.055,MAT.rubber(),0.12,0.86,0.02,armW);
       blade.rotation.z=0.1;
       cyl(0.08,0.08,0.1,MAT.plastic(),-0.34,0.3,0.03,wiper,16).rotation.x=Math.PI/2;
+      var linkRod=box(0.62,0.035,0.035,MAT.steel(),0.02,0.24,0.14,wiper);
+      linkRod.rotation.z=0.08;
+      cyl(0.11,0.13,0.14,MAT.aluDark(),0.34,0.28,0.1,wiper,18).rotation.x=Math.PI/2;
+      box(0.2,0.16,0.14,MAT.plastic(),-0.62,0.42,0.08,wiper);
       for(var ri=0;ri<9;ri++)
         sph(0.026,MAT.coolant(),-0.42+(ri%3)*0.38,1.15-Math.floor(ri/3)*0.36,-0.12,wiper)
           .castShadow=false;
       ctx.anims.push(function(t){
-        armW.rotation.z=-0.12+0.95*(0.5-0.5*Math.cos(t*2.1));
+        armW.rotation.z=-0.12+0.95*(0.5-0.5*Math.cos(ctx.spinT*2.1));
       });
       eReg(wiper,3);
       var hornIn=[xs[2]-0.12,ELEC_BENCH+0.53,Z+0.3], hornGnd=[xs[2]-0.12,ELEC_BENCH+0.37,Z+0.3];
       var wiperIn=[xs[3]-0.62,ELEC_BENCH+0.22,Z+0.06];
       eWire(ctx,eRoute(relay9.t87,hornIn,0.2,0.55),0x2e7d46,0.04,2);
       eWire(ctx,eRoute(hornIn,wiperIn,0.5,0.62),0xe86a17,0.034,3);
-      eWire(ctx,[hornGnd,[hornGnd[0],0.92,0.7],[cn9[0]+0.3,0.92,0.7],cn9],
-        0x1d2023,0.036,2,{flowColor:0x38bdf8});
-      eWire(ctx,[[xs[3]-0.34,ELEC_BENCH+0.14,Z+0.2],[xs[3]-0.5,0.92,0.78],
-        [cn9[0]+0.4,0.92,0.78],cn9],0x1d2023,0.036,3,{flowColor:0x38bdf8});
+      eWire(ctx,eRoute(hornGnd,cn9),0x1d2023,0.036,2,{flowColor:0x38bdf8});
+      eWire(ctx,eRoute([xs[3]-0.34,ELEC_BENCH+0.14,Z+0.2],cn9),
+        0x1d2023,0.036,3,{flowColor:0x38bdf8});
     }
     break; }
   case 11: { /* sender -> gauge -> warning -> cluster, powered by battery */
@@ -18315,6 +18453,9 @@ function buildElec(topic){
     var floatArm=grp(0.18,0.82,0,tank);
     var fa2=box(0.62,0.03,0.03,MAT.steel(),-0.3,-0.18,0,floatArm); fa2.rotation.z=0.5;
     var fl=sph(0.11,MAT.black(),-0.52,-0.34,0,floatArm); fl.scale.set(1.3,0.75,0.9);
+    [-0.34,0.34].forEach(function(dx){
+      box(0.09,0.9,0.76,MAT.steelDark(),dx,0.45,0,tank); });
+    cyl(0.11,0.11,0.09,MAT.black(),-0.34,0.93,0,tank,20);
     ePlate(tank,0.72,0.18,["FUEL SENDER"],"#123a4f","#ffffff",0,0.62,0.37);
     ctx.anims.push(function(t){ floatArm.rotation.z=Math.sin(t*1.3)*0.09; });
     eReg(tank,0);
@@ -18324,7 +18465,7 @@ function buildElec(topic){
     cyl(0.47,0.47,0.17,MAT.plastic(),0,0.78,-0.06,gaugeG,36).rotation.x=Math.PI/2;
     var dg=eDial(gaugeG,0.41,0,0.78,0.05,"FUEL  E—F");
     ctx.anims.push(function(t){
-      dg.userData.needle.rotation.z=-0.85+1.25*(0.5+0.5*Math.sin(t*0.9));
+      dg.userData.needle.rotation.z=-0.95+ctx.power*(0.3+1.1*(0.5+0.5*Math.sin(ctx.spinT*0.9)));
     });
     eReg(gaugeG,1);
     var warn=grp(xs[2],ELEC_BENCH,Z,root);
@@ -18335,16 +18476,20 @@ function buildElec(topic){
     warnCols.forEach(function(wc,i){
       var lm=cyl(0.13,0.13,0.06,elecGlow(wc[0],1.4),-0.29+i*0.29,0.84,0.1,warn,24);
       lm.rotation.x=Math.PI/2; lm.castShadow=false; warnLamps.push(lm);
+      tor(0.14,0.025,MAT.chrome(),-0.29+i*0.29,0.84,0.12,warn);
       ePlate(warn,0.26,0.13,[wc[1]],"#1d2023","#ffffff",-0.29+i*0.29,0.56,0.09);
     });
     cyl(0.05,0.07,0.36,MAT.steelDark(),0,0.26,-0.04,warn,12);
     ctx.anims.push(function(t){
       warnLamps.forEach(function(lm,i){
-        lm.material.emissiveIntensity=(Math.floor(t*1.6)%3===i)?2.8:0.3; });
+        lm.material.emissiveIntensity=ctx.power*((Math.floor(ctx.spinT*1.6)%3===i)?2.8:0.4); });
     });
     eReg(warn,2);
     var cluster=grp(xs[3],ELEC_BENCH,Z,root);
     box(1.25,0.78,0.18,MAT.black(),0,0.72,-0.04,cluster);
+    var hood=mesh(new THREE.CylinderGeometry(0.72,0.72,1.3,28,1,true,0,Math.PI),
+      MAT.plastic(),0,0.78,0.02,cluster);
+    hood.rotation.z=Math.PI/2; hood.rotation.y=Math.PI/2; hood.scale.set(1,1,0.55);
     box(1.3,0.09,0.5,MAT.steelDark(),0,0.06,0,cluster);
     var needles=[];
     [-0.4,0,0.4].forEach(function(dx,i){
@@ -18353,10 +18498,10 @@ function buildElec(topic){
     });
     ctx.anims.push(function(t){
       needles.forEach(function(nd,i){
-        nd.rotation.z=-0.8+1.35*(0.5+0.5*Math.sin(t*(0.8+i*0.35)+i)); });
+        nd.rotation.z=-0.95+ctx.power*(0.3+1.2*(0.5+0.5*Math.sin(ctx.spinT*(0.8+i*0.35)+i))); });
     });
     eReg(cluster,3);
-    var bat11=eBattery(ctx,xs[1]-0.1,Z-0.52,1,0.55);
+    var bat11=eBattery(ctx,-1.52,Z-0.48,1,0.52);
     var cp11=eClamp(ctx,bat11.plus,0xb4232a,1), cn11=eClamp(ctx,bat11.minus,0x1d2023,1);
     eWire(ctx,eRoute(cp11,[xs[1],ELEC_BENCH+0.42,Z-0.14],0.3,0.4),0xb4232a,0.034,1);
     eWire(ctx,eRoute([xs[0]+0.18,ELEC_BENCH+1.13,Z],[xs[1]-0.2,ELEC_BENCH+0.5,Z-0.12],0.2,0.5),
@@ -18365,18 +18510,19 @@ function buildElec(topic){
       0xe86a17,0.028,2,{speed:0.26});
     eWire(ctx,eRoute([xs[2]+0.3,ELEC_BENCH+0.44,Z-0.1],[xs[3]-0.3,ELEC_BENCH+0.4,Z-0.14],0.18,0.45),
       0x2e7d46,0.03,3,{speed:0.26});
-    eWire(ctx,[[xs[3],ELEC_BENCH+0.36,Z-0.14],[xs[3]-0.6,0.92,0.66],
-      [cn11[0]+0.2,0.92,0.66],cn11],0x1d2023,0.036,3,{flowColor:0x38bdf8});
+    eWire(ctx,eRoute([xs[3],ELEC_BENCH+0.36,Z-0.14],cn11),
+      0x1d2023,0.036,3,{flowColor:0x38bdf8});
     break; }
   case 12: case 13: { /* electronics on one PCB, battery pack supply */
-    var pcb=grp(0,ELEC_BENCH,0.02,root);
-    box(6.1,0.07,1.35,paint(0x1d6b46),0,0.42,0,pcb);
+    var pcb=grp(n===12?-0.78:0,ELEC_BENCH,0.02,root);
+    box(n===12?4.55:6.1,0.07,1.35,paint(0x1d6b46),0,0.42,0,pcb);
     [-2.8,-0.95,0.95,2.8].forEach(function(dx){
+      if(n===12&&dx>1.5) return;
       box(0.1,0.42,0.1,MAT.steelDark(),dx,0.21,-0.5,pcb);
       box(0.1,0.42,0.1,MAT.steelDark(),dx,0.21,0.5,pcb);
     });
     for(var tr=0;tr<9;tr++)
-      box(5.7,0.012,0.035,MAT.copper(),0,0.462,-0.52+tr*0.13,pcb);
+      box(n===12?4.2:5.7,0.012,0.035,MAT.copper(),0,0.462,-0.52+tr*0.13,pcb);
     eReg(pcb,-1);
     var pack12=grp(xs[0]-0.55,ELEC_BENCH+0.46,0.35,root);
     box(0.62,0.34,0.4,MAT.black(),0,0.17,0,pack12);
@@ -18395,7 +18541,7 @@ function buildElec(topic){
       ePlate(trans,0.4,0.15,["B   C   E"],"#0d2b1d","#7dffb0",0,0.02,0.3);
       var loadLed=sph(0.09,elecGlow(0xffd34d,2),0.42,0.3,0.25,trans); loadLed.castShadow=false;
       ctx.anims.push(function(t){
-        loadLed.material.emissiveIntensity=(Math.sin(t*2.6)>0)?2.8:0.3; });
+        loadLed.material.emissiveIntensity=ctx.power*((Math.sin(ctx.spinT*2.6)>0)?2.8:0.4); });
       eReg(trans,0);
       var therm=grp(xs[1],ELEC_BENCH+0.46,0,root);
       var hose=cyl(0.24,0.24,0.85,MAT.rubber(),0,0.42,-0.1,therm,24); hose.rotation.z=Math.PI/2;
@@ -18405,7 +18551,7 @@ function buildElec(topic){
       box(0.2,0.16,0.18,MAT.plastic(),0,1.0,-0.1,therm);
       ePlate(therm,0.62,0.18,["THERMISTOR · NTC"],"#123a4f","#ffffff",0,0.14,0.3);
       var tLed=sph(0.05,elecGlow(0xf59e0b,1.8),0,1.0,0.02,therm); tLed.castShadow=false;
-      ctx.anims.push(function(t){ tLed.material.emissiveIntensity=1.2+Math.sin(t*3); });
+      ctx.anims.push(function(t){ tLed.material.emissiveIntensity=ctx.power*(1.2+Math.sin(ctx.spinT*3)); });
       eReg(therm,1);
       var scr=grp(xs[2],ELEC_BENCH+0.46,0,root);
       cyl(0.2,0.24,0.18,MAT.brass(),0,0.1,0,scr,6);
@@ -18415,7 +18561,7 @@ function buildElec(topic){
       ePlate(scr,0.5,0.18,["THYRISTOR · SCR"],"#123a4f","#fcd34d",0,0.46,0.18);
       var scrLed=sph(0.08,elecGlow(0x38bdf8,2),0.4,0.28,0.25,scr); scrLed.castShadow=false;
       ctx.anims.push(function(t){
-        scrLed.material.emissiveIntensity=(Math.sin(t*3.4)>0.2)?2.8:0.3; });
+        scrLed.material.emissiveIntensity=ctx.power*((Math.sin(ctx.spinT*3.4)>0.2)?2.8:0.4); });
       eReg(scr,2);
       var ecu12=eECU(ctx,xs[3],Z,3,"ECU");
       eWire(ctx,eRoute(supP,[xs[0]+0.2,ELEC_BENCH+0.56,0.3],0.14,0.62),0xb4232a,0.03,0);
@@ -18425,8 +18571,8 @@ function buildElec(topic){
         0xe86a17,0.026,2,{speed:0.3});
       eWire(ctx,eRoute([xs[2]+0.4,ELEC_BENCH+0.74,0.25],ecu12.connL,0.24,0.55),
         0x2e7d46,0.028,3,{speed:0.3});
-      eWire(ctx,[[xs[3],ELEC_BENCH+0.12,Z+0.2],[xs[3]-0.5,0.95,0.72],
-        [supN[0]+0.3,0.95,0.72],supN],0x1d2023,0.03,3,{flowColor:0x38bdf8});
+      eWire(ctx,eRoute([xs[3],ELEC_BENCH+0.12,Z+0.2],supN),
+        0x1d2023,0.03,3,{flowColor:0x38bdf8});
     }else{
       var gateNames=["AND","OR","NOT"];
       var gateOut=[];
@@ -18442,11 +18588,11 @@ function buildElec(topic){
         var inB=sph(0.055,elecGlow(0xffb020,1.8),-0.48,0.28,0.15,gg); inB.castShadow=false;
         var outL=sph(0.07,elecGlow(0x37e08b,2),0.48,0.42,0.15,gg); outL.castShadow=false;
         ctx.anims.push(function(t){
-          var s=Math.floor(t*1.3+gi)%4, a=(s&1)>0, b=(s&2)>0;
-          inA.material.emissiveIntensity=a?2.8:0.2;
-          inB.material.emissiveIntensity=b?2.8:0.2;
+          var s=Math.floor(ctx.spinT*1.3+gi)%4, a=(s&1)>0, b=(s&2)>0;
+          inA.material.emissiveIntensity=ctx.power*(a?2.8:0.25);
+          inB.material.emissiveIntensity=ctx.power*(b?2.8:0.25);
           var o=gn==="AND"?(a&&b):gn==="OR"?(a||b):(!a);
-          outL.material.emissiveIntensity=o?3:0.2;
+          outL.material.emissiveIntensity=ctx.power*(o?3:0.25);
         });
         eReg(gg,gi);
         gateOut.push([xs[gi]+0.78,ELEC_BENCH+0.88,0.15]);
@@ -18467,24 +18613,24 @@ function buildElec(topic){
         0xe86a17,0.026,2,{speed:0.32});
       eWire(ctx,eRoute(gateOut[2],[xs[3]-0.5,ELEC_BENCH+0.9,0.15],0.16,0.58),
         0x2e7d46,0.028,3,{speed:0.32});
-      eWire(ctx,[[xs[3]+0.3,ELEC_BENCH+0.58,0.2],[xs[3]-0.4,0.95,0.72],
-        [supN[0]+0.3,0.95,0.72],supN],0x1d2023,0.03,3,{flowColor:0x38bdf8});
+      eWire(ctx,eRoute([xs[3]+0.3,ELEC_BENCH+0.58,0.2],supN),
+        0x1d2023,0.03,3,{flowColor:0x38bdf8});
     }
     break; }
   case 14: { /* four sensors on real parts, harness converging to ECU */
     var ecu14=eECU(ctx,0,Z-0.55,1,"ECU");
-    ecu14.g.scale.setScalar(0.82); ecu14.g.position.y=ELEC_BENCH+0.55;
+    ecu14.g.scale.setScalar(0.82); ecu14.g.position.y=ELEC_BENCH+0.72;
     var crank14=grp(xs[0],ELEC_BENCH+0.6,Z+0.15,root);
     var tw14=gear(0.44,0.1,24,MAT.steelDark(),crank14);
     cyl(0.14,0.14,0.18,MAT.alu(),0,0,0,crank14,18).rotation.x=Math.PI/2;
     box(0.6,0.08,0.5,MAT.steelDark(),0,-0.58,0,crank14);
-    ctx.anims.push(function(t){ tw14.rotation.z=-t*4.4; });
+    ctx.anims.push(function(t){ tw14.rotation.z=-ctx.spinT*4.4; });
     eReg(crank14,0);
     var probe14=grp(xs[0]+0.5,ELEC_BENCH+1.0,Z+0.15,root);
     cyl(0.06,0.08,0.44,MAT.plastic(),0,0,0,probe14,14).rotation.z=0.85;
     box(0.2,0.15,0.17,MAT.plastic(),0.2,0.17,0,probe14);
     var pLed=sph(0.04,elecGlow(0xffb020,1.8),0.2,0.17,0.1,probe14); pLed.castShadow=false;
-    ctx.anims.push(function(t){ pLed.material.emissiveIntensity=(Math.sin(t*16)>0)?2.8:0.2; });
+    ctx.anims.push(function(t){ pLed.material.emissiveIntensity=ctx.power*((Math.sin(ctx.spinT*16)>0)?2.8:0.3); });
     eReg(probe14,0);
     var intake=grp(xs[1],ELEC_BENCH,Z+0.1,root);
     var tube14=cyl(0.3,0.3,1.05,MAT.rubber(),0,0.55,0,intake,26); tube14.rotation.z=Math.PI/2;
@@ -18505,7 +18651,7 @@ function buildElec(topic){
     ePlate(exh,0.52,0.18,["O2 SENSOR"],"#123a4f","#ffffff",0.1,0.45,0.28);
     box(0.8,0.08,0.55,MAT.steelDark(),0,0.04,0,exh);
     var oLed=sph(0.045,elecGlow(0x38bdf8,1.8),0.1,1.32,0.1,exh); oLed.castShadow=false;
-    ctx.anims.push(function(t){ oLed.material.emissiveIntensity=1.4+Math.sin(t*3.6); });
+    ctx.anims.push(function(t){ oLed.material.emissiveIntensity=ctx.power*(1.4+Math.sin(ctx.spinT*3.6)); });
     eReg(exh,2);
     var hub14=grp(xs[3],ELEC_BENCH+0.62,Z+0.15,root);
     var hubSpin=grp(0,0,0,hub14);
@@ -18517,13 +18663,13 @@ function buildElec(topic){
     cyl(0.13,0.13,0.2,MAT.aluDark(),0,0,0.05,hubSpin,18).rotation.x=Math.PI/2;
     box(0.34,0.22,0.2,MAT.castRed(),0.42,-0.3,0.05,hub14);              /* caliper */
     box(0.6,0.08,0.5,MAT.steelDark(),0,-0.6,0,hub14);
-    ctx.anims.push(function(t){ hubSpin.rotation.z=-t*3.2; });
+    ctx.anims.push(function(t){ hubSpin.rotation.z=-ctx.spinT*3.2; });
     eReg(hub14,3);
     var absProbe=grp(xs[3]-0.42,ELEC_BENCH+0.95,Z+0.05,root);
     cyl(0.055,0.075,0.4,MAT.plastic(),0,0,0,absProbe,12).rotation.z=-0.7;
     box(0.18,0.14,0.16,MAT.plastic(),-0.16,0.16,0,absProbe);
     eReg(absProbe,3);
-    var ecuConn=[0,ELEC_BENCH+0.65,Z-0.35];
+    var ecuConn=[0,ELEC_BENCH+0.82,Z-0.32];
     eWire(ctx,eRoute([xs[0]+0.7,ELEC_BENCH+1.17,Z+0.15],[-0.3,ecuConn[1],ecuConn[2]],0.3,0.45),
       0xf2b01e,0.026,0,{speed:0.34});
     eWire(ctx,eRoute([xs[1]-0.15,ELEC_BENCH+1.15,Z+0.1],[-0.1,ecuConn[1],ecuConn[2]],0.34,0.5),
@@ -18543,7 +18689,7 @@ function buildElec(topic){
       var sl=sph(0.045,elecGlow(sn[1],1.8),dx,0.8,0.11,sens); sl.castShadow=false;
       ePlate(sens,0.32,0.14,[sn[0]],"#123a4f","#ffffff",dx,0.2,0.34);
       ctx.anims.push(function(t){
-        sl.material.emissiveIntensity=(Math.sin(t*4+i*2)>0)?2.6:0.4; });
+        sl.material.emissiveIntensity=ctx.power*((Math.sin(ctx.spinT*4+i*2)>0)?2.6:0.5); });
     });
     eReg(sens,0);
     var ecu15=eECU(ctx,xs[1],Z,1,"ECU · CPU");
@@ -18569,7 +18715,7 @@ function buildElec(topic){
           emissiveIntensity:0.8,depthTest:false,side:THREE.DoubleSide}),
         dx,0.08,0,act);
       spray.rotation.x=Math.PI; spray.castShadow=false; spray.renderOrder=4;
-      ctx.anims.push(function(t){ spray.visible=((t*2.6+i/3)%1)<0.5; });
+      ctx.anims.push(function(t){ spray.visible=ctx.power>0.4&&((ctx.spinT*2.6+i/3)%1)<0.5; });
     });
     ePlate(act,0.72,0.18,["INJECTORS"],"#123a4f","#ffffff",0,1.3,0.14);
     eReg(act,2);
@@ -18579,9 +18725,11 @@ function buildElec(topic){
     box(0.72,1.02,0.14,MAT.plastic(),0,0,0,scanBody);
     ePlate(scanBody,0.58,0.62,["OBD-II","NO FAULT"],"#0d2b1d","#7dffb0",0,0.14,0.09);
     cyl(0.07,0.07,0.05,MAT.red(),0,-0.38,0.09,scanBody,18).rotation.x=Math.PI/2;
+    [-0.2,0.2].forEach(function(dx){
+      cyl(0.05,0.05,0.05,MAT.steelDark(),dx,-0.38,0.09,scanBody,14).rotation.x=Math.PI/2; });
     box(0.44,0.16,0.2,MAT.black(),-0.1,-0.62,0.1,scan);                 /* OBD plug */
     eReg(scan,3);
-    var bat15=eBattery(ctx,xs[1]-0.15,Z-0.58,1,0.55);
+    var bat15=eBattery(ctx,-1.55,Z-0.52,1,0.52);
     var cp15=eClamp(ctx,bat15.plus,0xb4232a,1), cn15=eClamp(ctx,bat15.minus,0x1d2023,1);
     eWire(ctx,eRoute(cp15,ecu15.conn,0.3,0.4),0xb4232a,0.034,1);
     [-0.36,0,0.36].forEach(function(dx,i){
@@ -18594,13 +18742,13 @@ function buildElec(topic){
     eWire(ctx,eRoute([xs[3]-0.1,ELEC_BENCH+0.04,Z+0.1],
       [ecu15.connR[0]+0.1,ecu15.connR[1],ecu15.connR[2]],0.5,0.7),
       0x1d2023,0.032,3,{speed:0.3});
-    eWire(ctx,[[xs[2],ELEC_BENCH+0.14,Z+0.25],[xs[2]-0.5,0.92,0.68],
-      [cn15[0]+0.2,0.92,0.68],cn15],0x1d2023,0.036,2,{flowColor:0x38bdf8});
+    eWire(ctx,eRoute([xs[2],ELEC_BENCH+0.14,Z+0.25],cn15),
+      0x1d2023,0.036,2,{flowColor:0x38bdf8});
     break; }
   case 16: { /* battery/fuse -> fan, power window, mirror+defogger */
-    var bat16=eBattery(ctx,xs[0]-0.28,Z,0,0.88);
-    var fuse16=eFuseSwitch(ctx,xs[0]+0.66,Z-0.28,0,"toggle");
-    fuse16.g.scale.setScalar(0.7); fuse16.g.position.y=ELEC_BENCH+0.2;
+    var bat16=eBattery(ctx,xs[0]-0.36,Z,0,0.84);
+    var fuse16=eFuseSwitch(ctx,xs[0]+0.7,Z-0.28,0,"toggle");
+    fuse16.g.scale.setScalar(0.64); fuse16.g.position.y=ELEC_BENCH+0.2;
     var fan=grp(xs[1],ELEC_BENCH,Z,root);
     box(1.15,1.15,0.14,MAT.aluDark(),0,0.72,-0.22,fan);                  /* radiator */
     for(var rf=0;rf<9;rf++) box(1.05,0.035,0.05,MAT.steelDark(),0,0.26+rf*0.115,-0.14,fan);
@@ -18612,7 +18760,7 @@ function buildElec(topic){
       blade2.rotation.z=ba2-Math.PI/2; blade2.rotation.y=0.55; }
     cyl(0.17,0.17,0.18,MAT.plastic(),0,0.72,0.06,fan,22).rotation.x=Math.PI/2;
     box(0.24,0.16,0.16,MAT.plastic(),0,0.14,0.05,fan);
-    ctx.anims.push(function(t){ blades.rotation.z=-t*9; });
+    ctx.anims.push(function(t){ blades.rotation.z=-ctx.spinT*9; });
     eReg(fan,1);
     var door=grp(xs[2],ELEC_BENCH,Z-0.08,root);
     box(1.05,1.3,0.09,MAT.blue(),0,0.68,-0.14,door);                     /* door frame */
@@ -18622,8 +18770,8 @@ function buildElec(topic){
     var wmotor=cyl(0.13,0.13,0.34,MAT.castBlue(),0.22,0.2,0.02,door,20);
     wmotor.rotation.z=Math.PI/2;
     ctx.anims.push(function(t){
-      var u=0.5-0.5*Math.cos(t*1.5);
-      pane.position.y=0.62+u*0.42; wgear.rotation.z=t*2.6;
+      var u=0.5-0.5*Math.cos(ctx.spinT*1.5);
+      pane.position.y=0.62+u*0.42; wgear.rotation.z=ctx.spinT*2.6;
     });
     eReg(door,2);
     var mirG=grp(xs[3],ELEC_BENCH,Z,root);
@@ -18633,8 +18781,8 @@ function buildElec(topic){
     box(0.72,0.44,0.03,MAT.chrome(),0,0,0.03,mir);
     var ind=sph(0.05,elecGlow(0xf59e0b,1.8),0.32,-0.19,0.06,mir); ind.castShadow=false;
     ctx.anims.push(function(t){
-      mir.rotation.y=Math.sin(t*1.4)*0.26;
-      ind.material.emissiveIntensity=(Math.sin(t*3.2)>0)?2.6:0.3;
+      mir.rotation.y=Math.sin(ctx.spinT*1.4)*0.26;
+      ind.material.emissiveIntensity=ctx.power*((Math.sin(ctx.spinT*3.2)>0)?2.6:0.4);
     });
     var rearGlass=box(1.0,0.52,0.04,MAT.glassDark(),0.05,0.34,-0.16,mirG);
     rearGlass.castShadow=false;
@@ -18648,16 +18796,15 @@ function buildElec(topic){
     eWire(ctx,eRoute(fuseOut,[xs[1],ELEC_BENCH+0.14,Z+0.13],0.24,0.58),0x2e7d46,0.04,1);
     eWire(ctx,eRoute(fuseOut,[xs[2]+0.22,ELEC_BENCH+0.2,Z+0.12],0.55,0.7),0x1d5fa8,0.034,2);
     eWire(ctx,eRoute(fuseOut,[xs[3]-0.48,ELEC_BENCH+0.62,Z+0.08],0.8,0.82),0xe86a17,0.032,3);
-    eWire(ctx,[[xs[1],ELEC_BENCH+0.08,Z+0.13],[xs[1]-0.5,0.92,0.7],
-      [cn16[0]+0.2,0.92,0.7],cn16],0x1d2023,0.04,1,{flowColor:0x38bdf8});
-    eWire(ctx,[[xs[3]+0.05,ELEC_BENCH+0.12,Z-0.1],[xs[3]-0.6,0.92,0.8],
-      [cn16[0]+0.35,0.92,0.8],cn16],0x1d2023,0.034,3,{flowColor:0x38bdf8});
+    eWire(ctx,eRoute([xs[1],ELEC_BENCH+0.08,Z+0.13],cn16),
+      0x1d2023,0.04,1,{flowColor:0x38bdf8});
+    eWire(ctx,eRoute([xs[3]+0.05,ELEC_BENCH+0.12,Z-0.1],cn16),
+      0x1d2023,0.034,3,{flowColor:0x38bdf8});
     break; }
   }
   /* labels sit on their own part, clear of each other */
-  var labelY=[2.62,2.62,2.62,2.62];
-  if(n===3) labelY=[2.5,2.5,2.5,2.62];
-  if(n===14) labelY=[2.62,2.62,2.62,2.62];
+  var labelY=[2.52,2.52,2.52,2.52];
+  if(n===3) labelY=[2.44,2.44,2.44,2.52];
   xs.forEach(function(x,i){
     var lx=(n===3&&i<3)?xs[0]+0.82+(i-1)*0.82:x;
     label(root,lx,labelY[i],0.35,labels[i][0],labels[i][1],i);
@@ -18668,8 +18815,18 @@ function buildElec(topic){
     focus:xs.map(function(x){ return new THREE.Vector3(x,1.55,0); }),
     stepViews:xs.map(function(x){ return {dist:viewDist,polar:1.13,az:0.2,
       look:new THREE.Vector3(x*(asp<1.25?0:0.16),1.62,0)}; }),
+    elecCtx:ctx,
     tick:function(t,dt,st){
-      for(var i=0;i<ctx.anims.length;i++) ctx.anims[i](t);
+      var target=ctx.on?1:0;
+      ctx.power+=(target-ctx.power)*Math.min(1,(dt||0.016)*7);
+      if(Math.abs(target-ctx.power)<0.002) ctx.power=target;
+      var adv=(dt||0.016)*((st&&st.speed)||1)*ctx.power;
+      ctx.flowT+=adv; ctx.spinT+=adv;
+      for(var i=0;i<ctx.anims.length;i++) ctx.anims[i](t,dt);
+      if(ctx.bulbPos){
+        glowLight.position.copy(ctx.bulbPos);
+        glowLight.intensity=26*ctx.power;
+      }
     }};
 }
 
@@ -18719,6 +18876,8 @@ function buildTopic(topic){
   cur.group=built.group; cur.dist=built.dist; cur.lookY=built.lookY;
   cur.az=built.az; cur.focus=built.focus; cur.tick=built.tick;
   cur.onStep=built.onStep||null; cur.stepViews=built.stepViews||null;
+  cur.elecCtx=built.elecCtx||null;
+  updateElecSwitchBtn();
   cur.tour=built.tour||null; cur.tourStart=state.time;
   var view=cur.stepViews?cur.stepViews[state.step]:null;
   azimuth=azimuthTarget=(view&&view.az!==undefined)?view.az:built.az;
@@ -18955,7 +19114,7 @@ function frame(ts){
     lookCurrent.y+Math.cos(polar)*dist,
     lookCurrent.z+Math.cos(az)*sp*dist);
   camera.lookAt(lookCurrent);
-  if(state.topic!==4&&state.topic!==13) glowLight.intensity=0;
+  if(state.topic!==4&&state.topic!==13&&state.topic<101) glowLight.intensity=0;
   renderer.render(scene,camera);
   if(!stage.classList.contains("ready")) stage.classList.add("ready");
   window.__model3dRenderedAt=Date.now();
@@ -19016,14 +19175,61 @@ function resetView(){
     distTarget=cur.dist*af*(state.explode?1.38:1);
   }
 }
+/* ---- AD-143 live switch: stage button + tapping the 3D switch/relay
+   toggles the whole circuit ON/OFF in real time ---- */
+var raycaster=new THREE.Raycaster();
+var _ndc=new THREE.Vector2(),_v=new THREE.Vector3(),_v2=new THREE.Vector3();
+var elecSwitchBtn=document.getElementById("elecSwitchBtn");
+var elecSwitchLbl=document.getElementById("elecSwitchLbl");
+function updateElecSwitchBtn(){
+  if(!elecSwitchBtn) return;
+  var ctx=cur&&cur.elecCtx;
+  elecSwitchBtn.hidden=!ctx;
+  if(!ctx) return;
+  elecSwitchBtn.classList.toggle("on",ctx.on);
+  elecSwitchBtn.setAttribute("aria-pressed",ctx.on?"true":"false");
+  var ur=state.lang!=="en";
+  elecSwitchLbl.innerHTML=(ur?"سوئچ ":"Switch ")+
+    '<span class="es-state">'+(ctx.on?"ON":"OFF")+"</span>"+
+    (ur?(ctx.on?" · بند کریں":" · آن کریں"):(ctx.on?" · tap off":" · tap on"));
+  elecSwitchBtn.setAttribute("aria-label",
+    ur?("سرکٹ سوئچ "+(ctx.on?"آن ہے، بند کرنے کے لیے دبائیں":"آف ہے، آن کرنے کے لیے دبائیں"))
+      :("Circuit switch is "+(ctx.on?"on, press to turn off":"off, press to turn on")));
+}
+function toggleElecSwitch(){
+  var ctx=cur&&cur.elecCtx;
+  if(!ctx) return false;
+  ctx.on=!ctx.on;
+  updateElecSwitchBtn();
+  startLoop();
+  return true;
+}
+if(elecSwitchBtn) elecSwitchBtn.addEventListener("click",function(){
+  toggleElecSwitch();
+});
+function pickSwitch(cx,cy){
+  if(!cur||!cur.elecCtx) return false;
+  var r=canvas.getBoundingClientRect();
+  _ndc.set(((cx-r.left)/Math.max(1,r.width))*2-1,
+           -((cy-r.top)/Math.max(1,r.height))*2+1);
+  raycaster.setFromCamera(_ndc,camera);
+  var hits=raycaster.intersectObject(cur.group,true);
+  for(var i=0;i<hits.length;i++){
+    var o=hits[i].object,vis=true;
+    while(o){ if(!o.visible){ vis=false; break; } o=o.parent; }
+    if(!vis) continue;
+    o=hits[i].object;
+    while(o){ if(o.userData&&o.userData.elecSwitch) return true; o=o.parent; }
+    return false; /* first solid hit is not a switch */
+  }
+  return false;
+}
 /* ---- camera controls: zoom toward the cursor / pinch midpoint (the
    part under the finger stays under the finger), two-finger / right-drag /
    shift-drag pan, one-finger / left-drag rotate, double-tap/click focus.
    Wheel and touch are captured on the canvas only, so the page still
    scrolls normally everywhere outside the stage. ---- */
 var MIN_D=1.15,MAX_D=17;
-var raycaster=new THREE.Raycaster();
-var _ndc=new THREE.Vector2(),_v=new THREE.Vector3(),_v2=new THREE.Vector3();
 function clampLook(v){
   v.x=Math.max(-6.5,Math.min(6.5,v.x));
   v.y=Math.max(0.1,Math.min(4.6,v.y));
@@ -19147,6 +19353,7 @@ function endPointer(e){
     canvas.style.cursor="grab";
     if(e.type==="pointerup"&&wasSingle&&dragMode==="rotate"&&
        movedPx<10&&performance.now()-downT<350){
+      if(pickSwitch(e.clientX,e.clientY)){ toggleElecSwitch(); return; }
       var now=performance.now();
       if(now-lastTap.t<380&&
          Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<52){
@@ -19195,6 +19402,7 @@ window.addEventListener("resize",function(){
 window.__model3d={
   setTopic:function(topic,lang){
     state.lang=lang||state.lang;
+    updateElecSwitchBtn();
     state.active=true; stage.hidden=false;
     lastTs=null;
     ensureWatchdog();
@@ -19254,6 +19462,12 @@ window.__model3d={
     state.active=!!on;
     lastTs=null;
     if(state.active){ ensureWatchdog(); kick(); startLoop(); }
+  },
+  toggleElec:function(){ return toggleElecSwitch(); },
+  elecState:function(){
+    var ctx=cur&&cur.elecCtx;
+    return ctx?{topic:state.topic,on:ctx.on,power:+ctx.power.toFixed(3),
+      flowT:+ctx.flowT.toFixed(3),spinT:+ctx.spinT.toFixed(3)}:null;
   },
   debug:function(){ return window.__model3dDebug(); }
 };
