@@ -13204,11 +13204,39 @@ function sph(r,mat,x,y,z,parent){
 function tor(r,t,mat,x,y,z,parent,arc){
   return mesh(new THREE.TorusGeometry(r,t,14,44,arc||Math.PI*2),mat,x,y,z,parent);
 }
+/* Round every corner of a polyline before tubing it: each interior
+   corner is trimmed and replaced with a quadratic-bezier arc, so a
+   wire/pipe turns in one smooth bend. The old raw CatmullRom through
+   sharp 90-degree corners overshot into a visible kink/glitch loop
+   at the turn. Endpoints are kept exact (terminals stay joined). */
+function filletPts(points,radius){
+  var pts=points.map(function(p){ return new THREE.Vector3(p[0],p[1],p[2]); });
+  if(pts.length<3) return pts;
+  var out=[pts[0].clone()];
+  for(var i=1;i<pts.length-1;i++){
+    var a=pts[i-1],b=pts[i],c=pts[i+1];
+    var d1=b.distanceTo(a),d2=c.distanceTo(b);
+    if(d1<1e-4||d2<1e-4) continue;
+    var trim=Math.min(radius,d1*0.45,d2*0.45);
+    var p1=b.clone().add(a.clone().sub(b).normalize().multiplyScalar(trim));
+    var p2=b.clone().add(c.clone().sub(b).normalize().multiplyScalar(trim));
+    out.push(p1);
+    for(var j=1;j<8;j++){
+      var t=j/8,mt=1-t;
+      out.push(new THREE.Vector3(
+        mt*mt*p1.x+2*mt*t*b.x+t*t*p2.x,
+        mt*mt*p1.y+2*mt*t*b.y+t*t*p2.y,
+        mt*mt*p1.z+2*mt*t*b.z+t*t*p2.z));
+    }
+    out.push(p2);
+  }
+  out.push(pts[pts.length-1].clone());
+  return out;
+}
 function tube(points,r,mat,parent,seg){
-  var curve=new THREE.CatmullRomCurve3(points.map(function(p){
-    return new THREE.Vector3(p[0],p[1],p[2]);
-  }));
-  var m=mesh(new THREE.TubeGeometry(curve,seg||36,r,14,false),mat,0,0,0,parent);
+  var curve=new THREE.CatmullRomCurve3(
+    filletPts(points,Math.max(0.07,r*3.2)),false,"centripetal");
+  var m=mesh(new THREE.TubeGeometry(curve,Math.max(seg||36,points.length*10),r,14,false),mat,0,0,0,parent);
   m.userData.curve=curve;
   return m;
 }
@@ -17754,9 +17782,20 @@ function eBoltHead(parent,x,y,z,r){
 /* cable between exact terminal points; pts[0] and pts[last] ARE the
    terminals, so the cable visibly starts and ends on the part.
    Current dots run inside it in pts order (+ -> load -> -). */
-function eWire(ctx,pts,color,r,part,opts){
+function eWire(ctx,ptsIn,color,r,part,opts){
   opts=opts||{};
-  var m=tube(pts,r,paint(color),ctx.root,42);
+  /* copy points, then fan out wires that share one terminal: each
+     extra lug stacks a step forward on the stud (like real ring
+     terminals) instead of occupying the exact same point, which
+     made turns overlap and flicker where cables met. */
+  var pts=ptsIn.map(function(p){ return [p[0],p[1],p[2]]; });
+  if(!ctx.termCount) ctx.termCount={};
+  [0,pts.length-1].forEach(function(idx){
+    var p=pts[idx],key=p[0].toFixed(2)+","+p[1].toFixed(2)+","+p[2].toFixed(2);
+    var seen=ctx.termCount[key]||0; ctx.termCount[key]=seen+1;
+    if(seen>0){ p[2]+=seen*0.055; p[1]+=seen*0.014; }
+  });
+  var m=tube(pts,r,paint(color),ctx.root,64);
   eReg(m,part);
   [pts[0],pts[pts.length-1]].forEach(function(p){
     if(opts.noLug) return;
@@ -17801,25 +17840,27 @@ var ECTX=null;
 function eRoute(a,b){
   var ctx=ECTX, lane=ctx?(ctx.lane++):0;
   if(Math.abs(a[0]-b[0])<0.34&&Math.abs(a[1]-b[1])<0.5){
-    var mz=Math.max(a[2],b[2])+0.22;
-    return [a,[a[0],a[1]+0.1,mz],[(a[0]+b[0])/2,Math.max(a[1],b[1])+0.16,mz],
-            [b[0],b[1]+0.1,mz],b];
+    /* short hop: one clean arc, pushed well out in front and up so
+       it clears the part's own name plate instead of crossing it */
+    var mz=Math.max(a[2],b[2])+0.38;
+    return [a,[a[0],a[1]+0.14,mz],[(a[0]+b[0])/2,Math.max(a[1],b[1])+0.3,mz],
+            [b[0],b[1]+0.14,mz],b];
   }
   var back=(a[2]<0.12&&b[2]<0.12);
-  /* front lanes sit in open air above the bench top (0.78) in three
-     separated lanes, so every cable is visible along its whole run
-     and no cable hides behind the bench edge or another cable */
-  var laneZ=back?(-0.64-0.08*(lane%3)):(0.7+0.09*(lane%3));
-  var laneY=back?(1.08+0.09*(lane%3)):(1.0+0.07*(lane%3));
-  var stubA=back?Math.min(a[2]-0.32,-0.52):Math.max(a[2]+0.3,0.52);
-  var stubB=back?Math.min(b[2]-0.32,-0.52):Math.max(b[2]+0.3,0.52);
-  var sgn=b[0]>=a[0]?1:-1, wide=Math.abs(b[0]-a[0])>1.0;
-  var pts=[a,[a[0],a[1]+0.04,stubA],
-          [a[0],(a[1]+laneY)/2,laneZ],[a[0],laneY+0.14,laneZ],
-          [a[0],laneY,laneZ]];
-  if(wide) pts.push([a[0]+sgn*0.4,laneY,laneZ],[b[0]-sgn*0.4,laneY,laneZ]);
-  pts.push([b[0],laneY,laneZ],[b[0],laneY+0.14,laneZ],
-          [b[0],(b[1]+laneY)/2,laneZ],[b[0],b[1]+0.04,stubB],b);
+  /* Lane grid with a real gap: lanes are 0.17 apart in both axes
+     (thickest cable is 0.12 across), and every wire gets its own
+     slot - the old 0.07/0.09 spacing with modulo-3 reuse made
+     parallel red/black cables touch and later wires lie exactly
+     on top of earlier ones. Front lanes run low, in front of the
+     bench edge, so the horizontal run passes BELOW the parts and
+     their labels in the view instead of crossing over them.
+     No up-and-back hump points: those reversed direction at the
+     turn and produced the kink/glitch the student photographed. */
+  var laneZ,laneY;
+  if(back){ laneZ=-0.52-0.17*(lane%2); laneY=1.06+0.17*Math.floor(lane/2); }
+  else{ laneZ=0.9+0.17*(lane%3); laneY=0.9+0.17*Math.floor(lane/3); }
+  var pts=[a,[a[0],a[1],laneZ],[a[0],laneY,laneZ],
+           [b[0],laneY,laneZ],[b[0],b[1],laneZ],b];
   return pts;
 }
 /* HT ignition leads keep their real top arc, tower to tower */
@@ -18345,13 +18386,13 @@ function buildElec(topic){
       box(0.035,0.68,0.56,pl%2?cast(0xb0703f):MAT.chrome(),px,0.46,0,platesG);
       box(0.045,0.1,0.5,pl%2?cast(0x6e4a33):MAT.steelDark(),px,0.84,0,platesG);
     }
-    ePlate(platesG,0.9,0.2,["Pb  ·  PbO2 PLATES"],"#123a4f","#ffffff",0,0.2,0.42);
+    ePlate(platesG,0.9,0.2,["Pb  ·  PbO2 PLATES"],"#123a4f","#ffffff",0,0.3,0.44);
     eReg(platesG,1);
     var elecG=grp(0,0,0,cg);
     var liq=box(2.42,0.66,0.7,std(0x9fd8e8,0.15,0,{transparent:true,opacity:0.32,
       emissive:0x1c5a78,emissiveIntensity:0.3}),0,0.45,0,elecG);
     liq.castShadow=false;
-    ePlate(elecG,0.95,0.2,["H2SO4 + H2O  1.28"],"#123a4f","#ffffff",0,0.82,0.42);
+    ePlate(elecG,0.95,0.2,["H2SO4 + H2O  1.28"],"#123a4f","#ffffff",0,0.66,0.44);
     var bubbles=[];
     for(var bi=0;bi<14;bi++){
       var bb=sph(0.026,std(0xffffff,0.2,0,{transparent:true,opacity:0.85}),
@@ -18505,7 +18546,7 @@ function buildElec(topic){
     eWire(ctx,eArc(coil6.ht,[xs[2]+0.05,ELEC_BENCH+1.95,Z-0.3],0.32,0.3),
       0xd92d20,0.045,3,{speed:0.3});
     capTerms.forEach(function(ct,i){
-      eWire(ctx,eArc(ct,head6.terms[i],0.22,0.42),0x1d2023,0.04,3,{speed:0.3});
+      eWire(ctx,eArc(ct,head6.terms[i],0.18+i*0.06,0.4+i*0.1),0x1d2023,0.04,3,{speed:0.3});
     });
     eSpark(ctx,xs[3]-0.51,ELEC_BENCH+0.62,Z+0.34,3);
     break; }
@@ -18546,7 +18587,7 @@ function buildElec(topic){
     eWire(ctx,eRoute(ecu7.connR,[xs[2]-0.72,ELEC_BENCH+0.42,Z],0.16,0.5),
       0x2e7d46,0.032,2,{speed:0.3});
     packTerms.forEach(function(pt,i){
-      eWire(ctx,eArc(pt,head7.terms[i],0.26,0.45),0xd92d20,0.042,3,{speed:0.32});
+      eWire(ctx,eArc(pt,head7.terms[i],0.2+i*0.06,0.42+i*0.1),0xd92d20,0.042,3,{speed:0.32});
     });
     eWire(ctx,eRoute([xs[3],ELEC_BENCH+0.14,Z+0.3],cn7),
       0x1d2023,0.04,3,{flowColor:0x38bdf8});
@@ -19055,8 +19096,8 @@ function buildElec(topic){
     break; }
   }
   /* labels sit on their own part, clear of each other */
-  var labelY=[2.52,2.52,2.52,2.52];
-  if(n===3) labelY=[2.44,2.44,2.44,2.52];
+  var labelY=[2.48,2.84,2.48,2.84];
+  if(n===3) labelY=[2.44,2.86,2.44,2.7];
   xs.forEach(function(x,i){
     var lx=(n===3&&i<3)?xs[0]+0.82+(i-1)*0.82:x;
     label(root,lx,labelY[i],0.35,labels[i][0],labels[i][1],i);
