@@ -13107,9 +13107,10 @@ var honeyTex=canvasTex(128,128,function(g,w,h){
 },3,3);
 
 /* workshop floor */
-var floor=new THREE.Mesh(new THREE.CircleGeometry(15,48),
+var floor=new THREE.Mesh(new THREE.PlaneGeometry(23.6,19.4),
   new (softGL?THREE.MeshLambertMaterial:THREE.MeshStandardMaterial)({map:floorTex,color:0x77828b,roughness:0.9,metalness:0.05}));
-floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
+floor.rotation.x=-Math.PI/2; floor.position.set(0,0,1.4);
+floor.receiveShadow=true; scene.add(floor);
 var bayRing=new THREE.Mesh(new THREE.RingGeometry(3.55,3.72,64),
   new THREE.MeshBasicMaterial({color:0xf59e0b,transparent:true,opacity:0.55}));
 bayRing.rotation.x=-Math.PI/2; bayRing.position.y=0.012; scene.add(bayRing);
@@ -13530,13 +13531,16 @@ function stand(parent,w,h){
   return g;
 }
 /* ---------- workshop / lab environment (all topics) ----------
-   Persistent room around every model: block walls with windows,
-   shelving with spare parts, pegboard tools, two workbenches with
-   pistons/valves/gears/wrench/oil can, tyres, hanging lamps and
-   painted floor bay. Everything sits at the edges (benches |x|>=6,
-   shelves on the back wall, lamps overhead) so the model stays the
-   large unobstructed hero; walls are front-side only, so orbiting
-   behind the model never puts a wall between camera and model. */
+   A complete enclosed lab room around every model: four walls and a
+   ceiling, entrance door, subject name boards, windows, clock,
+   pegboards with tools, related charts and safety posters on every
+   wall, shelving with spare parts, workbenches, tyres and hanging
+   lamps. The camera is clamped inside this room (see roomMaxDist),
+   so zooming out or orbiting never leaves the lab or shows empty
+   space outside; orbiting shows the door side and the side walls.
+   Everything sits at the room edges so the model stays the large
+   unobstructed hero in the centre. */
+var labBanner133=null,labBanner143=null;
 function buildWorkshop(){
   var W=grp(0,0,0,scene);
   var wallTex=canvasTex(512,256,function(g,w,h){
@@ -13553,11 +13557,16 @@ function buildWorkshop(){
   },6,1.6);
   var wallMat=softGL?new THREE.MeshLambertMaterial({map:wallTex})
     :new THREE.MeshStandardMaterial({map:wallTex,roughness:0.92,metalness:0.02});
-  var back=mesh(new THREE.PlaneGeometry(27,7.6),wallMat,0,3.8,-8,W);
-  var left=mesh(new THREE.PlaneGeometry(19,7.6),wallMat,-11,3.8,0,W);
+  var back=mesh(new THREE.PlaneGeometry(23.6,8.4),wallMat,0,4.2,-8,W);
+  var left=mesh(new THREE.PlaneGeometry(19.4,8.4),wallMat,-11.7,4.2,1.4,W);
   left.rotation.y=Math.PI/2;
-  var right=mesh(new THREE.PlaneGeometry(19,7.6),wallMat,11,3.8,0,W);
+  var right=mesh(new THREE.PlaneGeometry(19.4,8.4),wallMat,11.7,4.2,1.4,W);
   right.rotation.y=-Math.PI/2;
+  var front=mesh(new THREE.PlaneGeometry(23.6,8.4),wallMat,0,4.2,10.8,W);
+  front.rotation.y=Math.PI;
+  var ceil=mesh(new THREE.PlaneGeometry(23.6,19.4),
+    std(0xd8dee0,0.95,0,{side:THREE.DoubleSide}),0,8.4,1.4,W);
+  ceil.rotation.x=Math.PI/2;
   /* windows high on the back wall */
   var winMat=std(0xcfeaf7,0.15,0,{emissive:0x9fd4ee,emissiveIntensity:0.85});
   [-5.6,5.6].forEach(function(x){
@@ -13567,9 +13576,14 @@ function buildWorkshop(){
       { box(0.07,1.45,0.05,MAT.steelDark(),x+dx,5.15,-7.86,W); });
     box(3.05,0.07,0.05,MAT.steelDark(),x,5.15,-7.86,W);
   });
-  var banner=namePlate(W,4.6,1.05,["DAE WORKSHOP","AD-133 · I.C. ENGINES"],
+  labBanner133=namePlate(W,5.4,1.05,["DAE AUTOMOTIVE LAB","AD-133 · I.C. ENGINES"],
     "#0e2a3a","#fcd34d");
-  banner.position.set(0,6.15,-7.9);
+  labBanner133.position.set(0,6.35,-7.9);
+  labBanner143=namePlate(W,6.2,1.05,
+    ["DAE AUTOMOTIVE LAB","AFM-133 · AUTOMOTIVE ELECTRICITY"],
+    "#0e2a3a","#fcd34d");
+  labBanner143.position.set(0,6.35,-7.9);
+  labBanner143.visible=false;
   var clock=cyl(0.42,0.42,0.07,MAT.black(),0,4.55,-7.9,W,28);
   clock.rotation.x=Math.PI/2;
   var face=cyl(0.37,0.37,0.08,MAT.ceramic(),0,4.55,-7.9,W,28);
@@ -13707,31 +13721,31 @@ function buildWorkshop(){
   bench(-6.4,-3.3,0.5,1);
   bench(6.6,-3.1,-0.45,-1);
   /* tyre stack + oil barrel at the sides */
-  var tyres=grp(7.9,0,-0.7,W);
+  var tyres=grp(10.25,0,3.9,W);
   for(var ty=0;ty<3;ty++){
     var tyre=tor(0.52,0.21,std(0x1d2023,0.9,0.05,{bumpMap:treadTex,
       bumpScale:0.3}),0,0.23+ty*0.42,0,tyres);
     tyre.rotation.x=Math.PI/2;
     var rimC=cyl(0.34,0.34,0.1,MAT.aluDark(),0,0.23+ty*0.42,0,tyres,20);
   }
-  var barrel=grp(-8.1,0,-0.9,W);
+  var barrel=grp(-10.35,0,5.1,W);
   cyl(0.44,0.44,1.15,std(0x1d5fa8,0.5,0.5),0,0.58,0,barrel,22);
   [0.25,0.6,0.95].forEach(function(y){
     var rib=tor(0.45,0.025,MAT.steelDark(),0,y,0,barrel);
     rib.rotation.x=Math.PI/2;
   });
-  var barrel2=grp(-7.15,0,-1.75,W);
+  var barrel2=grp(-9.45,0,6.05,W);
   cyl(0.44,0.44,1.15,std(0x8c2f26,0.55,0.5),0,0.58,0,barrel2,22);
   /* ceiling beams + hanging workshop lamps */
-  [-4.5,-1,2.5].forEach(function(z){
-    box(22,0.28,0.34,MAT.steelDark(),0,7.15,z,W);
+  [-4.5,1.4,7].forEach(function(z){
+    box(23.4,0.3,0.36,MAT.steelDark(),0,8.05,z,W);
   });
   var bulbMat=std(0xfff3cf,0.3,0,{emissive:0xffd98a,emissiveIntensity:1.6});
   [-4,0,4].forEach(function(x){
-    cyl(0.02,0.02,1.1,MAT.black(),x,6.55,-1,W,8);
+    cyl(0.02,0.02,1.5,MAT.black(),x,7.25,0.5,W,8);
     var shade=cyl(0.12,0.46,0.42,std(0x2e6b7a,0.4,0.7,
-      {side:THREE.DoubleSide}),x,5.85,-1,W,22);
-    sph(0.13,bulbMat,x,5.68,-1,W);
+      {side:THREE.DoubleSide}),x,6.42,0.5,W,22);
+    sph(0.13,bulbMat,x,6.25,0.5,W);
   });
   /* painted floor bay + drain + oil stains */
   var lineMat=std(0xf59e0b,0.8,0);
@@ -13748,6 +13762,217 @@ function buildWorkshop(){
       p[0],0.014,p[1],W);
     stain.rotation.x=-Math.PI/2;
   });
+
+  /* ===== complete lab room: door, subject board, charts, safety
+     posters, tool pegboards and windows on the front and side walls,
+     so orbiting inside the lab always shows a finished room ===== */
+  function wallGroup(x,y,z,rotY){
+    var g=grp(x,y,z,W); g.rotation.y=rotY; return g;
+  }
+  function windowWall(x,y,z,rotY,w){
+    var g=wallGroup(x,y,z,rotY); w=w||3.1;
+    box(w+0.24,1.72,0.1,MAT.steelDark(),0,0,0,g);
+    mesh(new THREE.PlaneGeometry(w,1.48),winMat,0,0,0.06,g);
+    [-w/3,0,w/3].forEach(function(dx)
+      { box(0.07,1.48,0.05,MAT.steelDark(),dx,0,0.08,g); });
+    box(w,0.07,0.05,MAT.steelDark(),0,0,0.08,g);
+    box(w+0.4,0.09,0.22,MAT.steelDark(),0,-0.92,0.06,g);
+    return g;
+  }
+  function pegboardWall(x,y,z,rotY){
+    var g=wallGroup(x,y,z,rotY);
+    box(3.1,2.1,0.07,std(0x7a5a3c,0.85,0.05),0,0,0,g);
+    for(var hx=-1.35;hx<=1.36;hx+=0.27)
+      for(var hy=-0.9;hy<=0.91;hy+=0.27)
+        cyl(0.016,0.016,0.03,MAT.black(),hx,hy,0.045,g,6)
+          .rotation.x=Math.PI/2;
+    wrench(g,-1.15,0.25,1,0.12); wrench(g,-0.62,0.2,0.82,-0.1);
+    wrench(g,-0.15,0.28,1.1,0.05);
+    [0.45,0.85,1.25].forEach(function(px,i){
+      cyl(0.045,0.055,0.34,std([0xb4232a,0xf2b01e,0x1d5fa8][i],0.5,0.2),
+        px,0.42,0.06,g,12);
+      cyl(0.018,0.018,0.42,MAT.steel(),px,-0.02,0.06,g,8);
+    });
+    var pg=gear(0.26,0.07,11,MAT.brass(),g); pg.position.set(0.75,-0.62,0.08);
+    var pv=valveUnit(g,MAT.steel());
+    pv.position.set(-0.75,-0.95,0.1); pv.scale.setScalar(0.9);
+    var pp=sparkPlug(g,1.5); pp.position.set(-1.25,-0.62,0.1);
+    pp.rotation.z=0.4;
+    var pl=namePlate(g,1.5,0.3,["TOOLS"],"#123a4f","#fcd34d");
+    pl.position.set(0,1.28,0.02);
+    return g;
+  }
+  function chartWall(x,y,z,rotY,kind,title,sub){
+    var tex=canvasTex(512,384,function(g,w,h){
+      g.fillStyle="#f7f3e8"; g.fillRect(0,0,w,h);
+      g.fillStyle="#0e2a3a"; g.fillRect(0,0,w,64);
+      g.fillStyle="#fcd34d"; g.font="bold 34px Arial"; g.textAlign="center";
+      g.fillText(title,w/2,44);
+      g.strokeStyle="#33424e"; g.lineWidth=5;
+      if(kind==="battery"||kind==="charging"){
+        g.strokeStyle="#b4232a"; g.lineWidth=9;
+        g.beginPath(); g.moveTo(120,150); g.lineTo(392,150);
+        g.lineTo(392,250); g.stroke();
+        g.strokeStyle="#1d2023";
+        g.beginPath(); g.moveTo(392,250); g.lineTo(120,250);
+        g.lineTo(120,205); g.stroke();
+        g.fillStyle="#23262a"; g.fillRect(72,140,96,120);
+        g.fillStyle="#f2b01e"; g.fillRect(84,182,72,44);
+        g.fillStyle="#1d2023"; g.font="bold 26px Arial";
+        g.fillText("12V",120,212);
+        g.fillStyle="#b4232a"; g.font="bold 40px Arial";
+        g.fillText("+",120,132);
+        g.fillStyle="#1d2023"; g.fillText("-",120,292);
+        g.beginPath(); g.arc(392,250,44,0,7);
+        g.fillStyle="#ffe9a0"; g.fill();
+        g.strokeStyle="#33424e"; g.lineWidth=5; g.stroke();
+        g.beginPath();
+        g.moveTo(372,232); g.lineTo(384,252); g.lineTo(396,232);
+        g.lineTo(408,252); g.stroke();
+        g.fillStyle="#33424e"; g.font="bold 24px Arial";
+        g.fillText(kind==="charging"?"ALTERNATOR":"BULB / LOAD",392,332);
+        g.fillText("FUSE + SWITCH",256,132);
+      }else if(kind==="engine"){
+        var names=["INTAKE","COMPRESSION","POWER","EXHAUST"];
+        for(var i=0;i<4;i++){
+          var cx=78+i*118;
+          g.strokeStyle="#33424e"; g.lineWidth=6;
+          g.strokeRect(cx-42,110,84,150);
+          g.fillStyle=i===2?"#e86a17":"#9fb0bc";
+          var py=[190,140,225,165][i];
+          g.fillRect(cx-36,py,72,34);
+          g.beginPath(); g.arc(cx,318,30,0,7); g.stroke();
+          g.beginPath(); g.moveTo(cx,py+34); g.lineTo(cx,318); g.stroke();
+          g.fillStyle="#33424e"; g.font="bold 19px Arial";
+          g.fillText(names[i],cx,96);
+        }
+      }else if(kind==="ohm"){
+        g.beginPath(); g.moveTo(256,100); g.lineTo(120,320);
+        g.lineTo(392,320); g.closePath();
+        g.fillStyle="#dcebf5"; g.fill();
+        g.strokeStyle="#0e2a3a"; g.lineWidth=7; g.stroke();
+        g.beginPath(); g.moveTo(188,212); g.lineTo(324,212); g.stroke();
+        g.beginPath(); g.moveTo(256,212); g.lineTo(256,320); g.stroke();
+        g.fillStyle="#b4232a"; g.font="bold 62px Arial";
+        g.fillText("V",256,180);
+        g.fillStyle="#1d5fa8"; g.fillText("I",200,292);
+        g.fillStyle="#2e7d46"; g.fillText("R",316,292);
+        g.fillStyle="#33424e"; g.font="bold 26px Arial";
+        g.fillText("V = I x R",256,362);
+      }else if(kind==="safety"){
+        g.beginPath(); g.moveTo(140,96); g.lineTo(64,238);
+        g.lineTo(216,238); g.closePath();
+        g.fillStyle="#f2b01e"; g.fill();
+        g.strokeStyle="#1d2023"; g.lineWidth=8; g.stroke();
+        g.fillStyle="#1d2023"; g.font="bold 92px Arial";
+        g.fillText("!",140,222);
+        g.textAlign="left"; g.font="bold 27px Arial";
+        g.fillStyle="#8c1d12";
+        g.fillText("EYE PROTECTION",248,128);
+        g.fillText("NO LOOSE CLOTHES",248,172);
+        g.fillText("DISCONNECT BATTERY",248,216);
+        g.fillText("KEEP FLOOR CLEAN",248,260);
+        g.textAlign="center"; g.fillStyle="#33424e";
+        g.font="bold 25px Arial";
+        g.fillText(sub||"SAFETY FIRST",256,336);
+      }else{ /* wiring colours */
+        var rows=[["#b4232a","RED  +  BATTERY +"],["#1d2023","BLACK  -  GROUND"],
+          ["#f2b01e","YELLOW  IGNITION"],["#2e7d46","GREEN  SIGNAL"],
+          ["#1d5fa8","BLUE  LAMP FEED"]];
+        g.textAlign="left";
+        rows.forEach(function(r,i){
+          var yy=118+i*52;
+          g.strokeStyle=r[0]; g.lineWidth=13;
+          g.beginPath(); g.moveTo(56,yy); g.lineTo(190,yy); g.stroke();
+          g.fillStyle="#26333d"; g.font="bold 25px Arial";
+          g.fillText(r[1],212,yy+9);
+        });
+        g.textAlign="center";
+      }
+    },1,1);
+    var g=wallGroup(x,y,z,rotY);
+    box(2.66,2.02,0.07,MAT.steelDark(),0,0,-0.02,g);
+    var face=mesh(new THREE.PlaneGeometry(2.5,1.875),
+      softGL?new THREE.MeshLambertMaterial({map:tex})
+        :new THREE.MeshStandardMaterial({map:tex,roughness:0.45,metalness:0.1}),
+      0,0,0.03,g);
+    face.castShadow=false;
+    return g;
+  }
+  /* front wall (seen when orbiting behind the model): entrance door,
+     subject board, charts, tools, windows */
+  var door=wallGroup(-2.6,0,10.7,Math.PI);
+  box(2.06,3.72,0.16,MAT.steelDark(),0,1.86,-0.02,door);
+  box(1.78,3.5,0.12,std(0x2e6b7a,0.5,0.4),0,1.75,0.04,door);
+  box(1.4,1.25,0.05,std(0x265664,0.55,0.4),0,2.55,0.11,door);
+  box(1.4,1.15,0.05,std(0x265664,0.55,0.4),0,0.95,0.11,door);
+  box(0.42,0.95,0.05,winMat,0.42,2.62,0.13,door);
+  box(0.5,0.09,0.06,MAT.steelDark(),0.42,3.14,0.13,door);
+  box(1.6,0.34,0.04,MAT.aluDark(),0,0.2,0.12,door);
+  var knob=sph(0.085,MAT.chrome(),-0.68,1.62,0.18,door);
+  cyl(0.035,0.035,0.16,MAT.chrome(),-0.68,1.62,0.1,door,12)
+    .rotation.x=Math.PI/2;
+  [-0.82].forEach(function(dx){
+    [0.6,1.8,3.0].forEach(function(hy)
+      { box(0.09,0.3,0.06,MAT.steelDark(),dx+1.64,hy,0.1,door); });
+  });
+  var doorSign=namePlate(door,2.2,0.52,["LAB ENTRANCE","لیب کا دروازہ"],
+    "#0e2a3a","#fcd34d");
+  doorSign.position.set(0,4.08,0.06);
+  var frontBoard=namePlate(W,5.6,1.15,
+    ["DAE AUTOMOTIVE LAB","AFM-133 · AD-133"],"#0e2a3a","#fcd34d");
+  frontBoard.position.set(1.4,5.8,10.7); frontBoard.rotation.y=Math.PI;
+  chartWall(5.7,3.25,10.68,Math.PI,"battery","BATTERY CIRCUIT");
+  chartWall(8.7,3.25,10.68,Math.PI,"safety","SAFETY RULES");
+  chartWall(-8.3,3.25,10.68,Math.PI,"ohm","OHM'S LAW");
+  pegboardWall(1.85,2.85,10.68,Math.PI);
+  windowWall(-8.3,6.1,10.7,Math.PI,3.2);
+  windowWall(8.3,6.1,10.7,Math.PI,3.2);
+  var ext2=grp(-1.05,0,10.25,W);
+  cyl(0.17,0.17,0.72,MAT.red(),0,0.42,0,ext2,18);
+  cyl(0.05,0.08,0.16,MAT.brass(),0,0.85,0,ext2,10);
+  tube([[0,0.9,0],[-0.24,0.78,-0.08],[-0.26,0.5,-0.1]],0.03,
+    MAT.rubber(),ext2,12);
+  var aid2=wallGroup(-6.35,2.65,10.68,Math.PI);
+  box(0.62,0.5,0.18,MAT.ceramic(),0,0,0,aid2);
+  box(0.34,0.11,0.03,MAT.red(),0,0,0.11,aid2);
+  box(0.11,0.34,0.03,MAT.red(),0,0,0.11,aid2);
+  /* left wall: tools, engine chart, safety poster, window */
+  pegboardWall(-11.58,2.85,-2.6,Math.PI/2);
+  chartWall(-11.58,3.3,2.9,Math.PI/2,"engine","FOUR-STROKE CYCLE");
+  var posterL=namePlate(W,1.9,1.05,["SAFETY FIRST","آلات احتیاط سے"],
+    "#8c1d12","#ffe1d6");
+  posterL.position.set(-11.58,3.3,7.1); posterL.rotation.y=Math.PI/2;
+  windowWall(-11.6,6.1,2.9,Math.PI/2,3.4);
+  /* right wall: wiring + charging charts, tools, safety, window */
+  chartWall(11.58,3.3,-3.0,-Math.PI/2,"wiring","WIRING COLOURS");
+  chartWall(11.58,3.3,7.2,-Math.PI/2,"charging","CHARGING SYSTEM");
+  pegboardWall(11.58,2.85,2.2,-Math.PI/2);
+  var posterR=namePlate(W,1.9,1.05,["SAFETY FIRST","آلات احتیاط سے"],
+    "#8c1d12","#ffe1d6");
+  posterR.position.set(11.58,3.3,-6.2); posterR.rotation.y=-Math.PI/2;
+  windowWall(11.6,6.1,2.2,-Math.PI/2,3.4);
+  /* back wall centre chart above the model */
+  chartWall(0,2.72,-7.9,0,"engine","I.C. ENGINE");
+  /* rolling tool cabinets against the side walls */
+  function toolCabinet(x,z,rotY,color){
+    var g=wallGroup(x,0,z,rotY);
+    box(1.5,1.5,0.72,paint(color),0,0.85,0,g);
+    for(var i=0;i<4;i++){
+      box(1.32,0.26,0.04,MAT.black(),0,0.42+i*0.32,0.37,g);
+      box(0.7,0.045,0.05,MAT.chrome(),0,0.42+i*0.32,0.4,g);
+    }
+    box(1.56,0.07,0.78,MAT.steelDark(),0,1.64,0,g);
+    [-0.6,0.6].forEach(function(dx){
+      [-0.26,0.26].forEach(function(dz){
+        var wh=sph(0.11,MAT.rubber(),dx,0.11,dz,g); wh.scale.z=0.6;
+      });
+    });
+    var tw=wrench(g,-0.35,1.72,0.8,1.2); tw.rotation.x=-Math.PI/2;
+    return g;
+  }
+  toolCabinet(-11.15,-5.9,Math.PI/2,0xb4232a);
+  toolCabinet(11.15,5.6,-Math.PI/2,0x1d5fa8);
   /* environment never casts shadows (mobile performance) */
   W.traverse(function(o){ if(o.isMesh) o.castShadow=false; });
   return W;
@@ -17581,14 +17806,21 @@ function eRoute(a,b){
             [b[0],b[1]+0.1,mz],b];
   }
   var back=(a[2]<0.12&&b[2]<0.12);
-  var laneZ=back?(-0.66-0.08*(lane%3)):(0.76+0.08*(lane%3));
-  var laneY=back?(1.02+0.1*(lane%3)):(0.865+0.04*(lane%3));
-  var stubA=back?Math.min(a[2]-0.32,-0.52):Math.max(a[2]+0.3,0.5);
-  var stubB=back?Math.min(b[2]-0.32,-0.52):Math.max(b[2]+0.3,0.5);
-  return [a,[a[0],a[1]+0.04,stubA],
-          [a[0],(a[1]+laneY)/2,laneZ],[a[0],laneY,laneZ],
-          [b[0],laneY,laneZ],[b[0],(b[1]+laneY)/2,laneZ],
-          [b[0],b[1]+0.04,stubB],b];
+  /* front lanes sit in open air above the bench top (0.78) in three
+     separated lanes, so every cable is visible along its whole run
+     and no cable hides behind the bench edge or another cable */
+  var laneZ=back?(-0.64-0.08*(lane%3)):(0.7+0.09*(lane%3));
+  var laneY=back?(1.08+0.09*(lane%3)):(1.0+0.07*(lane%3));
+  var stubA=back?Math.min(a[2]-0.32,-0.52):Math.max(a[2]+0.3,0.52);
+  var stubB=back?Math.min(b[2]-0.32,-0.52):Math.max(b[2]+0.3,0.52);
+  var sgn=b[0]>=a[0]?1:-1, wide=Math.abs(b[0]-a[0])>1.0;
+  var pts=[a,[a[0],a[1]+0.04,stubA],
+          [a[0],(a[1]+laneY)/2,laneZ],[a[0],laneY+0.14,laneZ],
+          [a[0],laneY,laneZ]];
+  if(wide) pts.push([a[0]+sgn*0.4,laneY,laneZ],[b[0]-sgn*0.4,laneY,laneZ]);
+  pts.push([b[0],laneY,laneZ],[b[0],laneY+0.14,laneZ],
+          [b[0],(b[1]+laneY)/2,laneZ],[b[0],b[1]+0.04,stubB],b);
+  return pts;
 }
 /* HT ignition leads keep their real top arc, tower to tower */
 function eArc(a,b,lift,z){
@@ -17971,15 +18203,35 @@ function eBench(ctx,title){
   for(var i=0;i<26;i++)for(var j=0;j<7;j++)
     cyl(0.016,0.016,0.02,MAT.black(),-3.05+i*0.245,1.05+j*0.27,-0.88,root,8).rotation.x=Math.PI/2;
   box(6.7,0.09,0.12,MAT.steelDark(),0,2.98,-0.92,root);
-  /* cable trays the loom runs in: front bench edge + pegboard back */
-  box(6.5,0.05,0.3,MAT.steelDark(),0,0.815,0.83,root);
-  box(6.5,0.09,0.04,MAT.steelDark(),0,0.85,0.97,root);
-  for(var ci2=0;ci2<9;ci2++)
-    box(0.05,0.1,0.3,MAT.black(),-3.1+ci2*0.78,0.86,0.83,root);
+  /* NO front cable tray: the old tray + lip + clips formed a rod
+     along the bench front that hid the cables (the red cable looked
+     cut where it passed behind it). Cables now run in open lanes
+     above the bench top, fully visible terminal to terminal. Only a
+     flush strip on the bench front face, well below the cables. */
+  box(6.5,0.14,0.035,MAT.steelDark(),0,0.6,0.99,root);
+  /* low back tray against the pegboard, lip kept below cable height */
   box(6.5,0.05,0.34,MAT.steelDark(),0,0.97,-0.72,root);
-  box(6.5,0.3,0.04,MAT.steelDark(),0,1.12,-0.88,root);
+  box(6.5,0.1,0.04,MAT.steelDark(),0,1.02,-0.88,root);
   var plate=ePlate(root,3.0,0.24,["AFM-133 · "+title],"#0e2a3a","#fcd34d",0,2.84,-0.86);
   eReg(plate,-1);
+  /* finished back of the pegboard: orbiting behind the bench shows a
+     labelled lab board with cable coils, not a blank dark slab */
+  box(6.7,2.15,0.04,std(0x4a6577,0.7,0.2),0,1.86,-0.975,root);
+  var backPlate=ePlate(root,3.4,0.34,["AFM-133 · "+title],
+    "#0e2a3a","#fcd34d",0,2.62,-1.0);
+  backPlate.rotation.y=Math.PI; eReg(backPlate,-1);
+  var backSafety=ePlate(root,1.7,0.42,["SAFETY FIRST","آلات احتیاط سے"],
+    "#8c1d12","#ffe1d6",-2.35,1.95,-1.0);
+  backSafety.rotation.y=Math.PI; eReg(backSafety,-1);
+  [0xb4232a,0x1d2023,0xf2b01e].forEach(function(c,i){
+    var coil=tor(0.3,0.055,paint(c),0.6+i*0.85,1.85,-1.02,root);
+    eReg(coil,-1);
+    var coil2=tor(0.21,0.05,paint(c),0.6+i*0.85,1.85,-1.05,root);
+    eReg(coil2,-1);
+  });
+  var backNote=ePlate(root,3.2,0.3,["RED +  ·  BLACK −  ·  CHECK BEFORE POWER"],
+    "#123a4f","#ffffff",0.9,1.15,-1.0);
+  backNote.rotation.y=Math.PI; eReg(backNote,-1);
   root.traverse(function(o){ if(o.isMesh&&o.userData.part===undefined) eReg(o,-1); });
 }
 function buildElec(topic){
@@ -18868,6 +19120,8 @@ function disposeModel(){
   cur=null;
 }
 function buildTopic(topic){
+  if(labBanner133) labBanner133.visible=topic<101;
+  if(labBanner143) labBanner143.visible=topic>=101;
   disposeModel();
   state.crankDeg=0; lastCrankDeg=0; measuredRpm=0;
   cur={group:null,meshes:[],labels:[],exploders:[],dist:7.5,lookY:1.6,
@@ -18884,7 +19138,7 @@ function buildTopic(topic){
   polar=polarTarget=(view&&view.polar)?view.polar:1.08;
   userCam=false; userHold=0;
   var aspect=camera.aspect||1.6;
-  distTarget=(view?view.dist:built.dist)*(topic>=101?(aspect<0.85?1.6:aspect<1.25?1.45:1):(aspect<0.85?1.36:aspect<1.25?1.08:1));
+  distTarget=(view?view.dist:built.dist)*(topic>=101?(aspect<0.85?1.18:aspect<1.25?1.08:1):(aspect<0.85?1.12:aspect<1.25?1.04:1));
   dist=distTarget*1.12;
   if(view) lookTarget.copy(view.look);
   else lookTarget.set(0,built.lookY,0).lerp(built.focus[state.step]||new THREE.Vector3(0,built.lookY,0),0.22);
@@ -19015,10 +19269,11 @@ function resize(){
   var _sc=softGL?Math.min(1,680/w,440/h):1;
   renderer.setSize(Math.round(w*_sc),Math.round(h*_sc),false);
   camera.aspect=w/h;
+  camera.fov=camera.aspect<0.85?60:(camera.aspect<1.25?50:40);
   camera.updateProjectionMatrix();
   if(cur&&!userCam){
     var baseDist=(cur.stepViews&&cur.stepViews[state.step])?cur.stepViews[state.step].dist:cur.dist;
-    var base=baseDist*(state.topic>=101?(camera.aspect<0.85?1.6:camera.aspect<1.25?1.45:1):(camera.aspect<0.85?1.36:camera.aspect<1.25?1.08:1));
+    var base=baseDist*(state.topic>=101?(camera.aspect<0.85?1.18:camera.aspect<1.25?1.08:1):(camera.aspect<0.85?1.12:camera.aspect<1.25?1.04:1));
     distTarget=base*(state.explode?1.38:1);
   }
 }
@@ -19095,7 +19350,7 @@ function frame(ts){
       if(performance.now()>userHold&&!dragging&&!userCam){
         lookTarget.copy(tv.look);
         azimuthTarget=azimuth+Math.atan2(Math.sin(tv.az-azimuth),Math.cos(tv.az-azimuth));
-        var af=camera.aspect<0.85?1.36:camera.aspect<1.25?1.08:1;
+        var af=state.topic>=101?(camera.aspect<0.85?1.18:camera.aspect<1.25?1.08:1):(camera.aspect<0.85?1.12:camera.aspect<1.25?1.04:1);
         distTarget=tv.dist*af*(state.explode?1.38:1);
       }
     }
@@ -19108,11 +19363,18 @@ function frame(ts){
   var dAz=azimuthTarget-azimuth;
   dAz=Math.atan2(Math.sin(dAz),Math.cos(dAz));
   azimuth+=dAz*Math.min(1,dt*2.4);
-  var az=azimuth, sp=Math.sin(polar);
+  var az=azimuth;
+  /* stay inside the lab: at long zoom the orbit lifts a little so the
+     camera passes over benches/shelves, and the effective distance is
+     clamped to the room walls/ceiling/floor in every direction, so
+     zoom-out and rotate never leave the room or show empty outside */
+  var polarEff=dist>8.5?Math.min(polar,1.27):polar;
+  var distEff=Math.min(dist,roomMaxDist(az,polarEff,lookCurrent));
+  var sp=Math.sin(polarEff);
   camera.position.set(
-    lookCurrent.x+Math.sin(az)*sp*dist,
-    lookCurrent.y+Math.cos(polar)*dist,
-    lookCurrent.z+Math.cos(az)*sp*dist);
+    lookCurrent.x+Math.sin(az)*sp*distEff,
+    lookCurrent.y+Math.cos(polarEff)*distEff,
+    lookCurrent.z+Math.cos(az)*sp*distEff);
   camera.lookAt(lookCurrent);
   if(state.topic!==4&&state.topic!==13&&state.topic<101) glowLight.intensity=0;
   renderer.render(scene,camera);
@@ -19146,7 +19408,7 @@ canvas.addEventListener("webglcontextrestored",function(){ lastW=0; lastH=0; kic
 function resetView(){
   if(!cur) return;
   userCam=false; userHold=performance.now()+4000;
-  var af=camera.aspect<0.85?1.36:camera.aspect<1.25?1.08:1;
+  var af=state.topic>=101?(camera.aspect<0.85?1.18:camera.aspect<1.25?1.08:1):(camera.aspect<0.85?1.12:camera.aspect<1.25?1.04:1);
   var tg=tourGlobal();
   if(cur.tour&&tg>=0&&cur.tour.views[tg]){
     var tv=cur.tour.views[tg];
@@ -19229,11 +19491,25 @@ function pickSwitch(cx,cy){
    shift-drag pan, one-finger / left-drag rotate, double-tap/click focus.
    Wheel and touch are captured on the canvas only, so the page still
    scrolls normally everywhere outside the stage. ---- */
-var MIN_D=1.15,MAX_D=17;
+var MIN_D=1.15,MAX_D=10.6;
+/* lab room interior bounds the camera must stay inside:
+   walls x=+-11.7, back z=-8, front (door) z=10.8, ceiling y=8.4 */
+function roomMaxDist(az,pol,look){
+  var dx=Math.sin(az)*Math.sin(pol), dy=Math.cos(pol),
+      dz=Math.cos(az)*Math.sin(pol), t=MAX_D;
+  if(dx>0.001) t=Math.min(t,(10.7-look.x)/dx);
+  else if(dx<-0.001) t=Math.min(t,(-10.7-look.x)/dx);
+  if(dy>0.001) t=Math.min(t,(7.0-look.y)/dy);
+  else if(dy<-0.001) t=Math.min(t,(0.35-look.y)/dy);
+  if(dz>0.001) t=Math.min(t,(9.95-look.z)/dz);
+  else if(dz<-0.001) t=Math.min(t,(-7.15-look.z)/dz);
+  return Math.max(MIN_D,t);
+}
 function clampLook(v){
-  v.x=Math.max(-6.5,Math.min(6.5,v.x));
-  v.y=Math.max(0.1,Math.min(4.6,v.y));
-  v.z=Math.max(-4.5,Math.min(4.5,v.z));
+  /* focus stays near the centred model, never wandering to a wall */
+  v.x=Math.max(-4.2,Math.min(4.2,v.x));
+  v.y=Math.max(0.4,Math.min(3.6,v.y));
+  v.z=Math.max(-3.4,Math.min(3.4,v.z));
 }
 function pickPoint(cx,cy){
   var r=canvas.getBoundingClientRect();
@@ -19260,7 +19536,11 @@ function pickPoint(cx,cy){
   return raycaster.ray.at(t,new THREE.Vector3());
 }
 function zoomAt(cx,cy,factor){
-  var nd=Math.min(MAX_D,Math.max(MIN_D,distTarget*factor));
+  /* zooming out stops at the lab wall in the current direction */
+  distTarget=Math.min(distTarget,
+    roomMaxDist(azimuthTarget,polarTarget,lookTarget));
+  var nd=Math.min(roomMaxDist(azimuthTarget,polarTarget,lookTarget),
+    Math.max(MIN_D,distTarget*factor));
   var p=pickPoint(cx,cy);
   if(Math.abs(nd-distTarget)<0.0001){
     /* already closest: still slide the focus onto the chosen part */
